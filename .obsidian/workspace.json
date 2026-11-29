@@ -41,16 +41,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/cours/Fiche_Revision_Tests_Hypotheses_et_Parametriques.md",
+                "file": "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/cours/01_Chapitre1_Architecture_Installation_Configuration_Windows_Server.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Fiche_Revision_Tests_Hypotheses_et_Parametriques"
+              "title": "01_Chapitre1_Architecture_Installation_Configuration_Windows_Server"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -226,13 +226,20 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "4dd970707707b2d0",
+  "active": "4eea0682ecdb312a",
   "lastOpenFiles": [
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/cours/Fiche_Revision_Tests_Hypotheses_et_Parametriques.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/cours/Fiche_Revision_Intervalles_de_Confiance.md",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/cours/02_Intervalles_de_Confiance.md",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/cours/04_Chapitre4_Securite_Hardening_Journalisation_Supervision.md",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/cours/03_Chapitre3_DNS_DHCP_GPO_Integration_Clients.md",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/cours/02_Chapitre2_ADDS_Utilisateurs_Groupes_Ressources.md",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/pdf/Chapitre4_Durcissement_Manuel_Etudiants.pdf",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/pdf/Chapitre3_Services_DNS_DHCP_GPO.pdf",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/pdf/Chapitre2_ADDS.pdf",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/pdf/Chapitre1_Architecture_Systemes_Rseaux_Windows.pdf",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/exercices/TD2_Formules_et_Explications_Terre_a_Terre.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/exercices/TD2_Tests_Hypotheses.md",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/cours/Fiche_Revision_Tests_Hypotheses_et_Parametriques.md",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/cours/02_Intervalles_de_Confiance.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/pdf/test_paramet_Ok.pdf",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/cours/01_Echantillonnage_et_Estimations.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/cours/03_Generalites_Tests_Hypotheses.md",
@@ -255,14 +262,8 @@
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/cours/06_Correlation_et_Regression_Lineaire.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/MOC_Statistiques_Inferentielles.md",
     "🌿 Domaines/Études_&_Cours/Planning_&_Horaires/Emploi_du_Temps.md",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Theorie_des_Graphes/pdf/Graphe_IT.pdf",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Theorie_des_Graphes/exercices/Exo Chapitre 3.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Theorie_des_Graphes/exercices/Sujet Corrigé Chapitre 3.md",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Theorie_des_Graphes/exercices/Exo Chapitre 2.md",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Theorie_des_Graphes/exercices/Exo Chapitre 1.md",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Theorie_des_Graphes/exercices/Sujet Corrigé Chapitre 1.md",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Theorie_des_Graphes/pdf/Support_Cours_Theorie_des_Graphes.pdf",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Theorie_des_Graphes/expose"
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Theorie_des_Graphes/exercices/Exo Chapitre 2.md"
   ]
 }

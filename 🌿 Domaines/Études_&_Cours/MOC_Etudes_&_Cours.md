@@ -38,6 +38,9 @@ SORT file.mtime DESC
   - [[MOC_Architecture_Systeme_et_Reseau_Windows|🖥️ Hub & Index d'Architecture Système et Réseau Windows]]
   - [[01_Cadrage_Lab_Adressage_IP_&_Fondamentaux_Windows|01. Cadrage, Architecture du Lab, Adressage IP & Fondamentaux Windows]]
   - [[01_Chapitre1_Architecture_Installation_Configuration_Windows_Server|01. Chapitre 1 — Architecture, Installation & Configuration de Windows Server (Fiche de révision)]]
+  - [[02_Chapitre2_ADDS_Utilisateurs_Groupes_Ressources|02. Chapitre 2 — AD DS : Utilisateurs, Groupes & Ressources (Fiche de révision)]]
+  - [[03_Chapitre3_DNS_DHCP_GPO_Integration_Clients|03. Chapitre 3 — DNS, DHCP, GPO & Intégration Clients (Fiche de révision)]]
+  - [[04_Chapitre4_Securite_Hardening_Journalisation_Supervision|04. Chapitre 4 — Sécurité, Hardening, Journalisation & Supervision (Fiche de révision)]]
   - [[Questionnaire_Revision_Chapitre_1|📝 Questionnaire de Révision, QCM & Études de Cas — Chapitre 1]]
 - **Gestion de Projet & Business Analysis :**
   - [[01_Analyse_des_Besoins_&_Cahier_des_Charges|01. Analyse des Besoins & Cahier des Charges Fonctionnel]]

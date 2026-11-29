@@ -27,17 +27,27 @@ Espace de synthèse, de prise de notes et de mise en pratique du module **Archit
 
 ## 🧭 Navigation & Structure du Module
 
-### 🖼️ 0. Captures & Supports de Séance (`media/`)
+### 🖼️ 0. Captures & Supports de Séance (`media/` & `pdf/`)
 - 📸 [[Tableau_Seance1_Cadrage_&_Lab.jpg|Photo Tableau Séance 1 — Syllabus, Cadrage du Lab & Plan d'Adressage]]
+- 📄 [[Syllabus_Cours_Architecture_Systemes_Réseaux_Windows_M1IT.pdf|Syllabus officiel du module (20 h)]]
+- 📄 [[Chapitre1_Architecture_Systemes_Rseaux_Windows.pdf|PDF Chapitre 1 — Architecture, Installation & Configuration]]
+- 📄 [[Chapitre2_ADDS.pdf|PDF Chapitre 2 — AD DS (Utilisateurs, Groupes & Ressources)]]
+- 📄 [[Chapitre3_Services_DNS_DHCP_GPO.pdf|PDF Chapitre 3 — Services DNS, DHCP, GPO & Clients]]
+- 📄 [[Chapitre4_Durcissement_Manuel_Etudiants.pdf|PDF Chapitre 4 — Sécurité, Hardening, Journalisation & Supervision]]
 
 ---
 
 ### 📖 I. Notes de Cours & Fiches de Révision (`cours/`)
 1. [[01_Cadrage_Lab_Adressage_IP_&_Fondamentaux_Windows|01. Cadrage, Architecture du Lab, Adressage IP & Fondamentaux Windows]] *(Notes du tableau oral)*
-   - Décodage intégral de la séance 1 (volume horaire, prérequis CCNA/CCNP, hyperviseurs Type 1 vs Type 2, P2V).
-   - Adressage IP & masque de sous-réseau pas à pas (`10.10.10.1/24` $\leftrightarrow$ `255.255.255.0`), passerelle, DNS, convention `SRV-DMAD-MSTR01` et `Local Net`.
-2. [[01_Chapitre1_Architecture_Installation_Configuration_Windows_Server|01. Chapitre 1 — Architecture, Installation & Configuration de Windows Server (Fiche de révision)]]
-   - Synthèse complète du polycopié officiel (Windows Server 2022) : rôle & principes, éditions (`Standard`/`Datacenter`/`Essentials`), `GUI` vs `Server Core`, noyau/services/registre/NTFS, `AD DS` vs promotion DC, dépendance DNS (`SRV`), topologie `192.168.10.0/24`, ports critiques, MMC/Sconfig, PowerShell-first, script `Inventory-Lab.ps1` et diagnostic en 4 couches.
+   - Décodage intégral de la séance 1 (volume horaire, prérequis CCNA/CCNP, hyperviseurs Type 1 vs Type 2, P2V, plan `10.10.10.1/24`).
+2. [[01_Chapitre1_Architecture_Installation_Configuration_Windows_Server|01. Chapitre 1 — Architecture, Installation & Configuration de Windows Server]] *(Sommaire §0–§1.16 + exercices corrigés)*
+   - Client–serveur, éditions vs GUI/Core, noyau/services/registre/NTFS, AD DS vs promotion, topologie `192.168.10.0/24`, ports, MMC/Sconfig, PowerShell, `Inventory-Lab.ps1`, diagnostic en 4 couches, 15 questions, QCM et 3 études de cas corrigées.
+3. [[02_Chapitre2_ADDS_Utilisateurs_Groupes_Ressources|02. Chapitre 2 — Active Directory Domain Services (AD DS) : Utilisateurs, Groupes & Ressources]] *(Sommaire Modules 1–6 + exercices corrigés)*
+   - Forêt/arbre/domaine/OU, `sAMAccountName`/`UPN`/`SID`, groupes `GG-`/`DL-`/`Universal`, modèle `AGDLP`, permissions effectives `SMB` + `NTFS`, promotion GUI & Core (`DSRM`), lab PowerShell (`cpstogo.local`), 15 questions de compréhension, 8 exercices et cas pratique *Adiyo Trading* corrigés.
+4. [[03_Chapitre3_DNS_DHCP_GPO_Integration_Clients|03. Chapitre 3 — DNS, DHCP, GPO & Intégration des Postes Clients]] *(Sommaire Modules 1–6 + exercices corrigés)*
+   - Triptyque & dépendances, enregistrements `A`/`PTR`/`CNAME`/`SRV`, DHCP (`DORA`, scope `CPSTOGO-LAN`, options `003`/`006`/`015`, autorisation `Add-DhcpServerInDC`), GPO (`LSDOU`, `Enforced`, `Block Inheritance`), jonction client & diagnostic (`nltest`, `w32tm`, `gpresult`), 15 questions, 8 exercices et travail personnel site distant corrigés.
+5. [[04_Chapitre4_Securite_Hardening_Journalisation_Supervision|04. Chapitre 4 — Sécurité, Hardening, Journalisation & Supervision]] *(Sommaire Modules 1–3 + Labs 1–5 + exercices corrigés)*
+   - 5 principes du hardening (`NLA`, `SMBv1`, `Spooler`, politique mots de passe, pare-feu `21`/`23`), journaux & `Event IDs` (`4625`, `4768`/`4769`, `4013`, `13508`), supervision (`Get-Counter`, `logman`), `WSUS` (`wsusutil.exe`), 9 questions de compréhension, 8 exercices et auto-validation des 5 Labs corrigés.
 
 ---
 
