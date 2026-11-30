@@ -92,11 +92,11 @@ Sans administration centralisée, chaque poste gère ses propres comptes et perm
 ### 2.1. Choisir une édition selon le besoin *(réf. §1.2.1, p. 4)*
 Le choix de l'**édition** (droits d'usage, licences, fonctions) et le choix de l'**option d'installation** (interface graphique ou non) sont **deux décisions indépendantes** (réf. §1.2.1, p. 4) :
 
-| Édition | Positionnement pédagogique | Points d'attention *(réf. §1.2.1, p. 4)* |
-| :--- | :--- | :--- |
-| **Standard** | Serveurs d'entreprise et virtualisation modérée | Droits de virtualisation liés aux licences par cœurs de l'hôte et aux conditions Microsoft (ne pas interpréter « 2 VMs » comme une limite matérielle universelle). |
-| **Datacenter** | Hôtes à forte densité de virtualisation et centres de données | Droits de virtualisation étendus conditionnés aux licences correspondantes et aux termes d'usage. |
-| **Essentials** | Certaines petites organisations selon la version | Vérifier la disponibilité, les limites et modalités propres à la version considérée. |
+| Édition        | Positionnement pédagogique                                    | Points d'attention *(réf. §1.2.1, p. 4)*                                                                                                                           |
+| :------------- | :------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Standard**   | Serveurs d'entreprise et virtualisation modérée               | Droits de virtualisation liés aux licences par cœurs de l'hôte et aux conditions Microsoft (ne pas interpréter « 2 VMs » comme une limite matérielle universelle). |
+| **Datacenter** | Hôtes à forte densité de virtualisation et centres de données | Droits de virtualisation étendus conditionnés aux licences correspondantes et aux termes d'usage.                                                                  |
+| **Essentials** | Certaines petites organisations selon la version              | Vérifier la disponibilité, les limites et modalités propres à la version considérée.                                                                               |
 
 ### 2.2. Desktop Experience (GUI) vs Server Core *(réf. §1.2.2, p. 4)*
 

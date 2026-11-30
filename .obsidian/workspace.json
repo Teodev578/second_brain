@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/cours/01_Chapitre1_Architecture_Installation_Configuration_Windows_Server.md",
-                "mode": "source",
+                "file": "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/cours/02_Chapitre2_ADDS_Utilisateurs_Groupes_Ressources.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "01_Chapitre1_Architecture_Installation_Configuration_Windows_Server"
+              "title": "02_Chapitre2_ADDS_Utilisateurs_Groupes_Ressources"
             }
           }
         ],
@@ -212,7 +212,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 244.42578125
+    "width": 252.453125
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -228,9 +228,10 @@
   },
   "active": "4eea0682ecdb312a",
   "lastOpenFiles": [
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/cours/Fiche_Revision_Intervalles_de_Confiance.md",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/cours/04_Chapitre4_Securite_Hardening_Journalisation_Supervision.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/cours/03_Chapitre3_DNS_DHCP_GPO_Integration_Clients.md",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/cours/04_Chapitre4_Securite_Hardening_Journalisation_Supervision.md",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/cours/01_Chapitre1_Architecture_Installation_Configuration_Windows_Server.md",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/cours/Fiche_Revision_Intervalles_de_Confiance.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/cours/02_Chapitre2_ADDS_Utilisateurs_Groupes_Ressources.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/pdf/Chapitre4_Durcissement_Manuel_Etudiants.pdf",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/pdf/Chapitre3_Services_DNS_DHCP_GPO.pdf",
@@ -247,7 +248,6 @@
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/exercices/TD1_Echantillonnage_et_Estimations.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/cours/01_Cadrage_Lab_Adressage_IP_&_Fondamentaux_Windows.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/exercices/Questionnaire_Revision_Chapitre_1.md",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/cours/01_Chapitre1_Architecture_Installation_Configuration_Windows_Server.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/exercices/TD3_Formules_et_Explications_Terre_a_Terre.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/ressources/Fiche_Video_Echantillonnage_et_Estimation.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/tp/TP1_Utilisation_du_Logiciel_R.md",
