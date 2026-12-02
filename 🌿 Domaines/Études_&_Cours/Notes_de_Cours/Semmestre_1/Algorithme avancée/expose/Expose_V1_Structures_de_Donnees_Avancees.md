@@ -71,17 +71,26 @@ Les **structures de données avancées** répondent à cet enjeu en optimisant c
 
 Dans une liste simplement chaînée, chaque élément appelé **nœud** (une unité stockant une donnée et un lien) ne référence que le suivant, ce qui impose un parcours à sens unique : pour accéder au nœud précédent, il faut reparcourir la liste depuis le début en `O(n)` (coût proportionnel au nombre d'éléments `n`). Deux variantes corrigent cette limite :
 
-- **La liste doublement chaînée** : chaque nœud contient deux **pointeurs** (des adresses mémoire vers d'autres nœuds) : `precedent` et `suivant`. Ce double lien autorise le parcours dans les deux sens et rend la suppression d'un nœud déjà repéré possible en `O(1)` (temps constant, indépendant de `n`) : il suffit de relier directement `precedent.suivant` à `suivant` et `suivant.precedent` à `precedent`, sans reparcourir la liste depuis la tête, au prix d'un pointeur supplémentaire en mémoire par nœud. Elle est très utilisée dans les caches **LRU** (*Least Recently Used*), où l'élément récemment consulté est déplacé en tête en `O(1)` tandis que le plus ancien (en queue) est évincé en `O(1)`.
-- **La liste circulaire** : le dernier nœud pointe vers le premier au lieu de `NULL` (absence d'élément suivant). L'absence de fin permet de passer continuellement d'un élément au suivant en boucle en `O(1)`. Cette organisation convient aux traitements cycliques, comme l'ordonnancement *Round-Robin* d'un système d'exploitation où chaque processus reçoit à tour de rôle un quantum de temps processeur.
+ **La liste doublement chaînée** : chaque nœud contient deux **pointeurs** (des adresses mémoire vers d'autres nœuds) : `precedent` et `suivant`. Ce double lien autorise le parcours dans les deux sens et rend la suppression d'un nœud déjà repéré possible en `O(1)` (temps constant, indépendant de `n`) : il suffit de relier directement `precedent.suivant` à `suivant` et `suivant.precedent` à `precedent`, sans reparcourir la liste depuis la tête, au prix d'un pointeur supplémentaire en mémoire par nœud. Elle est très utilisée dans les caches **LRU** (*Least Recently Used*), où l'élément récemment consulté est déplacé en tête en `O(1)` tandis que le plus ancien (en queue) est évincé en `O(1)`.
 
 ```mermaid
 graph LR
-    subgraph "Liste doublement chaînée"
+    subgraph DC["Liste doublement chaînée"]
         N1["Nœud A"] <--> N2["Nœud B"] <--> N3["Nœud C"]
     end
 ```
 
-*Figure 1 : Principe d'une liste doublement chaînée.*
+**La liste circulaire** : le dernier nœud pointe vers le premier au lieu de `NULL` (absence d'élément suivant). L'absence de fin permet de passer continuellement d'un élément au suivant en boucle en `O(1)`. Cette organisation convient aux traitements cycliques, comme l'ordonnancement *Round-Robin* d'un système d'exploitation où chaque processus reçoit à tour de rôle un quantum de temps processeur.
+
+```mermaid
+graph LR
+    subgraph LC["Liste circulaire"]
+        C1["Nœud A"] --> C2["Nœud B"] --> C3["Nœud C"]
+        C3 -. "retour tête" .-> C1
+    end
+```
+
+*Figure 1 : Principe d'une liste doublement chaînée et d'une liste circulaire.*
 
 ---
 
@@ -192,6 +201,27 @@ Les opérations élémentaires sont directes :
 1. **Enfiler `x`** : si `taille < N`, on écrit `x` à l'indice `queue`, puis on met à jour `queue = (queue + 1) mod N` et on incrémente `taille`. Sur la **Figure 4**, l'ajout suivant s'effectue en case `1`.
 2. **Défiler** : si `taille > 0`, on lit l'élément en `tete`, puis on met à jour `tete = (tete + 1) mod N` et on décrémente `taille`. Sur la **Figure 4**, on extrait `B` en case `3` (et lorsque `tete` quittera la case `4`, le modulo le ramènera en case `0` pour lire `D`).
 
+```pseudocode
+Procédure Enfiler(B, x)
+Début
+    Si B.taille < B.N Alors
+        B.tab[B.queue] <- x
+        B.queue <- (B.queue + 1) mod B.N
+        B.taille <- B.taille + 1
+    FinSi
+Fin
+
+Fonction Defiler(B)
+Début
+    Si B.taille > 0 Alors
+        x <- B.tab[B.tete]
+        B.tete <- (B.tete + 1) mod B.N
+        B.taille <- B.taille - 1
+        Retourner x
+    FinSi
+Fin
+```
+
 Toutes les opérations s'exécutent en `O(1)` strict, sans copie ni réallocation mémoire. Le buffer circulaire est largement utilisé pour les flux continus : tampons audio/vidéo, interfaces réseau et buffers d'entrées/sorties.
 
 ---
@@ -288,6 +318,28 @@ Sur la **Figure 5**, insérer `45` à l'indice `6` (enfant droit de `40`) entra�
 
 Sur la **Figure 5**, extraire `50` place `20` (indice `5`) à la racine ; `20` s'échange alors avec `40` (le plus grand entre `30` et `40`) pour retrouver une position valide. La complexité est également en `O(log n)`.
 
+```pseudocode
+Procédure SiftUp(T, i)
+Début
+    TantQue i > 0 et T[i] > T[(i - 1) // 2] Faire
+        Échanger T[i] et T[(i - 1) // 2]
+        i <- (i - 1) // 2
+    FinTantQue
+Fin
+
+Procédure SiftDown(T, i, n)
+Début
+    TantQue 2 * i + 1 < n Faire
+        g <- 2 * i + 1 ; d <- 2 * i + 2
+        max_idx <- g
+        Si d < n et T[d] > T[g] Alors max_idx <- d FinSi
+        Si T[i] >= T[max_idx] Alors Arrêter FinSi
+        Échanger T[i] et T[max_idx]
+        i <- max_idx
+    FinTantQue
+Fin
+```
+
 **Construction sur place (*Heapify*).**
 Construire un tas à partir d'un tableau quelconque par `n` insertions successives coûte `O(n log n)`. L'algorithme de Floyd (**Heapify**) construit le tas sur place en `O(n)` : il parcourt les nœuds internes en ordre inverse, du dernier parent (`n // 2 - 1`) jusqu'à la racine (`0`), en appliquant *Sift-Down* à chacun. On démarre à `n // 2 - 1` parce que les éléments situés aux indices `n // 2` à `n - 1` sont des **feuilles** (nœuds sans enfant), qui forment déjà des sous-tas valides d'un seul élément. La complexité reste linéaire car la moitié des nœuds sont des feuilles (aucune descente), un quart ne descendent au plus que d'un niveau, et seule la racine peut parcourir toute la hauteur.
 
@@ -356,6 +408,19 @@ flowchart LR
 *Figure 6 : Gestion d'une collision (`10` et `17`) par chaînage séparé et par sondage linéaire.*
 
 En adressage ouvert, la suppression est plus délicate qu'en chaînage séparé : sur la **Figure 6**, si l'on effaçait `10` en laissant la case `3` vide, une recherche ultérieure de `17` (pourtant présent en case `4`) s'arrêterait en case `3` et conclurait à tort que `17` est absent. On remplace donc la valeur retirée par un marqueur « supprimé » (*tombstone*) qui indique au sondage de poursuivre sa recherche.
+
+```pseudocode
+Fonction Rechercher(T, cle, m)
+Début
+    idx <- h(cle) mod m
+    Pour k de 0 à m - 1 Faire
+        pos <- (idx + k) mod m
+        Si T[pos] = VIDE Alors Retourner NonTrouvé FinSi
+        Si T[pos] != SUPPRIME et T[pos].cle = cle Alors Retourner T[pos].valeur FinSi
+    FinPour
+    Retourner NonTrouvé
+Fin
+```
 
 Le **Tableau 2** compare ces deux stratégies.
 
