@@ -59,7 +59,7 @@
 
 ## 1. Introduction
 
-En algorithmique, la performance d'un programme ne dépend pas uniquement de la logique de calcul, mais aussi de la manière dont les données sont organisées en mémoire. Si les structures de base — tableaux et listes simplement chaînées — suffisent pour des traitements élémentaires, elles montrent vite leurs limites en complexité temporelle et spatiale dès que les volumes augmentent ou que certaines opérations (recherche rapide, extraction de priorité, parcours bidirectionnel) deviennent critiques.
+En algorithmique, la performance d'un programme ne dépend pas uniquement de la logique de calcul, mais aussi de la manière dont les données sont organisées en mémoire. Si les structures de base comme les tableaux et listes simplement chaînées suffisent pour des traitements élémentaires, elles montrent vite leurs limites en complexité temporelle et spatiale dès que les volumes augmentent ou que certaines opérations (recherche rapide, extraction de priorité, parcours bidirectionnel) deviennent critiques.
 
 Les **structures de données avancées** répondent à cet enjeu en optimisant ces opérations clés, qui constituent la base des domaines comme les algorithmes de graphes, l'optimisation et les bases de données. Cet exposé présente quatre familles essentielles : les **listes chaînées avancées**, les **piles et files optimisées**, les **tas et files de priorité**, et les **tables de hachage**.
 
@@ -69,7 +69,7 @@ Les **structures de données avancées** répondent à cet enjeu en optimisant c
 
 ### 2.1 Listes doublement chaînées et listes circulaires
 
-Dans une liste simplement chaînée, chaque élément — appelé **nœud** (une unité stockant une donnée et un lien) — ne référence que le suivant, ce qui impose un parcours à sens unique : pour accéder au nœud précédent, il faut reparcourir la liste depuis le début en `O(n)` (coût proportionnel au nombre d'éléments `n`). Deux variantes corrigent cette limite :
+Dans une liste simplement chaînée, chaque élément appelé **nœud** (une unité stockant une donnée et un lien) ne référence que le suivant, ce qui impose un parcours à sens unique : pour accéder au nœud précédent, il faut reparcourir la liste depuis le début en `O(n)` (coût proportionnel au nombre d'éléments `n`). Deux variantes corrigent cette limite :
 
 - **La liste doublement chaînée** : chaque nœud contient deux **pointeurs** (des adresses mémoire vers d'autres nœuds) : `precedent` et `suivant`. Ce double lien autorise le parcours dans les deux sens et rend la suppression d'un nœud déjà repéré possible en `O(1)` (temps constant, indépendant de `n`) : il suffit de relier directement `precedent.suivant` à `suivant` et `suivant.precedent` à `precedent`, sans reparcourir la liste depuis la tête, au prix d'un pointeur supplémentaire en mémoire par nœud. Elle est très utilisée dans les caches **LRU** (*Least Recently Used*), où l'élément récemment consulté est déplacé en tête en `O(1)` tandis que le plus ancien (en queue) est évincé en `O(1)`.
 - **La liste circulaire** : le dernier nœud pointe vers le premier au lieu de `NULL` (absence d'élément suivant). L'absence de fin permet de passer continuellement d'un élément au suivant en boucle en `O(1)`. Cette organisation convient aux traitements cycliques, comme l'ordonnancement *Round-Robin* d'un système d'exploitation où chaque processus reçoit à tour de rôle un quantum de temps processeur.
@@ -92,10 +92,21 @@ Même lorsque ses éléments sont triés, une liste chaînée impose une recherc
 - **Niveau 0** : la liste triée complète contenant tous les éléments.
 - **Niveaux supérieurs** : des sous-listes ne contenant qu'une partie des nœuds, qui permettent de sauter plusieurs éléments à la fois.
 
-```text
-Niveau 2 :  TETE ------------------------------------------> [ 19 ] -----------------> NIL
-Niveau 1 :  TETE -------------> [ 7 ] ---------------------> [ 19 ] ---------> [ 25 ] -> NIL
-Niveau 0 :  TETE -> [ 3 ] ----> [ 7 ] ----> [ 12 ] --------> [ 19 ] -> [ 21 ] -> [ 25 ] -> NIL
+```mermaid
+flowchart TB
+    subgraph N2["Niveau 2 (raccourcis rapides)"]
+        direction LR
+        H2["TETE"] --> N2_19["19"] --> NIL2["NIL"]
+    end
+    subgraph N1["Niveau 1"]
+        direction LR
+        H1["TETE"] --> N1_7["7"] --> N1_19["19"] --> N1_25["25"] --> NIL1["NIL"]
+    end
+    subgraph N0["Niveau 0 (liste triée complète)"]
+        direction LR
+        H0["TETE"] --> N0_3["3"] --> N0_7["7"] --> N0_12["12"] --> N0_19["19"] --> N0_21["21"] --> N0_25["25"] --> NIL0["NIL"]
+    end
+    N2 ~~~ N1 ~~~ N0
 ```
 
 *Figure 2 : Exemple d'une Skip List à 3 niveaux.*
@@ -112,11 +123,9 @@ Une liste chaînée classique consomme beaucoup de mémoire en pointeurs (un par
 
 La **liste déroulée** (*Unrolled Linked List*) répond à ce problème en stockant dans chaque nœud un petit tableau contigu de capacité fixe `B` (par exemple 4 à 16 éléments), accompagné du nombre d'éléments présents `nb`.
 
-```text
-+--------------------+      +--------------------+      +--------------------+
-| nb: 3              |      | nb: 2              |      | nb: 3              |
-| [ 4 | 8 | 11 | _ ] | ---> | [ 15 | 20 | _ | _ ]| ---> | [ 23 | 30 | 34 | _ ]| ---> NIL
-+--------------------+      +--------------------+      +--------------------+
+```mermaid
+flowchart LR
+    B1["Nœud 1 | nb = 3 | 4 , 8 , 11 , _"] --> B2["Nœud 2 | nb = 2 | 15 , 20 , _ , _"] --> B3["Nœud 3 | nb = 3 | 23 , 30 , 34 , _"] --> NIL["NIL"]
 ```
 
 *Figure 3 : Liste déroulée avec des blocs de capacité `B = 4`.*
@@ -168,13 +177,12 @@ Pour éviter à la fois les décalages en `O(n)` et le gaspillage mémoire, le *
 
 La structure s'appuie sur trois variables : `tete` (indice du prochain élément à lire), `queue` (indice de la prochaine case libre) et `taille` (nombre d'éléments stockés). Ce compteur `taille` est indispensable : sans lui, la condition `tete == queue` serait ambiguë, car elle est vraie aussi bien lorsque le buffer est vide que lorsqu'il est plein.
 
-```text
-Tableau de capacité N = 5 (tete = 3, queue = 1, taille = 3) :
-Indices :    [ 0 ]   [ 1 ]   [ 2 ]   [ 3 ]   [ 4 ]
-Contenu :    [ D ]   [ _ ]   [ _ ]   [ B ]   [ C ]
-                       ^               ^
-                     queue            tete
-Ordre FIFO : B (case 3) -> C (case 4) -> D (case 0)
+```mermaid
+flowchart LR
+    subgraph BUF["Buffer circulaire (N = 5, taille = 3) — Ordre FIFO : B, C, D"]
+        C0["idx 0 : D"] --> C1["idx 1 : _ (queue)"] --> C2["idx 2 : _"] --> C3["idx 3 : B (tete)"] --> C4["idx 4 : C"]
+        C4 -. "(4 + 1) mod 5 = 0" .-> C0
+    end
 ```
 
 *Figure 4 : Représentation d'un buffer circulaire après plusieurs ajouts et retraits.*
@@ -252,9 +260,11 @@ graph TD
     N2 --> N5["20 (idx 5)"]
 ```
 
-```text
-Tableau correspondant :  [ 50 | 30 | 40 | 15 | 10 | 20 ]
-Indices :                   0    1    2    3    4    5
+```mermaid
+flowchart LR
+    subgraph TAB["Représentation implicite en tableau (indices 0 à 5)"]
+        T0["idx 0 : 50"] --- T1["idx 1 : 30"] --- T2["idx 2 : 40"] --- T3["idx 3 : 15"] --- T4["idx 4 : 10"] --- T5["idx 5 : 20"]
+    end
 ```
 
 *Figure 5 : Exemple d'un Max-Heap et sa représentation implicite en tableau.*
@@ -321,17 +331,26 @@ Deux stratégies principales permettent de résoudre les collisions :
   - **Sondage quadratique** (`+1², +2², +3²...`) : espace progressivement les sauts pour limiter le regroupement local.
   - **Double hachage** : calcule un pas propre à chaque clé via une seconde fonction `h2(cle)`, réduisant fortement le *clustering*.
 
-```text
-Tableau taille m = 7, fonction h(k) = k mod 7, clés insérées : 10 (-> 3), 17 (-> 3), 14 (-> 0)
 
-CHAÎNAGE SÉPARÉ                   ADRESSAGE OUVERT (Sondage linéaire)
-[0] -> [ 14 ]                     [0] : 14
-[1] -> NIL                        [1] : _
-[2] -> NIL                        [2] : _
-[3] -> [ 10 ] -> [ 17 ]           [3] : 10
-[4] -> NIL                        [4] : 17  (case 3 occupée -> décalée en 3+1)
-[5] -> NIL                        [5] : _
-[6] -> NIL                        [6] : _
+```mermaid
+flowchart LR
+    subgraph CS["Chaînage séparé — m = 7, h(k) = k mod 7 (clés : 14, 10, 17)"]
+        S0["idx 0"] --> V14["14"]
+        S1["idx 1"] --> SN1["NIL"]
+        S2["idx 2"] --> SN2["NIL"]
+        S3["idx 3"] --> V10["10"] --> V17["17"]
+        S4["idx 4"] --> SN4["NIL"]
+        S5["idx 5"] --> SN5["NIL"]
+        S6["idx 6"] --> SN6["NIL"]
+    end
+```
+
+```mermaid
+flowchart LR
+    subgraph AO["Adressage ouvert (sondage linéaire) — m = 7, h(k) = k mod 7"]
+        O0["idx 0 : 14"] --- O1["idx 1 : _"] --- O2["idx 2 : _"] --- O3["idx 3 : 10"] --- O4["idx 4 : 17"] --- O5["idx 5 : _"] --- O6["idx 6 : _"]
+        O3 -. "collision : +1" .-> O4
+    end
 ```
 
 *Figure 6 : Gestion d'une collision (`10` et `17`) par chaînage séparé et par sondage linéaire.*
