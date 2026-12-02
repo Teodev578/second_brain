@@ -33,7 +33,7 @@
 - **Tableaux classiques** : accès par indice en `O(1)`, mais insertions/suppressions au milieu en `O(n)` et taille figée ou réallocations coûteuses.
 - **Listes simplement chaînées** : taille dynamique, mais parcours unidirectionnel en `O(n)` et dispersion en RAM.
 - **Enjeu** : maîtriser la complexité pour des domaines clés du cours (graphes, optimisation, bases de données).
-- *Problématique : comment organiser les données en mémoire pour maintenir un coût réduit sur les opérations critiques lors du passage à l'échelle ?*
+- *Problématique : comment organiser les données en mémoire pour maintenir un coût réduit sur les opérations critiques quand le volume de données augmente fortement ?*
 
 **Plan de l'exposé :**
 1. Listes chaînées avancées
@@ -78,7 +78,7 @@ graph LR
 ### Accélérer la recherche et exploiter le cache CPU
 
 - **Liste à sauts (*Skip List*, Pugh, 1990)** : superpose des niveaux de raccourcis probabilistes (`p = 1/2`) -> `log₂(n)` niveaux et opérations en **`O(log n)` en moyenne** (ex. *Sorted Sets* de Redis).
-- **Liste déroulée (*Unrolled Linked List*)** : chaque nœud stocke un petit tableau contigu de capacité `B` -> moins de pointeurs et chargement groupé en **ligne de cache CPU**.
+- **Liste déroulée (*Unrolled Linked List*)** : chaque nœud stocke un petit tableau (cases qui se suivent en mémoire) de capacité `B` -> moins de pointeurs et chargement groupé en **ligne de cache CPU**.
 
 ```mermaid
 flowchart TB
@@ -102,7 +102,7 @@ flowchart LR
     B1["Nœud 1 | nb = 3 | 4 , 8 , 11 , _"] --> B2["Nœud 2 | nb = 2 | 15 , 20 , _ , _"] --> B3["Nœud 3 | nb = 3 | 23 , 30 , 34 , _"] --> NIL["NIL"]
 ```
 
-> **Notes orateur (Binôme 1 — ~2 min) :** Tracer rapidement la recherche de `12` du niveau 2 vers le niveau 0 sur le schéma, puis souligner l'apport matériel de la liste déroulée (cache CPU + scission de bloc).
+> **Notes orateur (Binôme 1 — ~2 min) :** Tracer rapidement la recherche de `12` du niveau 2 vers le niveau 0 sur le schéma, puis souligner l'apport matériel de la liste déroulée (cache CPU + découpage de bloc).
 
 ---
 
@@ -132,8 +132,8 @@ flowchart LR
 ### Étendre piles et files sans perte de performance
 
 - **File à double extrémité (*Deque*)** : ajout/retrait aux deux extrémités en `O(1)` (historique `Ctrl+Z`, fenêtre glissante, *Work Stealing* multi-cœur).
-- **Pile avec `min` en `O(1)`** : une pile auxiliaire mémorise le minimum courant à chaque étage (`[5, 3, 7, 2]` -> `[5, 3, 3, 2]`).
-- **File simulée par deux piles (`Entree` / `Sortie`)** : transfert paresseux uniquement quand `Sortie` est vide -> **au plus 3 opérations par élément**, soit **`O(1)` amorti**.
+- **Pile avec `min` en `O(1)`** : une pile secondaire mémorise le minimum courant à chaque étage (`[5, 3, 7, 2]` -> `[5, 3, 3, 2]`).
+- **File simulée par deux piles (`Entree` / `Sortie`)** : transfert seulement quand `Sortie` est vide -> **au plus 3 opérations par élément**, soit **`O(1)` amorti**.
 
 ```mermaid
 flowchart LR
@@ -155,7 +155,7 @@ flowchart LR
 ### Extraire l'élément prioritaire en `O(log n)`
 
 - **File de priorité (type abstrait)** vs **Tas binaire (structure concrète)**.
-- **Invariants du tas** : arbre binaire presque complet + ordre parent/enfants (**Max-Heap** : racine max ; **Min-Heap** : racine min).
+- **Règles du tas** : arbre binaire presque complet + ordre parent/enfants (**Max-Heap** : racine max ; **Min-Heap** : racine min).
 - **Stockage sans pointeurs en tableau** : parent `(i - 1) // 2`, gauche `2i + 1`, droite `2i + 2`.
 
 ```mermaid
@@ -184,7 +184,7 @@ flowchart LR
 
 - **Insertion (*Sift-Up*) — `O(log n)`** : ajout en fin de tableau puis remontée tant que l'élément dépasse son parent.
 - **Extraction (*Sift-Down*) — `O(log n)`** : remplacement de la racine par le dernier élément puis descente vers le plus prioritaire des deux enfants.
-- **Construction *Heapify* — `O(n)`** : descente appliquée uniquement aux nœuds internes (`n // 2 - 1` jusqu'à `0`).
+- **Construction *Heapify* — `O(n)`** : descente appliquée uniquement aux nœuds qui ont au moins un enfant (`n // 2 - 1` jusqu'à `0`).
 - **Applications** : **Heapsort** (`O(n log n)` en place), ordonnanceur système, **Dijkstra** (`O((V + E) log V)` au lieu de `O(V²)`).
 
 > **Notes orateur (Binôme 2 — ~1 min 30) :** Insister sur deux points clés : pourquoi *Sift-Down* choisit le plus grand enfant en Max-Heap, et pourquoi *Heapify* est linéaire en `O(n)` plutôt qu'en `O(n log n)`.
@@ -195,7 +195,7 @@ flowchart LR
 
 ### Accéder à une clé en `O(1)` en moyenne
 
-- **Principe** : `indice = h(cle) mod m` (fonction déterministe, rapide, uniforme).
+- **Principe** : `indice = h(cle) mod m` (fonction stable, rapide, uniforme).
 - **Collisions** inévitables : deux stratégies de résolution :
   - **Chaînage séparé** : une liste chaînée par case.
   - **Adressage ouvert** : sondage dans le tableau (linéaire, quadratique, double hachage) + marqueur *tombstone* à la suppression.
@@ -239,7 +239,7 @@ flowchart LR
 | Structure | Recherche / Accès | Insertion | Suppression | Point fort |
 | :--- | :---: | :---: | :---: | :--- |
 | **Liste doublement chaînée** | `O(n)` | Extrémités : `O(1)` | Nœud connu : `O(1)` | Retrait rapide sur référence |
-| **Liste à sauts** | `O(log n)` moy. | `O(log n)` moy. | `O(log n)` moy. | Données triées sans rotations |
+| **Liste à sauts** | `O(log n)` moy. | `O(log n)` moy. | `O(log n)` moy. | Données triées sans réorganiser d'arbre |
 | **Liste déroulée** | `O(n)` (rapide) | `O(1)` (à `B` fixé) | `O(1)` (à `B` fixé) | Cache CPU et peu de pointeurs |
 | **Buffer circulaire / Deque** | Bouts : `O(1)` | Bouts : `O(1)` | Bouts : `O(1)` | Flux continu sans décalage |
 | **Tas binaire** | Sommet : `O(1)` | `O(log n)` | Sommet : `O(log n)` | Extraction immédiate de priorité |
@@ -255,7 +255,7 @@ flowchart LR
 
 ### Ce qu'il faut retenir
 
-- Aucune structure n'est universelle : tout repose sur un **compromis** entre vitesse des opérations critiques, mémoire et cache CPU.
+- Aucune structure n'est la meilleure partout : tout repose sur un **compromis** entre vitesse des opérations critiques, mémoire et cache CPU.
 - Bien choisir sa structure fait passer un algorithme de `O(n²)` à `O(n log n)` ou `O(n)`.
 - **Ouverture vers la suite du cours** : ces briques forment le socle direct des **algorithmes de graphes** (pile -> DFS, file -> BFS, tas -> Dijkstra) et de l'**optimisation**.
 
@@ -268,6 +268,6 @@ flowchart LR
 1. **Pourquoi utiliser une liste à sauts (*Skip List*) plutôt qu'une table de hachage si le hachage est en `O(1)` ?**
    - *Réponse :* Une table de hachage ne conserve pas l'ordre des clés (`O(n)` pour trouver le min/max ou une plage de valeurs), alors qu'une liste à sauts garde les données triées et répond aux requêtes d'intervalle en `O(log n + k)`.
 2. **Pourquoi `Heapify` coûte-t-il `O(n)` et non `O(n log n)` ?**
-   - *Réponse :* La moitié des éléments sont des feuilles (0 descente), un quart ne descendent au plus que d'un niveau, et seule la racine parcourt toute la hauteur `log n` ; la somme géométrique reste bornée par `2n`, soit `O(n)`.
+   - *Réponse :* La moitié des éléments sont des feuilles (0 descente), un quart ne descendent au plus que d'un niveau, et seule la racine parcourt toute la hauteur `log n` ; au total, le nombre de descentes ne dépasse pas `2n`, soit `O(n)`.
 3. **Quelle est la différence entre `O(1)` strict et `O(1)` amorti ?**
    - *Réponse :* En `O(1)` strict (comme le buffer circulaire), chaque opération individuelle prend un temps constant ; en `O(1)` amorti (comme le *Rehashing* ou la file à deux piles), une opération isolée peut coûter `O(n)`, mais elle reste suffisamment rare pour que le coût moyen sur toute la séquence reste constant.
