@@ -33,6 +33,7 @@
 - **Tableaux classiques** : accès par indice en `O(1)`, mais insertions/suppressions au milieu en `O(n)` et taille figée ou réallocations coûteuses.
 - **Listes simplement chaînées** : taille dynamique, mais parcours unidirectionnel en `O(n)` et dispersion en RAM.
 - **Enjeu** : maîtriser la complexité pour des domaines clés du cours (graphes, optimisation, bases de données).
+- *Problématique : comment organiser les données en mémoire pour maintenir un coût réduit sur les opérations critiques lors du passage à l'échelle ?*
 
 **Plan de l'exposé :**
 1. Listes chaînées avancées
@@ -50,13 +51,18 @@
 
 - **Liste doublement chaînée** : deux pointeurs (`precedent`, `suivant`) -> parcours aller-retour et suppression d'un nœud connu en `O(1)`.
 - **Application clé** : caches **LRU** (déplacement en tête et éviction en queue en `O(1)`).
-- **Liste circulaire** : le dernier nœud pointe sur le premier -> boucle continue sans `NULL`, idéale pour l'ordonnancement *Round-Robin*.
 
 ```mermaid
 graph LR
     subgraph DC["Liste doublement chaînée"]
         N1["Nœud A"] <--> N2["Nœud B"] <--> N3["Nœud C"]
     end
+```
+
+- **Liste circulaire** : le dernier nœud pointe sur le premier -> boucle continue sans `NULL`, idéale pour l'ordonnancement *Round-Robin*.
+
+```mermaid
+graph LR
     subgraph LC["Liste circulaire"]
         C1["Nœud A"] --> C2["Nœud B"] --> C3["Nœud C"]
         C3 -. "retour tête" .-> C1
@@ -67,12 +73,12 @@ graph LR
 
 ---
 
-## Slide 4 — Skip Lists et Listes déroulées
+## Slide 4 — Listes à sauts et Listes déroulées
 
 ### Accélérer la recherche et exploiter le cache CPU
 
-- **Skip List** : superpose des niveaux de raccourcis probabilistes (`p = 1/2`) -> `log₂(n)` niveaux et opérations en **`O(log n)` en moyenne** (ex. *Sorted Sets* de Redis).
-- **Unrolled Linked List** : chaque nœud stocke un petit tableau contigu de capacité `B` -> moins de pointeurs et chargement groupé en **ligne de cache CPU**.
+- **Liste à sauts (*Skip List*, Pugh, 1990)** : superpose des niveaux de raccourcis probabilistes (`p = 1/2`) -> `log₂(n)` niveaux et opérations en **`O(log n)` en moyenne** (ex. *Sorted Sets* de Redis).
+- **Liste déroulée (*Unrolled Linked List*)** : chaque nœud stocke un petit tableau contigu de capacité `B` -> moins de pointeurs et chargement groupé en **ligne de cache CPU**.
 
 ```mermaid
 flowchart TB
@@ -125,9 +131,20 @@ flowchart LR
 
 ### Étendre piles et files sans perte de performance
 
-- **Deque (*Double-Ended Queue*)** : ajout/retrait aux deux extrémités en `O(1)` (historique `Ctrl+Z`, fenêtre glissante, *Work Stealing* multi-cœur).
+- **File à double extrémité (*Deque*)** : ajout/retrait aux deux extrémités en `O(1)` (historique `Ctrl+Z`, fenêtre glissante, *Work Stealing* multi-cœur).
 - **Pile avec `min` en `O(1)`** : une pile auxiliaire mémorise le minimum courant à chaque étage (`[5, 3, 7, 2]` -> `[5, 3, 3, 2]`).
 - **File simulée par deux piles (`Entree` / `Sortie`)** : transfert paresseux uniquement quand `Sortie` est vide -> **au plus 3 opérations par élément**, soit **`O(1)` amorti**.
+
+```mermaid
+flowchart LR
+    subgraph E["Pile Entree (ajouts)"]
+        EA["fond : A"] --- EB["B"] --- EC["sommet : C"]
+    end
+    subgraph S["Pile Sortie (retraits FIFO)"]
+        SC["fond : C"] --- SB["B"] --- SA["sommet : A"]
+    end
+    E -. "transfert si Sortie vide" .-> S
+```
 
 > **Notes orateur (Binôme 1 — ~1 min 30) :** Donner l'exemple chiffré rapide des deux piles (`A, B, C` transférés en `C, B, A`), puis passer la parole au Binôme 2 pour la partie tas et hachage.
 
@@ -222,13 +239,13 @@ flowchart LR
 | Structure | Recherche / Accès | Insertion | Suppression | Point fort |
 | :--- | :---: | :---: | :---: | :--- |
 | **Liste doublement chaînée** | `O(n)` | Extrémités : `O(1)` | Nœud connu : `O(1)` | Retrait rapide sur référence |
-| **Skip List** | `O(log n)` moy. | `O(log n)` moy. | `O(log n)` moy. | Données triées sans rotations |
+| **Liste à sauts** | `O(log n)` moy. | `O(log n)` moy. | `O(log n)` moy. | Données triées sans rotations |
 | **Liste déroulée** | `O(n)` (rapide) | `O(1)` (à `B` fixé) | `O(1)` (à `B` fixé) | Cache CPU et peu de pointeurs |
-| **Ring Buffer / Deque** | Bouts : `O(1)` | Bouts : `O(1)` | Bouts : `O(1)` | Flux continu sans décalage |
+| **Buffer circulaire / Deque** | Bouts : `O(1)` | Bouts : `O(1)` | Bouts : `O(1)` | Flux continu sans décalage |
 | **Tas binaire** | Sommet : `O(1)` | `O(log n)` | Sommet : `O(log n)` | Extraction immédiate de priorité |
 | **Table de hachage** | `O(1)` moy. | `O(1)` amorti | `O(1)` moy. | Accès direct par clé |
 
-- **Clé sans ordre** -> Table de hachage | **Tri dynamique** -> *Skip List* | **Priorité** -> Tas | **Flux FIFO** -> *Ring Buffer* / Deque.
+- **Clé sans ordre** -> Table de hachage | **Tri dynamique** -> Liste à sauts | **Priorité** -> Tas | **Flux FIFO** -> Buffer circulaire / Deque.
 
 > **Notes orateur (Binôme 2 — ~1 min 30) :** Ne pas lire chaque case du tableau : dégager les 4 règles de décision en bas de slide pour montrer quel outil choisir face à un problème donné.
 
@@ -248,9 +265,9 @@ flowchart LR
 
 ## Slide Bonus — Questions probables (Q&A)
 
-1. **Pourquoi utiliser une *Skip List* plutôt qu'une table de hachage si le hachage est en `O(1)` ?**
-   - *Réponse :* Une table de hachage ne conserve pas l'ordre des clés (`O(n)` pour trouver le min/max ou une plage de valeurs), alors qu'une *Skip List* garde les données triées et répond aux requêtes d'intervalle en `O(log n + k)`.
+1. **Pourquoi utiliser une liste à sauts (*Skip List*) plutôt qu'une table de hachage si le hachage est en `O(1)` ?**
+   - *Réponse :* Une table de hachage ne conserve pas l'ordre des clés (`O(n)` pour trouver le min/max ou une plage de valeurs), alors qu'une liste à sauts garde les données triées et répond aux requêtes d'intervalle en `O(log n + k)`.
 2. **Pourquoi `Heapify` coûte-t-il `O(n)` et non `O(n log n)` ?**
    - *Réponse :* La moitié des éléments sont des feuilles (0 descente), un quart ne descendent au plus que d'un niveau, et seule la racine parcourt toute la hauteur `log n` ; la somme géométrique reste bornée par `2n`, soit `O(n)`.
 3. **Quelle est la différence entre `O(1)` strict et `O(1)` amorti ?**
-   - *Réponse :* En `O(1)` strict (comme le *Ring Buffer*), chaque opération individuelle prend un temps constant ; en `O(1)` amorti (comme le *Rehashing* ou la file à deux piles), une opération isolée peut coûter `O(n)`, mais elle reste suffisamment rare pour que le coût moyen sur toute la séquence reste constant.
+   - *Réponse :* En `O(1)` strict (comme le buffer circulaire), chaque opération individuelle prend un temps constant ; en `O(1)` amorti (comme le *Rehashing* ou la file à deux piles), une opération isolée peut coûter `O(n)`, mais elle reste suffisamment rare pour que le coût moyen sur toute la séquence reste constant.

@@ -59,9 +59,9 @@
 
 ## 1. Introduction
 
-En algorithmique, la performance d'un programme ne dépend pas uniquement de la logique de calcul, mais aussi de la manière dont les données sont organisées en mémoire. Si les structures de base comme les tableaux et listes simplement chaînées suffisent pour des traitements élémentaires, elles montrent vite leurs limites en complexité temporelle et spatiale dès que les volumes augmentent ou que certaines opérations (recherche rapide, extraction de priorité, parcours bidirectionnel) deviennent critiques.
+En algorithmique, la performance d'un programme ne dépend pas uniquement de la logique de calcul, mais aussi de la manière dont les données sont organisées en mémoire. Si les structures de base — tableaux et listes simplement chaînées — suffisent pour des traitements élémentaires, elles montrent vite leurs limites en complexité temporelle et spatiale dès que les volumes augmentent ou que certaines opérations (recherche rapide, extraction de priorité, parcours bidirectionnel) deviennent critiques. Dès lors, une question centrale se pose : *comment structurer les données en mémoire afin de maintenir un coût réduit sur les opérations critiques lorsque le volume d'information passe à l'échelle ?*
 
-Les **structures de données avancées** répondent à cet enjeu en optimisant ces opérations clés, qui constituent la base des domaines comme les algorithmes de graphes, l'optimisation et les bases de données. Cet exposé présente quatre familles essentielles : les **listes chaînées avancées**, les **piles et files optimisées**, les **tas et files de priorité**, et les **tables de hachage**.
+Les **structures de données avancées** répondent à cet enjeu en optimisant ces opérations clés, qui constituent le socle de domaines étudiés dans ce cours comme les algorithmes de graphes, l'optimisation et les bases de données [4]. Cet exposé présente quatre familles essentielles : les **listes chaînées avancées**, les **piles et files optimisées**, les **tas et files de priorité**, et les **tables de hachage**.
 
 ---
 
@@ -96,7 +96,7 @@ graph LR
 
 ### 2.2 Listes à sauts (*Skip Lists*) : recherche probabiliste en `O(log n)`
 
-Même lorsque ses éléments sont triés, une liste chaînée impose une recherche linéaire en `O(n)`, car on ne peut pas accéder directement au milieu comme dans un tableau. La **liste à sauts** (*Skip List*, William Pugh, 1990) résout ce problème en ajoutant plusieurs niveaux de raccourcis au-dessus de la liste triée :
+Même lorsque ses éléments sont triés, une liste chaînée impose une recherche linéaire en `O(n)`, car on ne peut pas accéder directement au milieu comme dans un tableau. La **liste à sauts** (*Skip List*), introduite par William Pugh en 1990 [3], résout ce problème en ajoutant plusieurs niveaux de raccourcis au-dessus de la liste triée :
 
 **Niveau 0** : la liste triée complète contenant tous les éléments.
 
@@ -119,7 +119,7 @@ flowchart TB
     N2 ~~~ N1 ~~~ N0
 ```
 
-*Figure 2 : Exemple d'une Skip List à 3 niveaux.*
+*Figure 2 : Exemple d'une liste à sauts à 3 niveaux.*
 
 **Recherche.** On part toujours de la tête au niveau le plus haut. Tant que le nœud suivant est inférieur ou égal à la valeur cherchée, on avance ; dès qu'il la dépasse, on descend d'un niveau. Sur la **Figure 2**, `19` est trouvé en un saut au niveau 2. Pour chercher `12` : au niveau 2, `19 > 12`, donc on descend au niveau 1 ; au niveau 1, `7 <= 12` permet d'avancer jusqu'à `7`, puis `19 > 12` fait descendre au niveau 0, où l'on atteint `12` en un seul pas.
 
@@ -159,8 +159,8 @@ Le **Tableau 1** résume les performances et les usages des différentes variant
 | **Liste simple** | `O(n)` | `O(1)` (en tête) | `O(n)` (précédent à chercher) | 1 pointeur/nœud, cache faible | Piles simples, listes d'adjacence |
 | **Liste doublement chaînée** | `O(n)` | `O(1)` | `O(1)` | 2 pointeurs/nœud, cache faible | Caches LRU, historiques |
 | **Liste circulaire** | `O(n)` | `O(1)` | `O(1)` (si double lien) | Sans `NIL`, cache faible | Ordonnancement *Round-Robin* |
-| **Skip List** | `O(log n)` (moy.) | `O(log n)` (moy.) | `O(log n)` (moy.) | Plusieurs pointeurs/nœud | Index triés en mémoire (Redis) |
-| **Unrolled Linked List** | `O(n)` (plus rapide) | `O(1)` (à `B` fixé) | `O(1)` (à `B` fixé) | Peu de pointeurs, **bon cache** | Éditeurs de texte, gros tampons |
+| **Liste à sauts** | `O(log n)` (moy.) | `O(log n)` (moy.) | `O(log n)` (moy.) | Plusieurs pointeurs/nœud | Index triés en mémoire (Redis) |
+| **Liste déroulée** | `O(n)` (plus rapide) | `O(1)` (à `B` fixé) | `O(1)` (à `B` fixé) | Peu de pointeurs, **bon cache** | Éditeurs de texte, gros tampons |
 
 *Tableau 1 : Comparaison des listes chaînées classiques et avancées.*
 
@@ -233,7 +233,7 @@ Toutes les opérations s'exécutent en `O(1)` strict, sans copie ni réallocatio
 
 ### 3.3 File à double extrémité (*Deque*)
 
-Une **Deque** (*Double-Ended Queue*) généralise la pile et la file en autorisant l'insertion et la suppression **aux deux extrémités** (tête et queue) en `O(1)`. Elle est généralement implémentée à l'aide d'un buffer circulaire redimensionnable — où l'insertion en tête recule simplement l'indice via `(tete - 1 + N) mod N` — ou de blocs chaînés (comme `collections.deque` en Python).
+Une **file à double extrémité**, couramment appelée **Deque** (*Double-Ended Queue*), généralise la pile et la file en autorisant l'insertion et la suppression **aux deux extrémités** (tête et queue) en `O(1)`. Elle est généralement implémentée à l'aide d'un buffer circulaire redimensionnable — où l'insertion en tête recule simplement l'indice via `(tete - 1 + N) mod N` — ou de blocs chaînés (comme `collections.deque` en Python).
 
 Ses principaux cas d'usage incluent :
 
@@ -247,13 +247,26 @@ Ses principaux cas d'usage incluent :
 
 ### 3.4 Optimisations algorithmiques : pile avec `min`/`max` en `O(1)` et file à deux piles
 
-Deux constructions classiques permettent d'enrichir des piles standards tout en conservant une complexité en `O(1)` :
+Deux constructions classiques permettent d'enrichir des piles standards tout en conservant une complexité en `O(1)` [2] :
 
 **Pile avec accès au minimum (ou maximum) en `O(1)`** : rechercher le minimum d'une pile par parcours coûte `O(n)`. Pour y accéder en `O(1)`, on maintient une **pile auxiliaire** synchronisée qui mémorise le minimum courant à chaque niveau : à chaque `empiler(x)`, on empile `min(x, sommet_aux)` dans la pile auxiliaire, et à chaque `depiler()`, on dépile les deux piles simultanément (au prix d'un espace supplémentaire en `O(n)`). Par exemple, empiler `5`, `3`, `7`, `2` produit la pile auxiliaire `[5, 3, 3, 2]` ; après un `depiler()` qui retire `2`, le sommet auxiliaire redonne immédiatement `3` comme nouveau minimum.
 
 **File FIFO simulée par deux piles (`Entree` et `Sortie`)** : pour **enfiler**, chaque nouvel élément est empilé dans `Entree` en `O(1)` ; pour **défiler**, on dépile depuis `Sortie`, et lorsque `Sortie` est vide, on transfère l'ensemble des éléments de `Entree` vers `Sortie`, ce qui inverse leur ordre et place l'élément le plus ancien au sommet.
 
 Par exemple, enfiler `A`, `B`, `C` place `[A, B, C]` dans `Entree` ; au premier `defiler()`, le transfert remplit `Sortie = [C, B, A]` et extrait `A`, puis les retraits suivants de `B` et `C` deviennent directs en `O(1)`. Bien qu'un transfert ponctuel coûte `O(n)`, chaque élément ne subit au plus que **trois opérations** durant son cycle de vie (empilement dans `Entree`, transfert vers `Sortie`, dépilement de `Sortie`). La complexité moyenne de chaque opération reste donc en **`O(1)` amorti** (coût moyen lissé sur une suite d'opérations).
+
+```mermaid
+flowchart LR
+    subgraph E["Pile Entree (ajouts)"]
+        EA["fond : A"] --- EB["B"] --- EC["sommet : C"]
+    end
+    subgraph S["Pile Sortie (retraits FIFO)"]
+        SC["fond : C"] --- SB["B"] --- SA["sommet : A"]
+    end
+    E -. "transfert si Sortie vide" .-> S
+```
+
+*Figure 5 : Simulation d'une file FIFO à l'aide de deux piles (`Entree` et `Sortie`).*
 
 ---
 
@@ -290,7 +303,7 @@ graph TD
     N2 --> N5["20 (idx 5)"]
 ```
 
-Parce que l'arbre est presque complet, un parcours niveau par niveau remplit le tableau contigu (à partir de l'indice `0`) sans aucun vide, ce qui évite tout pointeur et garantit l'exactitude des formules d'indices. Pour un nœud à l'indice `i`, son parent se trouve à `(i - 1) // 2`, son enfant gauche à `2 * i + 1` et son enfant droit à `2 * i + 2`. Sur la **Figure 5**, le nœud `30` (indice `1`) a ainsi pour parent `(1 - 1) // 2 = 0` (`50`), pour enfant gauche `2 * 1 + 1 = 3` (`15`) et pour enfant droit `2 * 1 + 2 = 4` (`10`).
+Parce que l'arbre est presque complet, un parcours niveau par niveau remplit le tableau contigu (à partir de l'indice `0`) sans aucun vide, ce qui évite tout pointeur et garantit l'exactitude des formules d'indices. Pour un nœud à l'indice `i`, son parent se trouve à `(i - 1) // 2`, son enfant gauche à `2 * i + 1` et son enfant droit à `2 * i + 2`. Sur la **Figure 6**, le nœud `30` (indice `1`) a ainsi pour parent `(1 - 1) // 2 = 0` (`50`), pour enfant gauche `2 * 1 + 1 = 3` (`15`) et pour enfant droit `2 * 1 + 2 = 4` (`10`).
 
 ```mermaid
 flowchart LR
@@ -299,7 +312,7 @@ flowchart LR
     end
 ```
 
-*Figure 5 : Exemple d'un Max-Heap et sa représentation implicite en tableau.*
+*Figure 6 : Exemple d'un Max-Heap et sa représentation implicite en tableau.*
 
 ---
 
@@ -307,7 +320,7 @@ flowchart LR
 
 Les opérations sur un tas s'appuient sur deux réajustements locaux le long d'une branche de l'arbre.
 
-**Insertion (*Sift-Up*).** La nouvelle valeur est d'abord ajoutée à la fin du tableau afin de préserver la forme presque complète, puis elle remonte par échanges successifs avec son parent tant qu'elle est plus prioritaire que lui. Sur la **Figure 5**, insérer `45` à l'indice `6` (enfant droit de `40`) entraîne un échange avec `40` (indice `2`), puis l'arrêt sous `50` (indice `0`). Le nombre d'échanges étant borné par la hauteur de l'arbre, le coût est en `O(log n)`.
+**Insertion (*Sift-Up*).** La nouvelle valeur est d'abord ajoutée à la fin du tableau afin de préserver la forme presque complète, puis elle remonte par échanges successifs avec son parent tant qu'elle est plus prioritaire que lui. Sur la **Figure 6**, insérer `45` à l'indice `6` (enfant droit de `40`) entraîne un échange avec `40` (indice `2`), puis l'arrêt sous `50` (indice `0`). Le nombre d'échanges étant borné par la hauteur de l'arbre, le coût est en `O(log n)`.
 
 ```pseudocode
 Procédure SiftUp(T, i)
@@ -319,7 +332,7 @@ Début
 Fin
 ```
 
-**Extraction du sommet (*Sift-Down*).** Après récupération de la racine (indice `0`), le dernier élément du tableau est déplacé à l'indice `0` pour conserver la structure compacte, puis il redescend par échanges successifs avec le plus prioritaire de ses deux enfants jusqu'à rétablir la propriété du tas. Choisir le plus prioritaire est indispensable : dans un Max-Heap, promouvoir le plus petit des deux enfants violerait aussitôt la propriété du tas vis-à-vis de son frère. Sur la **Figure 5**, extraire `50` place `20` (indice `5`) à la racine ; `20` s'échange alors avec `40` (le plus grand entre `30` et `40`) pour retrouver une position valide. La complexité est également en `O(log n)`.
+**Extraction du sommet (*Sift-Down*).** Après récupération de la racine (indice `0`), le dernier élément du tableau est déplacé à l'indice `0` pour conserver la structure compacte, puis il redescend par échanges successifs avec le plus prioritaire de ses deux enfants jusqu'à rétablir la propriété du tas. Choisir le plus prioritaire est indispensable : dans un Max-Heap, promouvoir le plus petit des deux enfants violerait aussitôt la propriété du tas vis-à-vis de son frère. Sur la **Figure 6**, extraire `50` place `20` (indice `5`) à la racine ; `20` s'échange alors avec `40` (le plus grand entre `30` et `40`) pour retrouver une position valide. La complexité est également en `O(log n)`.
 
 ```pseudocode
 Procédure SiftDown(T, i, n)
@@ -336,7 +349,7 @@ Fin
 ```
 
 **Construction sur place (*Heapify*).**
-Construire un tas à partir d'un tableau quelconque par `n` insertions successives coûte `O(n log n)`. L'algorithme de Floyd (**Heapify**) construit le tas sur place en `O(n)` : il parcourt les nœuds internes en ordre inverse, du dernier parent (`n // 2 - 1`) jusqu'à la racine (`0`), en appliquant *Sift-Down* à chacun. On démarre à `n // 2 - 1` parce que les éléments situés aux indices `n // 2` à `n - 1` sont des **feuilles** (nœuds sans enfant), qui forment déjà des sous-tas valides d'un seul élément. La complexité reste linéaire car la moitié des nœuds sont des feuilles (aucune descente), un quart ne descendent au plus que d'un niveau, et seule la racine peut parcourir toute la hauteur.
+Construire un tas à partir d'un tableau quelconque par `n` insertions successives coûte `O(n log n)`. L'algorithme de Floyd (**Heapify**) construit le tas sur place en `O(n)` [1] : il parcourt les nœuds internes en ordre inverse, du dernier parent (`n // 2 - 1`) jusqu'à la racine (`0`), en appliquant *Sift-Down* à chacun. On démarre à `n // 2 - 1` parce que les éléments situés aux indices `n // 2` à `n - 1` sont des **feuilles** (nœuds sans enfant), qui forment déjà des sous-tas valides d'un seul élément. La complexité reste linéaire car la moitié des nœuds sont des feuilles (aucune descente), un quart ne descendent au plus que d'un niveau, et seule la racine peut parcourir toute la hauteur.
 
 ---
 
@@ -348,7 +361,7 @@ Le tas binaire intervient dans plusieurs algorithmes fondamentaux :
 
 **Ordonnancement système** : le noyau d'un système d'exploitation utilise des files de priorité pour allouer le processeur en priorité aux processus critiques ou temps réel avant les tâches d'arrière-plan.
 
-**Algorithme de Dijkstra** : pour calculer le plus court chemin dans un graphe pondéré à poids positifs comptant `V` sommets et `E` arêtes, l'algorithme extrait à chaque étape le sommet non visité le plus proche de la source. L'usage d'un **Min-Heap** réduit chaque extraction et chaque mise à jour de distance à `O(log V)`, ramenant la complexité globale de `O(V²)` (avec un tableau classique) à `O((V + E) log V)`, un gain décisif sur les graphes creux comme les réseaux routiers.
+**Algorithme de Dijkstra** : pour calculer le plus court chemin dans un graphe pondéré à poids positifs comptant `V` sommets et `E` arêtes, l'algorithme extrait à chaque étape le sommet non visité le plus proche de la source. L'usage d'un **Min-Heap** réduit chaque extraction et chaque mise à jour de distance à `O(log V)`, ramenant la complexité globale de `O(V²)` (avec un tableau classique) à `O((V + E) log V)` [1, 2], un gain décisif sur les graphes creux comme les réseaux routiers.
 
 ---
 
@@ -374,7 +387,7 @@ Une fonction de hachage efficace doit respecter trois propriétés :
 
 L'univers des clés possibles étant très supérieur au nombre de cases `m` du tableau, deux clés distinctes peuvent produire le même indice : c'est une **collision**. Par exemple, avec `m = 7` et `h(k) = k mod 7`, les clés `10` et `17` mènent toutes deux à l'indice `3`.
 
-Deux stratégies principales permettent de résoudre les collisions :
+Deux stratégies principales permettent de résoudre les collisions [1] :
 
 **Le chaînage séparé (*Separate Chaining*)** : chaque case du tableau pointe vers une courte liste chaînée regroupant les éléments ayant le même indice. Les clés `10` et `17` sont ainsi stockées dans la liste associée à la case `3`.
 
@@ -391,13 +404,7 @@ flowchart LR
     end
 ```
 
-**L'adressage ouvert (*Open Addressing*)** : toutes les paires clé-valeur sont stockées directement dans le tableau, sans liste chaînée. Si la case cible est occupée, une autre case libre est recherchée selon l'une des règles de sondage suivantes :
-
-**Sondage linéaire** (`+1, +2, +3...`) : favorable au cache CPU car les accès restent contigus, mais sujet au regroupement en blocs compacts (*clustering*) : plus une zone occupée s'étend, plus elle capte de nouvelles clés et allonge les recherches suivantes.
-
-**Sondage quadratique** (`+1², +2², +3²...`) : espace progressivement les sauts pour limiter le regroupement local.
-
-**Double hachage** : calcule un pas propre à chaque clé via une seconde fonction `h2(cle)`, réduisant fortement le *clustering*.
+**L'adressage ouvert (*Open Addressing*)** : toutes les paires clé-valeur sont stockées directement dans le tableau, sans liste chaînée. Si la case cible est occupée, une autre case libre est recherchée selon l'une des trois règles de sondage classiques : le **sondage linéaire** (`+1, +2, +3...`), favorable au cache CPU car les accès restent contigus mais sujet au regroupement en blocs compacts (*clustering*, où une zone occupée capte de nouvelles clés et allonge les recherches suivantes) ; le **sondage quadratique** (`+1², +2², +3²...`), qui espace progressivement les sauts pour limiter ce regroupement local ; et le **double hachage**, qui calcule un pas propre à chaque clé via une seconde fonction `h2(cle)` afin de réduire fortement le *clustering*.
 
 ```mermaid
 flowchart LR
@@ -407,9 +414,9 @@ flowchart LR
     end
 ```
 
-*Figure 6 : Gestion d'une collision (`10` et `17`) par chaînage séparé et par sondage linéaire.*
+*Figure 7 : Gestion d'une collision (`10` et `17`) par chaînage séparé et par sondage linéaire.*
 
-En adressage ouvert, la suppression est plus délicate qu'en chaînage séparé : sur la **Figure 6**, si l'on effaçait `10` en laissant la case `3` vide, une recherche ultérieure de `17` (pourtant présent en case `4`) s'arrêterait en case `3` et conclurait à tort que `17` est absent. On remplace donc la valeur retirée par un marqueur « supprimé » (*tombstone*) qui indique au sondage de poursuivre sa recherche.
+En adressage ouvert, la suppression est plus délicate qu'en chaînage séparé : sur la **Figure 7**, si l'on effaçait `10` en laissant la case `3` vide, une recherche ultérieure de `17` (pourtant présent en case `4`) s'arrêterait en case `3` et conclurait à tort que `17` est absent. On remplace donc la valeur retirée par un marqueur « supprimé » (*tombstone*) qui indique au sondage de poursuivre sa recherche.
 
 ```pseudocode
 Fonction Rechercher(T, cle, m)
@@ -439,9 +446,9 @@ Le **Tableau 2** compare ces deux stratégies.
 
 ### 5.3 Facteur de charge, dégradation des performances et redimensionnement dynamique (*Rehashing*)
 
-Les performances d'une table de hachage dépendent de son **facteur de charge** `α = n / m`, où `n` est le nombre d'éléments stockés et `m` la taille du tableau. En chaînage séparé, chaque case contient en moyenne `α` éléments, ce qui donne un temps de recherche moyen en `O(1 + α)`. Tant que `α` reste borné, les collisions sont rares et les opérations s'exécutent en `O(1)`. Lorsque `α` devient trop élevé (ou si la fonction de hachage répartit mal les clés), les chaînes s'allongent et la complexité se dégrade jusqu'à `O(n)` dans le pire cas.
+Les performances d'une table de hachage dépendent de son **facteur de charge** `α = n / m`, où `n` est le nombre d'éléments stockés et `m` la taille du tableau. En chaînage séparé, chaque case contient en moyenne `α` éléments, ce qui donne un temps de recherche moyen en `O(1 + α)` [1]. Tant que `α` reste borné, les collisions sont rares et les opérations s'exécutent en `O(1)`. Lorsque `α` devient trop élevé (ou si la fonction de hachage répartit mal les clés), les chaînes s'allongent et la complexité se dégrade jusqu'à `O(n)` dans le pire cas.
 
-Pour maintenir des accès en `O(1)`, la table recourt au **redimensionnement dynamique (*Rehashing*)** :
+Pour maintenir des accès en `O(1)`, la table recourt au **redimensionnement dynamique** (*Rehashing*) :
 
 **Détection du seuil critique** : dès que `α` dépasse une limite fixée (par exemple `0,75` pour `HashMap` en Java ou `2/3` pour `dict` en Python), un nouveau tableau deux fois plus grand est alloué.
 
@@ -473,9 +480,9 @@ Le **Tableau 3** récapitule les complexités en temps et en espace des structur
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Tableau dynamique** (rappel) | Accès : `O(1)` <br> Recherche : `O(n)` | Fin : `O(1)` amorti <br> Milieu : `O(n)` | Fin : `O(1)` <br> Milieu : `O(n)` | `O(n)` | Accès direct par indice et bon cache CPU |
 | **Liste doublement chaînée** | `O(n)` | Extrémités : `O(1)` | Nœud connu : `O(1)` | `O(n)` (+2 pointeurs) | Ajout et retrait en `O(1)` aux extrémités ou sur référence |
-| **Skip List** | `O(log n)` en moyenne <br> (`O(n)` au pire) | `O(log n)` en moyenne | `O(log n)` en moyenne | `O(n)` | Données triées sans rotations d'arbre |
-| **Liste déroulée** (*Unrolled Linked List*) | `O(n)` (constante réduite) | `O(1)` (à `B` fixé) | `O(1)` (à `B` fixé) | `O(n)` (1 pointeur / `B` éléments) | Parcours séquentiel rapide et bonne exploitation du cache CPU |
-| **Ring Buffer / Deque** | Extrémités : `O(1)` | Extrémités : `O(1)` | Extrémités : `O(1)` | `O(n)` (fixe si buffer) | Flux continu sans décalage ni réallocation |
+| **Liste à sauts** | `O(log n)` en moyenne <br> (`O(n)` au pire) | `O(log n)` en moyenne | `O(log n)` en moyenne | `O(n)` | Données triées sans rotations d'arbre |
+| **Liste déroulée** | `O(n)` (constante réduite) | `O(1)` (à `B` fixé) | `O(1)` (à `B` fixé) | `O(n)` (1 pointeur / `B` éléments) | Parcours séquentiel rapide et bonne exploitation du cache CPU |
+| **Buffer circulaire / Deque** | Extrémités : `O(1)` | Extrémités : `O(1)` | Extrémités : `O(1)` | `O(n)` (fixe si buffer) | Flux continu sans décalage ni réallocation |
 | **Tas binaire (File de priorité)** | Sommet : `O(1)` <br> Autre valeur : `O(n)` | `O(log n)` | Extraction sommet : `O(log n)` | `O(n)` (sans pointeur) | Accès immédiat et extraction rapide de l'élément prioritaire |
 | **Table de hachage** | `O(1)` en moyenne <br> (`O(n)` au pire) | `O(1)` amorti <br> (`O(n)` au pire) | `O(1)` en moyenne <br> (`O(n)` au pire) | `O(n)` | Accès quasi instantané par clé |
 
@@ -483,23 +490,23 @@ Le **Tableau 3** récapitule les complexités en temps et en espace des structur
 
 ### 6.2 Critères de choix d'une structure selon le problème
 
-Cinq critères principaux guident le choix de la structure adaptée :
+Le **Tableau 4** synthétise la structure à privilégier selon la contrainte dominante du problème étudié.
 
-**Accéder à une donnée par sa clé sans besoin d'ordre** : privilégier une **table de hachage** (`O(1)` en moyenne).
+| Besoin principal | Structure recommandée | Justification |
+| :--- | :--- | :--- |
+| Accéder à une donnée par sa clé sans besoin d'ordre | **Table de hachage** | Recherche, insertion et suppression en `O(1)` en moyenne |
+| Maintenir des données triées avec mises à jour fréquentes | **Liste à sauts** | Opérations en `O(log n)` en moyenne et parcours ordonné sans rotations d'arbre |
+| Extraire systématiquement le minimum ou le maximum | **Tas binaire** (file de priorité) | Lecture du sommet en `O(1)` et extraction/insertion en `O(log n)` sans pointeur |
+| Gérer un flux FIFO borné ou des accès aux deux extrémités | **Buffer circulaire** ou **Deque** | Opérations en `O(1)` aux extrémités sans décalage ni réallocation |
+| Insérer ou supprimer fréquemment sur un nœud déjà repéré | **Liste doublement chaînée** ou **Liste déroulée** | Mise à jour locale en `O(1)` ; préférer la liste déroulée si le cache CPU est critique |
 
-**Maintenir des données triées avec recherches et insertions rapides** : choisir une **liste à sauts (*Skip List*)** plutôt qu'une table de hachage.
-
-**Extraire en priorité le minimum ou le maximum** : utiliser un **tas binaire** (file de priorité).
-
-**Gérer un flux FIFO borné ou des opérations aux deux extrémités** : opter pour un **buffer circulaire** ou une **Deque**.
-
-**Insérer et supprimer fréquemment sur un nœud déjà référencé** : utiliser une **liste doublement chaînée**, ou une **liste déroulée** lorsque le parcours séquentiel et le cache CPU sont déterminants.
+*Tableau 4 : Guide de choix d'une structure de données selon le problème.*
 
 ---
 
 ## 7. Conclusion
 
-L'étude de ces quatre familles de structures de données avancées met en évidence un principe fondamental : aucune structure n'est universellement supérieure aux autres. Chaque choix résulte d'un compromis entre la complexité des opérations critiques, l'empreinte mémoire et l'exploitation du cache CPU.
+À la question posée en introduction, l'étude de ces quatre familles apporte une réponse claire : maintenir des opérations efficaces à grande échelle ne repose pas sur une structure universelle, mais sur l'adéquation entre l'organisation mémoire et les opérations critiques du problème. Chaque structure arbitre ainsi entre complexité algorithmique, empreinte mémoire et exploitation du cache CPU.
 
 Remplacer une file naïve par un buffer circulaire, un tableau trié par un tas binaire ou une recherche linéaire par une table de hachage permet souvent de réduire la complexité d'un algorithme de `O(n²)` à `O(n log n)` ou `O(n)`. Ces structures constituent ainsi le socle direct des algorithmes sur les graphes (pile pour DFS, file pour BFS, tas binaire pour Dijkstra), de l'optimisation et des systèmes de bases de données.
 
