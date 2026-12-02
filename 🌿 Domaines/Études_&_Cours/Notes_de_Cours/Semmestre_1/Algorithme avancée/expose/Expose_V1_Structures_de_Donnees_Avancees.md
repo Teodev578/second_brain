@@ -1,11 +1,11 @@
 <div align="center">
 
-**ASCENCIA KEYCE — CAMPUS DE LOMÉ**  
-*Master IT — Année académique 2026-2027*
+**ASCENCIA KEYCE, CAMPUS DE LOMÉ**  
+*Master IT, Année académique 2026-2027*
 
 ---
 
-# EXPOSÉ — ALGORITHMIQUE AVANCÉE
+# EXPOSÉ : ALGORITHMIQUE AVANCÉE
 
 ## Les structures de données avancées
 
@@ -59,9 +59,9 @@
 
 ## 1. Introduction
 
-En algorithmique, la performance d'un programme ne dépend pas uniquement de la logique de calcul, mais aussi de la manière dont les données sont organisées en mémoire. Si les structures de base — tableaux et listes simplement chaînées — suffisent pour des traitements élémentaires, elles montrent vite leurs limites en temps de calcul et en mémoire dès que les volumes augmentent ou que certaines opérations (recherche rapide, extraction de priorité, parcours bidirectionnel) deviennent critiques. Dès lors, une question centrale se pose : *comment structurer les données en mémoire afin de maintenir un coût réduit sur les opérations critiques lorsque le volume de données augmente fortement ?*
+En algorithmique, la performance d'un programme dépend à la fois de la logique de calcul et de l'organisation des données en mémoire. Les tableaux et les listes simplement chaînées suffisent pour des traitements élémentaires, mais leurs coûts en temps de calcul et en mémoire explosent dès que les volumes grandissent ou que des opérations précises (recherche rapide, extraction de priorité, parcours dans les deux sens) reviennent souvent. Comment organiser les données en mémoire pour garder ces opérations rapides quand le volume de données augmente ?
 
-Les **structures de données avancées** répondent à cet enjeu en optimisant ces opérations clés, qui constituent le socle de domaines étudiés dans ce cours comme les algorithmes de graphes, l'optimisation et les bases de données [4]. Cet exposé présente quatre familles essentielles : les **listes chaînées avancées**, les **piles et files optimisées**, les **tas et files de priorité**, et les **tables de hachage**.
+Les **structures de données avancées** répondent à ce problème et servent de base à des domaines du cours comme les algorithmes de graphes, l'optimisation et les bases de données [4]. Cet exposé étudie quatre familles : les **listes chaînées avancées**, les **piles et files optimisées**, les **tas et files de priorité**, et les **tables de hachage**.
 
 ---
 
@@ -71,7 +71,7 @@ Les **structures de données avancées** répondent à cet enjeu en optimisant c
 
 Dans une liste simplement chaînée, chaque élément appelé **nœud** (une unité stockant une donnée et un lien) ne référence que le suivant, ce qui impose un parcours à sens unique : pour accéder au nœud précédent, il faut reparcourir la liste depuis le début en `O(n)` (coût proportionnel au nombre d'éléments `n`). Deux variantes corrigent cette limite :
 
-**La liste doublement chaînée** : chaque nœud contient deux **pointeurs** (des adresses mémoire vers d'autres nœuds) : `precedent` et `suivant`. Ce double lien autorise le parcours dans les deux sens et rend la suppression d'un nœud déjà repéré possible en `O(1)` (temps constant, indépendant de `n`) : il suffit de relier directement `precedent.suivant` à `suivant` et `suivant.precedent` à `precedent`, sans reparcourir la liste depuis la tête, au prix d'un pointeur supplémentaire en mémoire par nœud. Elle est très utilisée dans les caches **LRU** (*Least Recently Used*), où l'élément récemment consulté est déplacé en tête en `O(1)` tandis que le plus ancien (en queue) est retiré en `O(1)`.
+**La liste doublement chaînée** : chaque nœud contient deux **pointeurs** (des adresses mémoire vers d'autres nœuds) : `precedent` et `suivant`. Ce double lien autorise le parcours dans les deux sens et permet de supprimer un nœud déjà repéré en `O(1)` (temps constant, indépendant de `n`) : il suffit de relier directement `precedent.suivant` à `suivant` et `suivant.precedent` à `precedent`, sans reparcourir la liste depuis la tête, au prix d'un pointeur supplémentaire en mémoire par nœud. On la retrouve dans les caches **LRU** (*Least Recently Used*), où l'élément récemment consulté est déplacé en tête en `O(1)` tandis que le plus ancien (en queue) est retiré en `O(1)`.
 
 ```mermaid
 graph LR
@@ -123,15 +123,15 @@ flowchart TB
 
 **Recherche.** On part toujours de la tête au niveau le plus haut. Tant que le nœud suivant est inférieur ou égal à la valeur cherchée, on avance ; dès qu'il la dépasse, on descend d'un niveau. Sur la **Figure 2**, `19` est trouvé en un saut au niveau 2. Pour chercher `12` : au niveau 2, `19 > 12`, donc on descend au niveau 1 ; au niveau 1, `7 <= 12` permet d'avancer jusqu'à `7`, puis `19 > 12` fait descendre au niveau 0, où l'on atteint `12` en un seul pas.
 
-**Construction.** À chaque insertion, le nœud est placé au niveau 0, puis recopié au niveau supérieur avec une probabilité de `1/2` (et ainsi de suite). En divisant en moyenne par deux le nombre de nœuds à chaque étage, le nombre de niveaux s'établit autour de `log₂(n)` (environ 20 niveaux pour un million d'éléments), ce qui permet, comme dans un tableau trié, de diviser la zone de recherche par deux à chaque étape. Cette approche probabiliste évite les rééquilibrages complexes des arbres binaires tout en offrant une recherche, une insertion et une suppression en `O(log n)` en moyenne (pire cas théorique `O(n)`). Elle est notamment utilisée par **Redis** pour ses ensembles triés (*Sorted Sets*).
+**Construction.** À chaque insertion, le nœud est placé au niveau 0, puis recopié au niveau supérieur avec une probabilité de `1/2` (et ainsi de suite). En divisant en moyenne par deux le nombre de nœuds à chaque étage, le nombre de niveaux s'établit autour de `log₂(n)` (environ 20 niveaux pour un million d'éléments), ce qui permet, comme dans un tableau trié, de diviser la zone de recherche par deux à chaque étape. Cette approche probabiliste évite les rééquilibrages complexes des arbres binaires tout en offrant une recherche, une insertion et une suppression en `O(log n)` en moyenne (pire cas théorique `O(n)`). **Redis** l'utilise pour ses ensembles triés (*Sorted Sets*).
 
 ---
 
 ### 2.3 Listes déroulées (*Unrolled Linked Lists*) et optimisation du cache CPU
 
-Une liste chaînée classique consomme beaucoup de mémoire en pointeurs (un par élément) et ralentit le processeur car ses nœuds sont dispersés en RAM, ce qui limite l'efficacité du **cache CPU** (la petite mémoire très rapide intégrée au processeur). En effet, le processeur ne charge pas un octet isolé depuis la RAM, mais un bloc d'octets voisins appelé *ligne de cache* (souvent 64 octets) : lorsque les nœuds sont éparpillés, chaque saut risque de provoquer un nouveau chargement lent.
+Une liste chaînée classique consomme beaucoup de mémoire en pointeurs (un par élément) et ralentit le processeur car ses nœuds sont dispersés en RAM, ce qui limite l'efficacité du **cache CPU** (la petite mémoire très rapide intégrée au processeur). Le processeur charge depuis la RAM des blocs d'octets voisins appelés *lignes de cache* (souvent 64 octets) : lorsque les nœuds sont éparpillés, chaque saut risque de provoquer un nouveau chargement lent.
 
-La **liste déroulée** (*Unrolled Linked List*) répond à ce problème en stockant dans chaque nœud un petit tableau dont les cases se suivent en mémoire, de capacité fixe `B` (par exemple 4 à 16 éléments), accompagné du nombre d'éléments présents `nb`.
+La **liste déroulée** (*Unrolled Linked List*) stocke dans chaque nœud un petit tableau dont les cases se suivent en mémoire, de capacité fixe `B` (par exemple 4 à 16 éléments), accompagné du nombre d'éléments présents `nb`.
 
 ```mermaid
 flowchart LR
@@ -146,7 +146,7 @@ Cette structure apporte deux avantages :
 
 **Parcours plus rapide** : comme les éléments d'un bloc sont rangés côte à côte en mémoire, un seul chargement de ligne de cache amène plusieurs valeurs consécutives au processeur.
 
-Lorsqu'un bloc devient plein au moment d'une insertion, on le **découpe en deux (*split*)** : la moitié de ses éléments est transférée dans un nouveau nœud voisin, ce qui laisse deux blocs à moitié remplis et évite des découpages en chaîne lors des ajouts suivants. Le parcours reste en `O(n)` mais beaucoup plus rapide en pratique, et l'insertion ou la suppression locale reste en `O(1)` pour une taille de bloc `B` fixée. On l'utilise notamment dans les éditeurs de texte et la gestion de gros tampons séquentiels.
+Lorsqu'un bloc devient plein au moment d'une insertion, on le **découpe en deux (*split*)** : la moitié de ses éléments est transférée dans un nouveau nœud voisin, ce qui laisse deux blocs à moitié remplis et évite des découpages en chaîne lors des ajouts suivants. Le parcours reste en `O(n)` mais plus rapide en pratique, et l'insertion ou la suppression locale reste en `O(1)` pour une taille de bloc `B` fixée. Elle sert dans les éditeurs de texte et la gestion de gros tampons séquentiels.
 
 ---
 
@@ -192,7 +192,7 @@ La structure s'appuie sur trois variables : `tete` (indice du prochain élément
 
 ```mermaid
 flowchart LR
-    subgraph BUF["Buffer circulaire (N = 5, taille = 3) — Ordre FIFO : B, C, D"]
+    subgraph BUF["Buffer circulaire (N = 5, taille = 3), Ordre FIFO : B, C, D"]
         C0["idx 0 : D"] --> C1["idx 1 : _ (queue)"] --> C2["idx 2 : _"] --> C3["idx 3 : B (tete)"] --> C4["idx 4 : C"]
         C4 -. "(4 + 1) mod 5 = 0" .-> C0
     end
@@ -200,7 +200,7 @@ flowchart LR
 
 *Figure 4 : Représentation d'un buffer circulaire après plusieurs ajouts et retraits.*
 
-Les opérations élémentaires sont directes :
+Les deux opérations de base fonctionnent ainsi :
 
 **Enfiler `x`** : si `taille < N`, on écrit `x` à l'indice `queue`, puis on met à jour `queue = (queue + 1) mod N` et on augmente `taille` de `1`. Sur la **Figure 4**, l'ajout suivant s'effectue en case `1`.
 
@@ -227,15 +227,15 @@ Début
 Fin
 ```
 
-Toutes les opérations s'exécutent en `O(1)` strict, sans recopier ni agrandir le tableau. Le buffer circulaire est largement utilisé pour les flux continus : tampons audio/vidéo, interfaces réseau et buffers d'entrées/sorties.
+Toutes les opérations s'exécutent en `O(1)` strict, sans recopier ni agrandir le tableau. Le buffer circulaire sert aux flux continus : tampons audio/vidéo, interfaces réseau et buffers d'entrées/sorties.
 
 ---
 
 ### 3.3 File à double extrémité (*Deque*)
 
-Une **file à double extrémité**, couramment appelée **Deque** (*Double-Ended Queue*), généralise la pile et la file en autorisant l'insertion et la suppression **aux deux extrémités** (tête et queue) en `O(1)`. Elle est généralement implémentée à l'aide d'un buffer circulaire redimensionnable — où l'insertion en tête recule simplement l'indice via `(tete - 1 + N) mod N` — ou de blocs chaînés (comme `collections.deque` en Python).
+Une **file à double extrémité**, couramment appelée **Deque** (*Double-Ended Queue*), généralise la pile et la file en autorisant l'insertion et la suppression **aux deux extrémités** (tête et queue) en `O(1)`. On l'implémente avec un buffer circulaire redimensionnable (où l'insertion en tête recule l'indice via `(tete - 1 + N) mod N`) ou avec des blocs chaînés (comme `collections.deque` en Python).
 
-Ses principaux cas d'usage incluent :
+Trois cas d'usage courants :
 
 **Historique d'annulation limité (`Ctrl+Z`)** : les nouvelles actions sont ajoutées à une extrémité ; lorsque la capacité maximale est atteinte, l'action la plus ancienne est supprimée à l'extrémité opposée en `O(1)`.
 
@@ -253,7 +253,7 @@ Deux constructions classiques permettent d'enrichir des piles standards tout en 
 
 **File FIFO simulée par deux piles (`Entree` et `Sortie`)** : pour **enfiler**, chaque nouvel élément est empilé dans `Entree` en `O(1)` ; pour **défiler**, on dépile depuis `Sortie`, et lorsque `Sortie` est vide, on transfère l'ensemble des éléments de `Entree` vers `Sortie`, ce qui inverse leur ordre et place l'élément le plus ancien au sommet.
 
-Par exemple, enfiler `A`, `B`, `C` place `[A, B, C]` dans `Entree` ; au premier `defiler()`, le transfert remplit `Sortie = [C, B, A]` et extrait `A`, puis les retraits suivants de `B` et `C` deviennent directs en `O(1)`. Bien qu'un transfert ponctuel coûte `O(n)`, chaque élément ne subit au plus que **trois opérations** durant son cycle de vie (empilement dans `Entree`, transfert vers `Sortie`, dépilement de `Sortie`). La complexité moyenne de chaque opération reste donc en **`O(1)` amorti** (coût moyen lissé sur une suite d'opérations).
+Par exemple, enfiler `A`, `B`, `C` place `[A, B, C]` dans `Entree` ; au premier `defiler()`, le transfert remplit `Sortie = [C, B, A]` et extrait `A`, puis les retraits suivants de `B` et `C` s'effectuent en `O(1)`. Bien qu'un transfert ponctuel coûte `O(n)`, chaque élément subit au plus **trois opérations** (empilement dans `Entree`, transfert vers `Sortie`, dépilement de `Sortie`). La complexité moyenne de chaque opération reste donc en **`O(1)` amorti** (coût moyen lissé sur une suite d'opérations).
 
 ```mermaid
 flowchart LR
@@ -274,7 +274,7 @@ flowchart LR
 
 ### 4.1 Concept de file de priorité vs file classique
 
-Contrairement à une file FIFO qui traite les éléments par ordre d'arrivée, une **file de priorité** extrait systématiquement l'élément possédant la priorité la plus élevée (ou la plus faible selon la convention choisie). Il faut distinguer la **file de priorité** — le comportement attendu — du **tas binaire**, qui est la structure concrète la plus courante pour l'implémenter efficacement.
+Contrairement à une file FIFO qui traite les éléments par ordre d'arrivée, une **file de priorité** extrait toujours l'élément de plus haute priorité (ou de plus faible priorité selon la convention choisie). La **file de priorité** décrit ce comportement attendu, tandis que le **tas binaire** est la structure concrète la plus courante pour la réaliser.
 
 Les implémentations sur tableau classique présentent un déséquilibre de complexité :
 
@@ -282,7 +282,7 @@ Les implémentations sur tableau classique présentent un déséquilibre de comp
 
 **Tableau trié** : la lecture et l'extraction du sommet s'effectuent en `O(1)`, mais chaque insertion nécessite de décaler les éléments en `O(n)`.
 
-Le **tas binaire** fournit un compromis efficace : l'élément le plus prioritaire reste accessible en `O(1)`, tandis que l'insertion et l'extraction s'exécutent en `O(log n)`.
+Le **tas binaire** équilibre ces deux coûts : l'élément le plus prioritaire reste accessible en `O(1)`, tandis que l'insertion et l'extraction s'exécutent en `O(log n)`.
 
 ---
 
@@ -332,7 +332,7 @@ Début
 Fin
 ```
 
-**Extraction du sommet (*Sift-Down*).** Après récupération de la racine (indice `0`), le dernier élément du tableau est déplacé à l'indice `0` pour conserver la structure compacte, puis il redescend par échanges successifs avec le plus prioritaire de ses deux enfants jusqu'à rétablir la propriété du tas. Choisir le plus prioritaire est indispensable : dans un Max-Heap, faire remonter le plus petit des deux enfants casserait aussitôt la règle du tas par rapport à l'autre enfant. Sur la **Figure 6**, extraire `50` place `20` (indice `5`) à la racine ; `20` s'échange alors avec `40` (le plus grand entre `30` et `40`) pour retrouver une position valide. La complexité est également en `O(log n)`.
+**Extraction du sommet (*Sift-Down*).** Après récupération de la racine (indice `0`), le dernier élément du tableau est déplacé à l'indice `0` pour conserver la structure compacte, puis il redescend par échanges successifs avec le plus prioritaire de ses deux enfants jusqu'à rétablir la propriété du tas. Dans un Max-Heap, on choisit toujours le plus grand des deux enfants : faire remonter le plus petit casserait la règle du tas face à son frère. Sur la **Figure 6**, extraire `50` place `20` (indice `5`) à la racine ; `20` s'échange alors avec `40` (le plus grand entre `30` et `40`) pour retrouver une position valide. La complexité est également en `O(log n)`.
 
 ```pseudocode
 Procédure SiftDown(T, i, n)
@@ -355,13 +355,13 @@ Construire un tas à partir d'un tableau quelconque par `n` insertions successiv
 
 ### 4.4 Applications : tri par tas (*Heapsort*), ordonnancement système, algorithme de Dijkstra
 
-Le tas binaire intervient dans plusieurs algorithmes fondamentaux :
+Trois applications courantes du tas binaire :
 
 **Tri par tas (*Heapsort*)** : le tableau est d'abord transformé en Max-Heap en `O(n)`. À chaque étape, le maximum en `0` est échangé avec le dernier élément de la zone non triée, puis la taille active du tas est réduite de `1` avant d'appliquer un *Sift-Down* à la racine. Ce tri garantit une complexité en `O(n log n)` même dans le pire cas, directement dans le tableau d'origine, sans mémoire supplémentaire (`O(1)`).
 
 **Ordonnancement système** : le noyau d'un système d'exploitation utilise des files de priorité pour allouer le processeur en priorité aux processus critiques ou temps réel avant les tâches d'arrière-plan.
 
-**Algorithme de Dijkstra** : pour calculer le plus court chemin dans un graphe pondéré à poids positifs comptant `V` sommets et `E` arêtes, l'algorithme extrait à chaque étape le sommet non visité le plus proche de la source. L'usage d'un **Min-Heap** réduit chaque extraction et chaque mise à jour de distance à `O(log V)`, ramenant la complexité globale de `O(V²)` (avec un tableau classique) à `O((V + E) log V)` [1, 2], un gain décisif sur les graphes où chaque sommet a peu de liaisons, comme les réseaux routiers.
+**Algorithme de Dijkstra** : pour calculer le plus court chemin dans un graphe pondéré à poids positifs comptant `V` sommets et `E` arêtes, l'algorithme extrait à chaque étape le sommet non visité le plus proche de la source. L'usage d'un **Min-Heap** réduit chaque extraction et chaque mise à jour de distance à `O(log V)`, ramenant la complexité globale de `O(V²)` (avec un tableau classique) à `O((V + E) log V)` [1, 2], ce qui accélère le calcul sur les graphes où chaque sommet a peu de liaisons, comme les réseaux routiers.
 
 ---
 
@@ -371,7 +371,7 @@ Le tas binaire intervient dans plusieurs algorithmes fondamentaux :
 
 Une **table de hachage** associe des **clés** à des **valeurs** (un identifiant unique associé à une donnée, comme un matricule associé à un dossier) afin d'offrir une recherche, une insertion et une suppression en `O(1)` en moyenne, sans nécessiter de tri ni de parcours linéaire.
 
-Son principe consiste à convertir chaque clé en un indice de tableau à l'aide d'une **fonction de hachage** `h(cle)` suivie d'un modulo sur la taille `m` du tableau : `indice = h(cle) mod m`. Par exemple, une clé textuelle comme `"Alice"` est d'abord transformée en entier à partir des codes de ses caractères, puis réduite par `mod m` pour obtenir sa case. Le choix de `m` — souvent un nombre premier ou une puissance de `2` associée à une fonction qui disperse bien les valeurs — aide aussi à éviter que les clés se concentrent sur les mêmes cases.
+Son principe consiste à convertir chaque clé en un indice de tableau à l'aide d'une **fonction de hachage** `h(cle)` suivie d'un modulo sur la taille `m` du tableau : `indice = h(cle) mod m`. Par exemple, une clé textuelle comme `"Alice"` est d'abord transformée en entier à partir des codes de ses caractères, puis réduite par `mod m` pour obtenir sa case. Le choix de `m` (souvent un nombre premier ou une puissance de `2` associée à une fonction qui disperse bien les valeurs) aide aussi à éviter que les clés se concentrent sur les mêmes cases.
 
 Une fonction de hachage efficace doit respecter trois propriétés :
 
@@ -393,7 +393,7 @@ Deux stratégies principales permettent de résoudre les collisions [1] :
 
 ```mermaid
 flowchart LR
-    subgraph CS["Chaînage séparé — m = 7, h(k) = k mod 7 (clés : 14, 10, 17)"]
+    subgraph CS["Chaînage séparé (m = 7, h(k) = k mod 7, clés : 14, 10, 17)"]
         S0["idx 0"] --> V14["14"]
         S1["idx 1"] --> SN1["NIL"]
         S2["idx 2"] --> SN2["NIL"]
@@ -404,11 +404,11 @@ flowchart LR
     end
 ```
 
-**L'adressage ouvert (*Open Addressing*)** : toutes les paires clé-valeur sont stockées directement dans le tableau, sans liste chaînée. Si la case cible est occupée, une autre case libre est recherchée selon l'une des trois règles de sondage classiques : le **sondage linéaire** (`+1, +2, +3...`), favorable au cache CPU car les accès restent proches en mémoire mais sujet au regroupement en blocs compacts (*clustering*, où une zone occupée capte de nouvelles clés et allonge les recherches suivantes) ; le **sondage quadratique** (`+1², +2², +3²...`), qui espace progressivement les sauts pour limiter ce regroupement local ; et le **double hachage**, qui calcule un pas propre à chaque clé via une seconde fonction `h2(cle)` afin de réduire fortement le *clustering*.
+**L'adressage ouvert (*Open Addressing*)** : toutes les paires clé-valeur sont stockées directement dans le tableau, sans liste chaînée. Si la case cible est occupée, une autre case libre est recherchée selon l'une des trois règles de sondage classiques : le **sondage linéaire** (`+1, +2, +3...`), favorable au cache CPU car les accès restent proches en mémoire mais sujet au regroupement en blocs compacts (*clustering*, où une zone occupée capte de nouvelles clés et allonge les recherches suivantes) ; le **sondage quadratique** (`+1², +2², +3²...`), qui espace progressivement les sauts pour limiter ce regroupement local ; et le **double hachage**, qui calcule un pas propre à chaque clé via une seconde fonction `h2(cle)` afin de limiter le *clustering*.
 
 ```mermaid
 flowchart LR
-    subgraph AO["Adressage ouvert (sondage linéaire) — m = 7, h(k) = k mod 7"]
+    subgraph AO["Adressage ouvert (sondage linéaire, m = 7, h(k) = k mod 7)"]
         O0["idx 0 : 14"] --- O1["idx 1 : _"] --- O2["idx 2 : _"] --- O3["idx 3 : 10"] --- O4["idx 4 : 17"] --- O5["idx 5 : _"] --- O6["idx 6 : _"]
         O3 -. "collision : +1" .-> O4
     end
@@ -452,7 +452,7 @@ Pour maintenir des accès en `O(1)`, la table recourt au **redimensionnement dyn
 
 **Détection du seuil critique** : dès que `α` dépasse une limite fixée (par exemple `0,75` pour `HashMap` en Java ou `2/3` pour `dict` en Python), un nouveau tableau deux fois plus grand est alloué.
 
-**Recalcul des indices** : chaque élément existant doit être réinséré selon son nouvel indice `h(cle) mod nouvelle_taille`. Une copie directe aux mêmes indices casserait en effet les recherches, puisque doubler `m` modifie le résultat du modulo.
+**Recalcul des indices** : chaque élément existant doit être réinséré selon son nouvel indice `h(cle) mod nouvelle_taille`. Une copie aux mêmes indices fausserait les recherches, puisque doubler `m` change le résultat du modulo.
 
 Même si un redimensionnement coûte ponctuellement `O(n)`, le doublement de capacité rend cette opération de plus en plus rare. Sur l'ensemble des insertions, le coût moyen reste donc en **`O(1)` amorti**.
 
@@ -460,7 +460,7 @@ Même si un redimensionnement coûte ponctuellement `O(n)`, le doublement de cap
 
 ### 5.4 Applications pratiques (indexation, caches, dictionnaires)
 
-La table de hachage est l'une des structures les plus utilisées en développement logiciel et dans les systèmes de gestion de données :
+On retrouve la table de hachage dans de nombreux outils logiciels :
 
 **Dictionnaires et ensembles natifs** : `dict` et `set` en Python, `Map` et `Set` en JavaScript ou `HashMap` en Java reposent sur des tables de hachage.
 
@@ -483,8 +483,8 @@ Le **Tableau 3** récapitule les complexités en temps et en espace des structur
 | **Liste à sauts** | `O(log n)` en moyenne <br> (`O(n)` au pire) | `O(log n)` en moyenne | `O(log n)` en moyenne | `O(n)` | Données triées sans réorganiser d'arbre |
 | **Liste déroulée** | `O(n)` (constante réduite) | `O(1)` (à `B` fixé) | `O(1)` (à `B` fixé) | `O(n)` (1 pointeur / `B` éléments) | Parcours séquentiel rapide et bonne exploitation du cache CPU |
 | **Buffer circulaire / Deque** | Extrémités : `O(1)` | Extrémités : `O(1)` | Extrémités : `O(1)` | `O(n)` (fixe si buffer) | Flux continu sans décalage ni réallocation |
-| **Tas binaire (File de priorité)** | Sommet : `O(1)` <br> Autre valeur : `O(n)` | `O(log n)` | Extraction sommet : `O(log n)` | `O(n)` (sans pointeur) | Accès immédiat et extraction rapide de l'élément prioritaire |
-| **Table de hachage** | `O(1)` en moyenne <br> (`O(n)` au pire) | `O(1)` amorti <br> (`O(n)` au pire) | `O(1)` en moyenne <br> (`O(n)` au pire) | `O(n)` | Accès quasi instantané par clé |
+| **Tas binaire (File de priorité)** | Sommet : `O(1)` <br> Autre valeur : `O(n)` | `O(log n)` | Extraction sommet : `O(log n)` | `O(n)` (sans pointeur) | Lecture immédiate et extraction rapide de l'élément prioritaire |
+| **Table de hachage** | `O(1)` en moyenne <br> (`O(n)` au pire) | `O(1)` amorti <br> (`O(n)` au pire) | `O(1)` en moyenne <br> (`O(n)` au pire) | `O(n)` | Accès rapide par clé |
 
 *Tableau 3 : Synthèse comparative des complexités en temps et en mémoire.*
 
@@ -496,7 +496,7 @@ Le **Tableau 4** synthétise la structure à privilégier selon la contrainte do
 | :--- | :--- | :--- |
 | Accéder à une donnée par sa clé sans besoin d'ordre | **Table de hachage** | Recherche, insertion et suppression en `O(1)` en moyenne |
 | Maintenir des données triées avec mises à jour fréquentes | **Liste à sauts** | Opérations en `O(log n)` en moyenne et parcours dans l'ordre sans réorganiser d'arbre |
-| Extraire systématiquement le minimum ou le maximum | **Tas binaire** (file de priorité) | Lecture du sommet en `O(1)` et extraction/insertion en `O(log n)` sans pointeur |
+| Extraire en priorité le minimum ou le maximum | **Tas binaire** (file de priorité) | Lecture du sommet en `O(1)` et extraction/insertion en `O(log n)` sans pointeur |
 | Gérer un flux FIFO de taille fixe ou des accès aux deux extrémités | **Buffer circulaire** ou **Deque** | Opérations en `O(1)` aux extrémités sans décalage ni agrandissement |
 | Insérer ou supprimer fréquemment sur un nœud déjà repéré | **Liste doublement chaînée** ou **Liste déroulée** | Mise à jour locale en `O(1)` ; préférer la liste déroulée si le cache CPU est critique |
 
@@ -506,9 +506,9 @@ Le **Tableau 4** synthétise la structure à privilégier selon la contrainte do
 
 ## 7. Conclusion
 
-À la question posée en introduction, l'étude de ces quatre familles apporte une réponse claire : maintenir des opérations efficaces à grande échelle ne repose pas sur une structure universelle, mais sur le bon accord entre l'organisation des données en mémoire et les opérations les plus fréquentes du problème. Chaque structure fait ainsi un compromis entre vitesse des opérations, place occupée en mémoire et usage du cache CPU.
+Garder des opérations rapides quand les volumes augmentent demande de choisir l'organisation mémoire adaptée aux opérations les plus fréquentes. Aucune des quatre familles étudiées ne domine les autres : chacune fait un compromis entre vitesse des opérations, place en mémoire et usage du cache CPU.
 
-Remplacer une file naïve par un buffer circulaire, un tableau trié par un tas binaire ou une recherche linéaire par une table de hachage permet souvent de réduire la complexité d'un algorithme de `O(n²)` à `O(n log n)` ou `O(n)`. Ces structures constituent ainsi le socle direct des algorithmes sur les graphes (pile pour DFS, file pour BFS, tas binaire pour Dijkstra), de l'optimisation et des systèmes de bases de données.
+Remplacer une file naïve par un buffer circulaire, un tableau trié par un tas binaire ou une recherche linéaire par une table de hachage ramène souvent un algorithme de `O(n²)` à `O(n log n)` ou `O(n)`. Ces structures servent de base aux algorithmes sur les graphes (pile pour DFS, file pour BFS, tas binaire pour Dijkstra), à l'optimisation et aux bases de données.
 
 ---
 
@@ -516,5 +516,5 @@ Remplacer une file naïve par un buffer circulaire, un tableau trié par un tas 
 
 1. **Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C.** (2022). *Introduction to Algorithms* (4e éd., Chapitres 6, 10 et 11 : tas binaires, listes et tables de hachage). MIT Press. *(Édition française de la 3e éd. : Algorithmique, Dunod).*
 2. **Sedgewick, R., & Wayne, K.** (2011). *Algorithms* (4e éd., Chapitres 1, 2 et 3 : piles/files, files de priorité et tables de symboles). Addison-Wesley Professional.
-3. **Pugh, W.** (1990). Skip Lists: A Probabilistic Alternative to Balanced Trees. *Communications of the ACM*, 33(6), 668–676.
-4. **Ajavon, E. A.** (2026). *Algorithmique avancée (M1021) — Support de cours (Master IT)*. ASCENCIA KEYCE, Campus de Lomé.
+3. **Pugh, W.** (1990). Skip Lists: A Probabilistic Alternative to Balanced Trees. *Communications of the ACM*, 33(6), 668-676.
+4. **Ajavon, E. A.** (2026). *Algorithmique avancée (M1021), Support de cours (Master IT)*. ASCENCIA KEYCE, Campus de Lomé.

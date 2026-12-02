@@ -1,6 +1,6 @@
-# SUPPORT DE PRÉSENTATION — STRUCTURES DE DONNÉES AVANCÉES
+# SUPPORT DE PRÉSENTATION : STRUCTURES DE DONNÉES AVANCÉES
 
-**Unité d'enseignement :** Algorithmique avancée (M1021) — Master IT (ASCENCIA KEYCE, Lomé)  
+**Unité d'enseignement :** Algorithmique avancée (M1021), Master IT (ASCENCIA KEYCE, Lomé)  
 **Enseignant :** M. Elom A. AJAVON  
 **Durée totale estimée :** 16 à 18 minutes (+ questions)
 
@@ -8,12 +8,12 @@
 
 | Intervenant | Diapositives | Thèmes couverts | Durée |
 | :--- | :--- | :--- | :---: |
-| **Binôme 1** | Slides 1 à 6 | Titre, Problématique & Plan, Listes chaînées avancées, Piles & Files optimisées | ~8–9 min |
-| **Binôme 2** | Slides 7 à 12 | Tas & Files de priorité, Tables de hachage, Synthèse comparative & Conclusion | ~8–9 min |
+| **Binôme 1** | Slides 1 à 6 | Titre, Problématique & Plan, Listes chaînées avancées, Piles & Files optimisées | ~8-9 min |
+| **Binôme 2** | Slides 7 à 12 | Tas & Files de priorité, Tables de hachage, Synthèse comparative & Conclusion | ~8-9 min |
 
 ---
 
-## Slide 1 — Page de titre
+## Slide 1 : Page de titre
 
 ### Les structures de données avancées
 *Listes chaînées avancées, piles et files optimisées, tas et files de priorité, tables de hachage*
@@ -22,17 +22,17 @@
 - **Présenté par :** `[Nom Prénom 1]` & `[Nom Prénom 2]`
 - **Date :** `[Jour / Mois / Année]`
 
-> **Notes orateur (Binôme 1 — ~30 s) :** Saluer le jury et la classe, présenter le sujet et annoncer la répartition de la parole entre les deux membres du binôme.
+> **Notes orateur (Binôme 1, ~30 s) :** Saluer le jury et la classe, présenter le sujet et annoncer la répartition de la parole entre les deux membres du binôme.
 
 ---
 
-## Slide 2 — Problématique et plan
+## Slide 2 : Problématique et plan
 
 ### Pourquoi dépasser les structures de base ?
 
 - **Tableaux classiques** : accès par indice en `O(1)`, mais insertions/suppressions au milieu en `O(n)` et taille figée ou réallocations coûteuses.
 - **Listes simplement chaînées** : taille dynamique, mais parcours unidirectionnel en `O(n)` et dispersion en RAM.
-- **Enjeu** : maîtriser la complexité pour des domaines clés du cours (graphes, optimisation, bases de données).
+- **Enjeu** : maîtriser la complexité pour des domaines du cours (graphes, optimisation, bases de données).
 - *Problématique : comment organiser les données en mémoire pour maintenir un coût réduit sur les opérations critiques quand le volume de données augmente fortement ?*
 
 **Plan de l'exposé :**
@@ -41,16 +41,16 @@
 3. Tas et files de priorité
 4. Tables de hachage
 
-> **Notes orateur (Binôme 1 — ~1 min) :** Rappeler en deux phrases pourquoi le choix d'une structure conditionne directement la performance d'un algorithme, puis annoncer les quatre familles abordées.
+> **Notes orateur (Binôme 1, ~1 min) :** Rappeler en deux phrases pourquoi le choix d'une structure conditionne la performance d'un algorithme, puis annoncer les quatre familles abordées.
 
 ---
 
-## Slide 3 — Listes doublement chaînées et listes circulaires
+## Slide 3 : Listes doublement chaînées et listes circulaires
 
 ### Lever le blocage du sens unique
 
 - **Liste doublement chaînée** : deux pointeurs (`precedent`, `suivant`) -> parcours aller-retour et suppression d'un nœud connu en `O(1)`.
-- **Application clé** : caches **LRU** (déplacement en tête et éviction en queue en `O(1)`).
+- **Application** : caches **LRU** (déplacement en tête et retrait en queue en `O(1)`).
 
 ```mermaid
 graph LR
@@ -69,11 +69,11 @@ graph LR
     end
 ```
 
-> **Notes orateur (Binôme 1 — ~1 min 30) :** Expliquer à l'écran qu'un simple lien `precedent` suffit à éviter de reparcourir toute la liste lors d'une suppression, et relier la liste circulaire au partage de temps processeur.
+> **Notes orateur (Binôme 1, ~1 min 30) :** Expliquer à l'écran qu'un simple lien `precedent` suffit à éviter de reparcourir toute la liste lors d'une suppression, et relier la liste circulaire au partage de temps processeur.
 
 ---
 
-## Slide 4 — Listes à sauts et Listes déroulées
+## Slide 4 : Listes à sauts et Listes déroulées
 
 ### Accélérer la recherche et exploiter le cache CPU
 
@@ -82,7 +82,7 @@ graph LR
 
 ```mermaid
 flowchart TB
-    subgraph N2["Skip List — Niveau 2"]
+    subgraph N2["Liste à sauts : Niveau 2"]
         direction LR
         H2["TETE"] --> N2_19["19"] --> NIL2["NIL"]
     end
@@ -102,11 +102,11 @@ flowchart LR
     B1["Nœud 1 | nb = 3 | 4 , 8 , 11 , _"] --> B2["Nœud 2 | nb = 2 | 15 , 20 , _ , _"] --> B3["Nœud 3 | nb = 3 | 23 , 30 , 34 , _"] --> NIL["NIL"]
 ```
 
-> **Notes orateur (Binôme 1 — ~2 min) :** Tracer rapidement la recherche de `12` du niveau 2 vers le niveau 0 sur le schéma, puis souligner l'apport matériel de la liste déroulée (cache CPU + découpage de bloc).
+> **Notes orateur (Binôme 1, ~2 min) :** Tracer rapidement la recherche de `12` du niveau 2 vers le niveau 0 sur le schéma, puis souligner l'apport matériel de la liste déroulée (cache CPU + découpage de bloc).
 
 ---
 
-## Slide 5 — Piles, files naïves et Buffer circulaire
+## Slide 5 : Piles, files naïves et Buffer circulaire
 
 ### Éliminer les décalages en `O(n)` dans une file
 
@@ -117,17 +117,17 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    subgraph BUF["Buffer circulaire (N = 5, taille = 3) — FIFO : B, C, D"]
+    subgraph BUF["Buffer circulaire (N = 5, taille = 3), FIFO : B, C, D"]
         C0["idx 0 : D"] --> C1["idx 1 : _ (queue)"] --> C2["idx 2 : _"] --> C3["idx 3 : B (tete)"] --> C4["idx 4 : C"]
         C4 -. "(4 + 1) mod 5 = 0" .-> C0
     end
 ```
 
-> **Notes orateur (Binôme 1 — ~1 min 30) :** Montrer comment l'indice `4` reboucle en `0` grâce au modulo, et insister sur le rôle du compteur `taille`.
+> **Notes orateur (Binôme 1, ~1 min 30) :** Montrer comment l'indice `4` reboucle en `0` grâce au modulo, et insister sur le rôle du compteur `taille`.
 
 ---
 
-## Slide 6 — Deque et astuces algorithmiques en `O(1)`
+## Slide 6 : Deque et astuces algorithmiques en `O(1)`
 
 ### Étendre piles et files sans perte de performance
 
@@ -146,15 +146,15 @@ flowchart LR
     E -. "transfert si Sortie vide" .-> S
 ```
 
-> **Notes orateur (Binôme 1 — ~1 min 30) :** Donner l'exemple chiffré rapide des deux piles (`A, B, C` transférés en `C, B, A`), puis passer la parole au Binôme 2 pour la partie tas et hachage.
+> **Notes orateur (Binôme 1, ~1 min 30) :** Donner l'exemple chiffré rapide des deux piles (`A, B, C` transférés en `C, B, A`), puis passer la parole au Binôme 2 pour la partie tas et hachage.
 
 ---
 
-## Slide 7 — Files de priorité et Tas binaire
+## Slide 7 : Files de priorité et Tas binaire
 
 ### Extraire l'élément prioritaire en `O(log n)`
 
-- **File de priorité (type abstrait)** vs **Tas binaire (structure concrète)**.
+- **File de priorité (comportement attendu)** vs **Tas binaire (structure concrète)**.
 - **Règles du tas** : arbre binaire presque complet + ordre parent/enfants (**Max-Heap** : racine max ; **Min-Heap** : racine min).
 - **Stockage sans pointeurs en tableau** : parent `(i - 1) // 2`, gauche `2i + 1`, droite `2i + 2`.
 
@@ -174,24 +174,24 @@ flowchart LR
     end
 ```
 
-> **Notes orateur (Binôme 2 — ~1 min 30) :** Vérifier à voix haute les formules sur le nœud `30` (indice `1` : parent `0`, enfants `3` et `4`) pour montrer pourquoi aucun pointeur n'est nécessaire.
+> **Notes orateur (Binôme 2, ~1 min 30) :** Vérifier à voix haute les formules sur le nœud `30` (indice `1` : parent `0`, enfants `3` et `4`) pour montrer pourquoi aucun pointeur n'est nécessaire.
 
 ---
 
-## Slide 8 — Opérations sur le tas et applications
+## Slide 8 : Opérations sur le tas et applications
 
 ### Réajustements locaux et algorithmes majeurs
 
-- **Insertion (*Sift-Up*) — `O(log n)`** : ajout en fin de tableau puis remontée tant que l'élément dépasse son parent.
-- **Extraction (*Sift-Down*) — `O(log n)`** : remplacement de la racine par le dernier élément puis descente vers le plus prioritaire des deux enfants.
-- **Construction *Heapify* — `O(n)`** : descente appliquée uniquement aux nœuds qui ont au moins un enfant (`n // 2 - 1` jusqu'à `0`).
-- **Applications** : **Heapsort** (`O(n log n)` en place), ordonnanceur système, **Dijkstra** (`O((V + E) log V)` au lieu de `O(V²)`).
+- **Insertion (*Sift-Up*), `O(log n)`** : ajout en fin de tableau puis remontée tant que l'élément dépasse son parent.
+- **Extraction (*Sift-Down*), `O(log n)`** : remplacement de la racine par le dernier élément puis descente vers le plus prioritaire des deux enfants.
+- **Construction *Heapify*, `O(n)`** : descente appliquée aux nœuds qui ont au moins un enfant (`n // 2 - 1` jusqu'à `0`).
+- **Applications** : **Heapsort** (`O(n log n)` sans mémoire supplémentaire), ordonnanceur système, **Dijkstra** (`O((V + E) log V)` au lieu de `O(V²)`).
 
-> **Notes orateur (Binôme 2 — ~1 min 30) :** Insister sur deux points clés : pourquoi *Sift-Down* choisit le plus grand enfant en Max-Heap, et pourquoi *Heapify* est linéaire en `O(n)` plutôt qu'en `O(n log n)`.
+> **Notes orateur (Binôme 2, ~1 min 30) :** Insister sur deux points : pourquoi *Sift-Down* choisit le plus grand enfant en Max-Heap, et pourquoi *Heapify* est linéaire en `O(n)` plutôt qu'en `O(n log n)`.
 
 ---
 
-## Slide 9 — Tables de hachage : principe et collisions
+## Slide 9 : Tables de hachage : principe et collisions
 
 ### Accéder à une clé en `O(1)` en moyenne
 
@@ -216,11 +216,11 @@ flowchart LR
     end
 ```
 
-> **Notes orateur (Binôme 2 — ~2 min) :** Illustrer la collision entre `10` et `17` sur `mod 7`, puis expliquer pourquoi effacer `10` sans marqueur « supprimé » empêcherait de retrouver `17`.
+> **Notes orateur (Binôme 2, ~2 min) :** Illustrer la collision entre `10` et `17` sur `mod 7`, puis expliquer pourquoi effacer `10` sans marqueur « supprimé » empêcherait de retrouver `17`.
 
 ---
 
-## Slide 10 — Facteur de charge, Rehashing et usages
+## Slide 10 : Facteur de charge, Rehashing et usages
 
 ### Préserver le `O(1)` lorsque la table grandit
 
@@ -228,11 +228,11 @@ flowchart LR
 - **Rehashing dynamique** : au-delà d'un seuil (`0,75` en Java, `2/3` en Python), allocation d'un tableau `2×` plus grand et **recalcul des indices** `h(cle) mod nouvelle_taille` -> **`O(1)` amorti**.
 - **Usages réels** : `dict`/`set` (Python), `HashMap` (Java), caches/*memoization*, index d'égalité en bases de données (vs *B-Trees* pour `BETWEEN`).
 
-> **Notes orateur (Binôme 2 — ~1 min 30) :** Rappeler pourquoi on ne peut pas simplement recopier les éléments aux mêmes indices lors du doublement de taille, et contraster égalité exacte vs requête par intervalle.
+> **Notes orateur (Binôme 2, ~1 min 30) :** Rappeler pourquoi on ne peut pas recopier les éléments aux mêmes indices lors du doublement de taille, et contraster égalité exacte vs requête par intervalle.
 
 ---
 
-## Slide 11 — Synthèse comparative
+## Slide 11 : Synthèse comparative
 
 ### Complexités et critères de choix
 
@@ -247,23 +247,23 @@ flowchart LR
 
 - **Clé sans ordre** -> Table de hachage | **Tri dynamique** -> Liste à sauts | **Priorité** -> Tas | **Flux FIFO** -> Buffer circulaire / Deque.
 
-> **Notes orateur (Binôme 2 — ~1 min 30) :** Ne pas lire chaque case du tableau : dégager les 4 règles de décision en bas de slide pour montrer quel outil choisir face à un problème donné.
+> **Notes orateur (Binôme 2, ~1 min 30) :** Ne pas lire chaque case du tableau : dégager les 4 règles de décision en bas de slide pour montrer quel outil choisir face à un problème donné.
 
 ---
 
-## Slide 12 — Conclusion
+## Slide 12 : Conclusion
 
 ### Ce qu'il faut retenir
 
 - Aucune structure n'est la meilleure partout : tout repose sur un **compromis** entre vitesse des opérations critiques, mémoire et cache CPU.
 - Bien choisir sa structure fait passer un algorithme de `O(n²)` à `O(n log n)` ou `O(n)`.
-- **Ouverture vers la suite du cours** : ces briques forment le socle direct des **algorithmes de graphes** (pile -> DFS, file -> BFS, tas -> Dijkstra) et de l'**optimisation**.
+- **Lien avec la suite du cours** : ces structures servent de base aux **algorithmes de graphes** (pile -> DFS, file -> BFS, tas -> Dijkstra) et à l'**optimisation**.
 
-> **Notes orateur (Binôme 2 — ~1 min) :** Conclure sur le lien direct avec la suite du programme (graphes et optimisation), remercier l'auditoire et ouvrir la séance de questions.
+> **Notes orateur (Binôme 2, ~1 min) :** Conclure sur le lien avec la suite du programme (graphes et optimisation), remercier l'auditoire et ouvrir la séance de questions.
 
 ---
 
-## Slide Bonus — Questions probables (Q&A)
+## Slide Bonus : Questions probables (Q&A)
 
 1. **Pourquoi utiliser une liste à sauts (*Skip List*) plutôt qu'une table de hachage si le hachage est en `O(1)` ?**
    - *Réponse :* Une table de hachage ne conserve pas l'ordre des clés (`O(n)` pour trouver le min/max ou une plage de valeurs), alors qu'une liste à sauts garde les données triées et répond aux requêtes d'intervalle en `O(log n + k)`.
