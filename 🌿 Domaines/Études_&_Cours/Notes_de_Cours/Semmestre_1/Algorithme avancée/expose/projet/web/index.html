@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Algorithmique avancée · Visualiseur des annexes A.1 à A.11</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Liste des annexes">
+      <div class="brand">
+        <div class="brand-kicker">M1021 · Master IT</div>
+        <h1>Structures de données avancées</h1>
+        <p class="brand-sub">Visualisation interactive des 11 annexes Python</p>
+      </div>
+      <nav id="demo-nav" class="demo-nav"></nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="demo-header">
+        <div class="header-top">
+          <div class="title-block">
+            <span id="demo-code" class="code-pill">A.1</span>
+            <div>
+              <div id="demo-chapter" class="chapter-label"></div>
+              <h2 id="demo-title">Chargement…</h2>
+            </div>
+          </div>
+          <div class="header-actions">
+            <div id="complexity-badges" class="badges"></div>
+            <button id="toggle-code-btn" class="btn btn-outline" type="button">Voir code Python</button>
+          </div>
+        </div>
+        <div id="demo-analogy" class="analogy-banner"></div>
+      </header>
+
+      <section id="code-drawer" class="code-drawer hidden" aria-label="Code source Python">
+        <div class="code-drawer-head">
+          <span id="code-filename" class="code-filename"></span>
+          <span class="code-note">Script Python réel exécuté par le visualiseur</span>
+        </div>
+        <pre><code id="code-content"></code></pre>
+      </section>
+
+      <section class="action-banner" aria-live="polite">
+        <div class="action-left">
+          <span id="step-badge" class="step-badge">Étape 1 / 1</span>
+          <strong id="step-title"></strong>
+        </div>
+        <p id="step-action" class="step-action"></p>
+      </section>
+
+      <section id="visual-stage" class="visual-stage" aria-label="Schéma interactif"></section>
+
+      <section class="meta-footer">
+        <div id="legend-bar" class="legend-bar"></div>
+        <div id="step-insight" class="insight-box"></div>
+      </section>
+
+      <footer class="controls-bar" aria-label="Contrôles de lecture et vitesse">
+        <div class="transport-group">
+          <button id="btn-first" class="btn btn-icon" type="button" title="Première étape">⏮</button>
+          <button id="btn-prev" class="btn btn-secondary" type="button">◀ Précédent</button>
+          <button id="btn-play" class="btn btn-primary" type="button">▶ Lecture</button>
+          <button id="btn-next" class="btn btn-secondary" type="button">Suivant ▶</button>
+          <button id="btn-last" class="btn btn-icon" type="button" title="Dernière étape">⏭</button>
+        </div>
+
+        <div class="timeline-group">
+          <input id="step-slider" type="range" min="0" max="0" value="0" aria-label="Progression des étapes" />
+          <span id="step-counter" class="step-counter">1 / 1</span>
+        </div>
+
+        <div class="speed-group">
+          <span class="speed-label">Vitesse :</span>
+          <div class="speed-presets" role="group" aria-label="Préréglages de vitesse">
+            <button class="btn btn-chip" data-ms="2200" type="button">Lent</button>
+            <button class="btn btn-chip" data-ms="1100" type="button">Normal</button>
+            <button class="btn btn-chip" data-ms="450" type="button">Rapide</button>
+          </div>
+          <input id="speed-slider" type="range" min="200" max="3500" step="50" value="1100" aria-label="Délai entre étapes" />
+          <span id="speed-value" class="speed-value">1,10 s</span>
+        </div>
+      </footer>
+
+      <div class="shortcuts-hint">
+        Raccourcis : <kbd>Espace</kbd> Lecture/Pause · <kbd>←</kbd>/<kbd>→</kbd> Étape · <kbd>+</kbd>/<kbd>-</kbd> Vitesse · <kbd>C</kbd> Code Python
+      </div>
+    </main>
+  </div>
+
+  <script src="/renderers.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
