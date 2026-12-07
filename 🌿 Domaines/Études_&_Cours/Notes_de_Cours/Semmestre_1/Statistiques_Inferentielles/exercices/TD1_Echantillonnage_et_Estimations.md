@@ -217,10 +217,11 @@ On applique la loi de Student à $\nu = n - 1 = 9$ degrés de liberté :
 $$IC_{1-\alpha}(\mu) = \left[\bar{x} \pm t_{9,\, 1-\alpha/2}\frac{s}{\sqrt{10}}\right]$$
 $$\text{Erreur standard} = \frac{s}{\sqrt{10}} = \frac{6{,}4850}{3{,}1623} \approx 2{,}0507$$
 
-| Niveau de confiance | $\alpha$ | Quantile $t_{9,\, 1-\alpha/2}$ (Annexe C) | Marge d'erreur | $IC_{1-\alpha}(\mu)$ |
-| :---: | :---: | :---: | :---: | :---: |
-| **90%** | $0{,}10$ | $1{,}8331$ | $3{,}7592$ | **$\mathbf{[755{,}74 \,;\, 763{,}26]}$** |
-| **99%** | $0{,}01$ | $3{,}2498$ | $6{,}6645$ | **$\mathbf{[752{,}84 \,;\, 766{,}16]}$** |
+
+| Niveau de confiance | $\alpha$ | Quantile $t_{9,\, 1-\alpha/2}$ (Annexe C) | Marge d'erreur |           $IC_{1-\alpha}(\mu)$           |
+| :-----------------: | :------: | :---------------------------------------: | :------------: | :--------------------------------------: |
+|       **90%**       | $0{,}10$ |                $1{,}8331$                 |   $3{,}7592$   | **$\mathbf{[755{,}74 \,;\, 763{,}26]}$** |
+|       **99%**       | $0{,}01$ |                $3{,}2498$                 |   $6{,}6645$   | **$\mathbf{[752{,}84 \,;\, 766{,}16]}$** |
 
 ### 3. Niveau de confiance pour un intervalle deux fois plus étroit qu'à 90%
 Diviser la demi-largeur par $2$ revient à diviser le quantile de Student par $2$ :

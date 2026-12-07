@@ -54,6 +54,9 @@ def _build_a1() -> dict:
             "title": "État initial (cache vide)",
             "action": "Le cache LRU possède une capacité de 3 contacts entre deux sentinelles TÊTE et QUEUE.",
             "insight": "La table de hachage `index` donne l'adresse d'un nœud en O(1) ; la liste doublement chaînée gère l'ordre récent/ancien en O(1).",
+            "code_call": "c = ContactsRecents(capacite=3)",
+            "code_lines": [17, 18, 19, 20, 21, 22],
+            "vars": {"capacite": "3", "len(index)": "0/3"},
             "state": {
                 "items": [],
                 "highlight_num": None,
@@ -77,18 +80,30 @@ def _build_a1() -> dict:
         if is_hit:
             action = f"Envoi à {nom} ({numero}) : déjà dans `index`, donc détaché et remonté en tête en O(1)."
             insight = "Aucun nœud créé ni supprimé : on met juste à jour 4 pointeurs."
+            code_call = f'c.utiliser("{numero}", "{nom}")  # déjà présent → remonté'
+            code_lines = [25, 26, 29, 30, 31, 34, 35, 36, 45]
+            step_vars = {"numero": numero, "tête": nom, "hit": "True"}
         elif evicted:
             action = f"Envoi à {nom} ({numero}) : capacité 3 atteinte -> {evicted['nom']} (le plus ancien en queue) est évincé et {nom} passe en tête."
             insight = "Éviction sans parcours : le candidat à retirer est toujours `queue.precedent`."
+            code_call = f'c.utiliser("{numero}", "{nom}")  # éviction {evicted["nom"]}'
+            code_lines = [38, 39, 40, 41, 43, 44, 45]
+            step_vars = {"évincé": evicted["nom"], "tête": nom, "len(index)": f"{len(cache.index)}/3"}
         else:
             action = f"Envoi à {nom} ({numero}) : nouveau contact inséré directement juste après TÊTE en O(1)."
             insight = f"Occupation : {len(cache.index)} / 3 places utilisées."
+            code_call = f'c.utiliser("{numero}", "{nom}")  # ajout en tête'
+            code_lines = [29, 30, 31, 37, 43, 44, 45]
+            step_vars = {"nouveau": nom, "tête": nom, "len(index)": f"{len(cache.index)}/3"}
 
         steps.append(
             {
                 "title": f"Envoi #{idx} · {nom}",
                 "action": action,
                 "insight": insight,
+                "code_call": code_call,
+                "code_lines": code_lines,
+                "vars": step_vars,
                 "state": {
                     "items": snapshot(),
                     "highlight_num": numero,
@@ -136,11 +151,23 @@ def _build_a2() -> dict:
             if wrapped
             else f"{mois} (Tour {tour}) : {courant.nom} reçoit {cagnotte}, puis on avance d'un lien `membre = membre.suivant`."
         )
+        if idx == 0:
+            code_call = 'membre = construire_tontine(["Ama", ..., "Mawuli"])'
+            code_lines = [14, 15, 20, 26, 29]
+        elif wrapped:
+            code_call = f"membre = membre.suivant  # rebouclage → {courant.nom}"
+            code_lines = [20, 28, 29, 30]
+        else:
+            code_call = f"membre = membre.suivant  # → {courant.nom}"
+            code_lines = [28, 29, 30]
         steps.append(
             {
                 "title": f"{mois} · Tour {tour} ({courant.nom})",
                 "action": action,
                 "insight": "Aucun test `if courant is None` : le dernier nœud pointe sur le premier (passage au suivant en O(1)).",
+                "code_call": code_call,
+                "code_lines": code_lines,
+                "vars": {"mois": mois, "tour": str(tour), "membre.nom": courant.nom},
                 "state": {
                     "members": noms,
                     "active_idx": active_idx,
@@ -191,6 +218,9 @@ def _build_a3() -> dict:
             "title": "Structure à 3 niveaux (Figure 2)",
             "action": "Le niveau 0 contient tous les arrêts ; les niveaux 1 et 2 jouent le rôle de voies express.",
             "insight": "Plus le niveau est haut, plus les sauts sont longs (probabilité 1/2 d'être promu d'un étage).",
+            "code_call": "sl.inserer(v, niv)  # construction Figure 2",
+            "code_lines": [19, 20, 21, 61, 63, 64],
+            "vars": {"niveaux": "3", "clés": "6"},
             "state": {
                 "mode": "search",
                 "keys": keys,
@@ -223,6 +253,9 @@ def _build_a3() -> dict:
                         "title": f"Recherche de {cible} · Pas {hops}",
                         "action": f"Au niveau {i}, le suivant ({x.valeur}) <= {cible} : on saute en avant jusqu'à {x.valeur}.",
                         "insight": "On progresse horizontalement tant qu'on ne dépasse pas la cible.",
+                        "code_call": f"x = x.suivants[{i}]  # {x.valeur} <= {cible}",
+                        "code_lines": [47, 48, 49],
+                        "vars": {"cible": str(cible), "niveau": str(i), "x.valeur": str(x.valeur)},
                         "state": {
                             "mode": "search",
                             "keys": keys,
@@ -248,6 +281,9 @@ def _build_a3() -> dict:
                         "title": f"Recherche de {cible} · Descente",
                         "action": f"Au niveau {i}, le suivant ({suiv}) dépasse {cible} : on descend au niveau {i - 1}.",
                         "insight": "Chaque descente réduit finement la zone restante, comme une dichotomie.",
+                        "code_call": f"i = {i - 1}  # suivant ({suiv}) > {cible}",
+                        "code_lines": [47, 54, 55, 56],
+                        "vars": {"cible": str(cible), "niveau": f"{i} → {i - 1}", "suivant": str(suiv)},
                         "state": {
                             "mode": "search",
                             "keys": keys,
@@ -267,6 +303,9 @@ def _build_a3() -> dict:
                 "title": f"Résultat pour {cible} : {'trouvé' if found else 'absent'}",
                 "action": f"{cible} trouvé en {hops} saut(s)." if found else f"Arrivé au niveau 0 sans trouver {cible} -> absent en {hops} pas.",
                 "insight": "Complexité moyenne O(log n) en recherche, insertion et suppression.",
+                "code_call": f"x.valeur == {cible} → return True" if found else "return False  # absent au niveau 0",
+                "code_lines": [52, 53] if found else [57],
+                "vars": {"cible": str(cible), "résultat": "True" if found else "False", "pas": str(hops)},
                 "state": {
                     "mode": "search",
                     "keys": keys,
@@ -293,6 +332,9 @@ def _build_a3() -> dict:
             "title": "Passage à l'échelle O(log n)",
             "action": "Mesure sur 4 000 éléments en direct et comparaison avec 1 000 000 d'éléments.",
             "insight": "Avec p = 1/2, multiplier n par 1 000 n'ajoute qu'environ 10 étages.",
+            "code_call": "grande.inserer(v)  # test O(log n)",
+            "code_lines": [24, 25, 26, 27, 70, 71, 72, 73],
+            "vars": {"p": "1/2", "n": "1 000 000", "niveaux": "≈ 20"},
             "state": {
                 "mode": "scale",
                 "rows": [
@@ -341,6 +383,9 @@ def _build_a4() -> dict:
             "title": "Figure 3 · État initial (B = 4)",
             "action": "3 blocs contigus portent 8 valeurs avec seulement 3 pointeurs (au lieu de 8).",
             "insight": "Les valeurs d'un bloc tiennent sur une même ligne de cache CPU : parcours séquentiel bien plus rapide.",
+            "code_call": "L.tete = Bloc([4, 8, 11]) → Bloc([15, 20]) → ...",
+            "code_lines": [8, 12, 13, 47, 48, 49, 50],
+            "vars": {"B": "4", "blocs": "3", "valeurs": "8"},
             "state": {
                 "blocks": snap(),
                 "B": B,
@@ -360,18 +405,26 @@ def _build_a4() -> dict:
             action = f"Insertion de {x} dans Nœud 1 : capacité 4 dépassée -> découpage (split) en [4, 8] et [9, 10, 11]."
             insight = "Le découpage laisse deux blocs partiellement libres pour éviter des splits en cascade."
             hi = [0, 1]
+            code_call = f"L.inserer_trie({x})  # len > 4 → split en deux"
+            code_lines = [36, 37, 38, 39, 40, 41, 42]
         else:
             action = f"Insertion de {x} dans Nœud 1 : tri local dans le mini-tableau -> Nœud 1 passe à 4/4."
             insight = "Aucune allocation mémoire ni nouveau pointeur n'a été nécessaire."
             hi = [0]
+            code_call = f"L.inserer_trie({x})  # tri local dans Bloc #1"
+            code_lines = [33, 34, 36, 37]
 
+        cur_blocks = snap()
         steps.append(
             {
                 "title": f"Insertion triée de {x}" + (" (split !)" if did_split else ""),
                 "action": action,
                 "insight": insight,
+                "code_call": code_call,
+                "code_lines": code_lines,
+                "vars": {"x": str(x), "split": str(did_split), "blocs": str(len(cur_blocks))},
                 "state": {
-                    "blocks": snap(),
+                    "blocks": cur_blocks,
                     "B": B,
                     "inserted": x,
                     "highlight_blocks": hi,
@@ -414,6 +467,9 @@ def _build_a5() -> dict:
             "title": "Salle vide (N = 5 chaises)",
             "action": "tete = 0, queue = 0, taille = 0. Aucune réallocation ne sera jamais faite.",
             "insight": "Le compteur `taille` lève l'ambiguïté entre buffer vide et buffer plein quand `tete == queue`.",
+            "code_call": "salle = BufferCirculaire(5)",
+            "code_lines": [11, 12, 13, 36],
+            "vars": {"tete": "0", "queue": "0", "taille": "0/5"},
             "state": {
                 "tab": list(salle.tab),
                 "N": salle.N,
@@ -434,25 +490,36 @@ def _build_a5() -> dict:
             for c in arg:
                 active_idx = salle.queue
                 salle.enfiler(c)
+            code_call = f"for c in {arg}: salle.enfiler(c)"
+            code_lines = [15, 18, 19, 20]
         elif op == "defiler_batch":
             for _ in range(arg):
                 active_idx = salle.tete
                 salle.defiler()
+            code_call = f"for _ in range({arg}): salle.defiler()"
+            code_lines = [22, 25, 26, 27, 28]
         elif op == "defiler_one":
             active_idx = salle.tete
             salle.defiler()
+            code_call = "salle.defiler()  # avance tete modulo 5"
+            code_lines = [22, 25, 26, 27, 28, 44]
         elif op == "enfiler_one":
             try:
                 active_idx = salle.queue
                 salle.enfiler(arg)
             except OverflowError as exc:
                 err = str(exc)
+            code_call = 'salle.enfiler("H")  # raise OverflowError'
+            code_lines = [15, 16, 17, 49, 50]
 
         steps.append(
             {
                 "title": titre,
                 "action": action,
                 "insight": "Enfiler et défiler restent strictement en O(1) grâce au modulo `(indice + 1) mod N`.",
+                "code_call": code_call,
+                "code_lines": code_lines,
+                "vars": {"tete": str(salle.tete), "queue": str(salle.queue), "taille": f"{salle.taille}/{salle.N}"},
                 "state": {
                     "tab": list(salle.tab),
                     "N": salle.N,
@@ -514,6 +581,16 @@ def _build_a6() -> dict:
             details.append(f"sort de fenêtre à l'avant J{popped_front + 1}")
         action = f"Jour {i + 1} ({p} FCFA) : " + ("; ".join(details) if details else "ajouté à l'arrière sans éviction") + "."
 
+        code_lines = [16]
+        if popped_back:
+            code_lines.extend([17, 18])
+        code_lines.append(19)
+        if popped_front is not None:
+            code_lines.extend([20, 21])
+        if i >= k - 1:
+            code_lines.extend([22, 23])
+        code_call = f"i={i}, p={p} → d.append({i})" + (f" · max={prix[d[0]]}" if i >= k - 1 else "")
+
         steps.append(
             {
                 "title": f"Jour {i + 1}/{len(prix)} · {p} FCFA",
@@ -523,6 +600,13 @@ def _build_a6() -> dict:
                     if i >= k - 1
                     else "Fenêtre incomplète (< 3 jours), la deque prépare déjà les meilleurs candidats."
                 ),
+                "code_call": code_call,
+                "code_lines": code_lines,
+                "vars": {
+                    "jour": f"J{i + 1}",
+                    "prix": f"{p} FCFA",
+                    "max": f"{prix[d[0]]} FCFA" if i >= k - 1 else "—",
+                },
                 "state": {
                     "prix": prix,
                     "k": k,
@@ -568,6 +652,9 @@ def _build_a7() -> dict:
                 "title": f"PileMin · empiler({val})",
                 "action": f"On empile {val} dans `pile` et `min({val}, sommet)` = {pm.minimum()} dans `mins`.",
                 "insight": "Lecture du devis le moins cher toujours en O(1) au sommet de `mins`.",
+                "code_call": f"p.empiler({val})  # mins.append({pm.minimum()})",
+                "code_lines": [15, 16, 17, 23, 24],
+                "vars": {"x": str(val), "minimum()": str(pm.minimum()), "len(pile)": str(len(pm.pile))},
                 "state": {
                     "kind": "pile_min",
                     "pile": list(pm.pile),
@@ -584,6 +671,9 @@ def _build_a7() -> dict:
             "title": f"PileMin · depiler() -> {ret}",
             "action": f"Retirer {ret} dépile aussi le sommet de `mins` : le minimum redevient aussitôt {pm.minimum()} en O(1).",
             "insight": "Aucune recherche linéaire : l'historique des minimums suit exactement la hauteur de la pile.",
+            "code_call": f"p.depiler() → {ret}  # min = {pm.minimum()}",
+            "code_lines": [19, 20, 21, 23, 24],
+            "vars": {"dépilé": str(ret), "minimum()": str(pm.minimum()), "len(pile)": str(len(pm.pile))},
             "state": {
                 "kind": "pile_min",
                 "pile": list(pm.pile),
@@ -602,6 +692,9 @@ def _build_a7() -> dict:
             "title": "FileDeuxPiles · Enfiler A, B, C (Figure 5)",
             "action": "Les 3 sacs sont empilés dans `Entrée` en O(1) ; `Sortie` est encore vide.",
             "insight": "A est au fond d'Entrée : pour le sortir en premier, il faudra retourner le tas une seule fois.",
+            "code_call": 'for sac in ("A", "B", "C"): f.enfiler(sac)',
+            "code_lines": [31, 32, 55, 56],
+            "vars": {"entree": str(f.entree), "sortie": str(f.sortie)},
             "state": {
                 "kind": "file_deux_piles",
                 "entree": list(f.entree),
@@ -627,6 +720,9 @@ def _build_a7() -> dict:
                 "title": f"FileDeuxPiles · defiler() -> {sac}",
                 "action": action,
                 "insight": "Chaque sac est empilé, transféré puis dépilé au plus une fois -> O(1) amorti.",
+                "code_call": f'f.defiler() → "{sac}"' + ("  # transfert Entrée → Sortie" if transferred else "  # direct Sortie"),
+                "code_lines": [34, 35, 36, 37, 41] if transferred else [34, 41],
+                "vars": {"livré": sac, "entree": str(len(f.entree)), "sortie": str(len(f.sortie))},
                 "state": {
                     "kind": "file_deux_piles",
                     "entree": list(f.entree),
@@ -664,6 +760,9 @@ def _build_a8() -> dict:
             "title": "Figure 6 · Max-Heap initial",
             "action": "Le patient le plus grave (50) est à la racine (idx 0) ; aucun pointeur n'est stocké.",
             "insight": "Formules d'indices : parent = (i - 1)//2, gauche = 2i + 1, droite = 2i + 2.",
+            "code_call": "tas = [50, 30, 40, 15, 10, 20]",
+            "code_lines": [55],
+            "vars": {"sommet": "50", "n": "6"},
             "state": {
                 "heap": list(tas),
                 "active_n": len(tas),
@@ -682,6 +781,9 @@ def _build_a8() -> dict:
             "title": "Insertion de 45 · Ajout en queue",
             "action": "45 est ajouté à la fin du tableau (idx 6), enfant droit de 40 (idx 2).",
             "insight": "45 > parent 40 : la propriété du Max-Heap est violée localement -> Sift-Up.",
+            "code_call": "inserer(tas, 45)  # T.append(45) puis sift_up",
+            "code_lines": [9, 10, 11, 29, 30, 31],
+            "vars": {"x": "45", "i": "6", "parent": "2 (40)"},
             "state": {
                 "heap": list(tas),
                 "active_n": len(tas),
@@ -700,6 +802,9 @@ def _build_a8() -> dict:
             "title": "Insertion de 45 · Après échange",
             "action": "Échange idx 6 <-> idx 2 : 45 monte sous 50 et s'arrête (45 < 50).",
             "insight": "Insertion garantie en O(log n) échanges au maximum.",
+            "code_call": "T[6], T[2] = T[2], T[6]  # 45 < 50 → stop",
+            "code_lines": [10, 13, 14],
+            "vars": {"échange": "45 ↔ 40", "i": "2", "sommet": "50"},
             "state": {
                 "heap": list(tas),
                 "active_n": len(tas),
@@ -720,6 +825,9 @@ def _build_a8() -> dict:
             "title": f"Extraction du max ({sommet}) · Sift-Down",
             "action": f"{sommet} sort aux urgences ; le dernier élément ({tas2[0]}) le remplace à la racine (idx 0).",
             "insight": "Entre ses deux enfants 30 et 40, on compare avec le plus grand (40, idx 2).",
+            "code_call": "extraire_max(tas)  # T[0] = T.pop() puis sift_down",
+            "code_lines": [18, 19, 20, 34, 35, 36, 37, 38],
+            "vars": {"extrait": str(sommet), "nouveau T[0]": str(tas2[0]), "max_enfant": "40"},
             "state": {
                 "heap": list(tas2),
                 "active_n": len(tas2),
@@ -738,6 +846,9 @@ def _build_a8() -> dict:
             "title": "Extraction · Nouveau sommet = 40",
             "action": "Échange idx 0 <-> idx 2 : 40 devient le prochain patient prioritaire (20 > 10/15 si feuilles).",
             "insight": "Extraction et réajustement en O(log n).",
+            "code_call": "T[0], T[2] = T[2], T[0]  # 40 en racine",
+            "code_lines": [25, 26],
+            "vars": {"échange": "20 ↔ 40", "sommet": "40"},
             "state": {
                 "heap": list(tas2),
                 "active_n": len(tas2),
@@ -756,6 +867,9 @@ def _build_a8() -> dict:
             "title": "Floyd Heapify · Arrivées brutes",
             "action": "7 patients arrivent dans le désordre : [12, 70, 35, 90, 5, 60, 25].",
             "insight": "Heapify ne descend que les nœuds internes (indices 2, 1, 0) : coût total O(n).",
+            "code_call": "arrivees = [12, 70, 35, 90, 5, 60, 25]",
+            "code_lines": [63],
+            "vars": {"n": "7", "T[0]": "12"},
             "state": {
                 "heap": list(arrivees),
                 "active_n": len(arrivees),
@@ -774,6 +888,9 @@ def _build_a8() -> dict:
             "title": "Floyd Heapify · Tas valide en O(n)",
             "action": f"Après 3 descentes seulement, le max {arrivees[0]} est en idx 0.",
             "insight": "Moitié des nœuds sont des feuilles (0 travail) -> O(n) au lieu de O(n log n).",
+            "code_call": "heapify(arrivees)  # Floyd O(n)",
+            "code_lines": [42, 43, 44, 64],
+            "vars": {"T[0]": str(arrivees[0]), "coût": "O(n)"},
             "state": {
                 "heap": list(arrivees),
                 "active_n": len(arrivees),
@@ -805,6 +922,9 @@ def _build_a8() -> dict:
                 "title": f"Heapsort · Fixe {mx} en idx {fin}",
                 "action": f"Le maximum {mx} est échangé vers la zone triée (idx {fin}), puis le tas réduit à {fin} élément(s).",
                 "insight": "Tri sur place en O(n log n) dans le pire cas avec O(1) mémoire supplémentaire.",
+                "code_call": f"T[0], T[{fin}] = T[{fin}], T[0]; sift_down(T, 0, {fin})",
+                "code_lines": [49, 50, 51],
+                "vars": {"fixé": f"{mx} → idx {fin}", "tas_actif": str(fin)},
                 "state": {
                     "heap": list(scores),
                     "active_n": fin,
@@ -826,6 +946,9 @@ def _build_a8() -> dict:
     steps[-1]["state"]["hi_a"] = None
     steps[-1]["title"] = "Heapsort · Tableau entièrement trié"
     steps[-1]["action"] = f"Tous les éléments sont triés sur place : {scores}."
+    steps[-1]["code_call"] = "heapsort(scores)  # tri sur place terminé"
+    steps[-1]["code_lines"] = [47, 48, 49, 50, 51, 67]
+    steps[-1]["vars"] = {"résultat": str(scores), "mémoire": "O(1)"}
 
     return {
         "id": "a8",
@@ -891,6 +1014,9 @@ def _build_a9() -> dict:
                 "title": f"Extraction #{etape} · {u} ({d} km)",
                 "action": f"Le Min-Heap extrait {u} ({d} km). Relâchement des voisins : {maj_txt}.",
                 "insight": "Une fois extraite du Min-Heap, la distance minimale vers cette ville est définitive.",
+                "code_call": f'd, u = heapq.heappop(tas)  # ({d}, "{u}")',
+                "code_lines": [26, 27, 30, 31, 32, 33] if relaxed else [26, 27, 30, 31],
+                "vars": {"u": u, "dist[u]": f"{d} km", "relâchés": str(len(relaxed))},
                 "state": {
                     "cities": cities,
                     "edges": edges,
@@ -917,6 +1043,9 @@ def _build_a9() -> dict:
             "title": "Plus courts chemins finaux depuis Lomé",
             "action": "Toutes les villes sont fixées : Lomé->Tabligbo (85 km via Aného), Atakpamé (160 km), Kara (420 km).",
             "insight": "Avec un Min-Heap, la complexité passe de O(V²) à O((V + E) log V).",
+            "code_call": "chemin(prec, ville)  # reconstruction",
+            "code_lines": [37, 38, 39, 40, 41, 42, 47, 48],
+            "vars": {"fixées": "9/9", "Kara": "420 km"},
             "state": {
                 "cities": cities,
                 "edges": edges,
@@ -959,6 +1088,9 @@ def _build_a10() -> dict:
             "title": "Chaînage séparé (Figure 7)",
             "action": "14 mod 7 = 0 ; 10 mod 7 = 3 ; 17 mod 7 = 3 -> collision en case 3, les deux clés sont chaînées.",
             "insight": "Tolère un facteur de charge > 1, au prix de pointeurs supplémentaires en mémoire.",
+            "code_call": "chainage([14, 10, 17])  # h(k) = k % 7",
+            "code_lines": [10, 14, 15, 16, 17, 18],
+            "vars": {"m": "7", "collision": "idx 3 (10, 17)"},
             "state": {
                 "kind": "chaining",
                 "m": m,
@@ -989,6 +1121,9 @@ def _build_a10() -> dict:
                     else f"h({k}) = {h_idx} est libre -> {k} est placé directement en case {placed}."
                 ),
                 "insight": "Toutes les données restent dans le tableau : excellent pour le cache CPU.",
+                "code_call": f"t.inserer({k})  # h({k})={h_idx} → case {placed}",
+                "code_lines": [25, 26, 27, 28, 29] + ([30, 31] if has_col else []),
+                "vars": {"clé": str(k), "h(k)": str(h_idx), "placé": f"idx {placed}"},
                 "state": {
                     "kind": "open_insert",
                     "table": [("VIDE" if x is VIDE else x) for x in ao.T],
@@ -1017,6 +1152,9 @@ def _build_a10() -> dict:
                     else "La case 3 est remise à VIDE : la recherche de 17 s'arrête en case 3 et conclut à tort qu'il est absent !"
                 ),
                 "insight": "Un marqueur `tombstone` est indispensable en adressage ouvert pour ne pas casser la chaîne de sondage.",
+                "code_call": f"t.supprimer(10, avec_tombstone={with_tomb}); t.rechercher(17) → {found}",
+                "code_lines": [35, 36, 37, 40, 41, 44, 45, 47] if with_tomb else [35, 36, 37, 38, 39, 44, 45, 47],
+                "vars": {"tombstone": str(with_tomb), "rechercher(17)": str(found)},
                 "state": {
                     "kind": "open_delete",
                     "table": [("VIDE" if x is VIDE else ("SUPP" if x == SUPPRIME else x)) for x in t.T],
@@ -1077,6 +1215,9 @@ def _build_a11() -> dict:
             "title": "Annuaire `dict` & doublons `set` en O(n)",
             "action": "Accès direct à `99445566 -> Afi M.` via `dict` en O(1), puis repérage des 2 doublons en un seul passage via `set`.",
             "insight": "Les tests d'appartenance dans `dict` et `set` s'appuient sur des tables de hachage.",
+            "code_call": 'annuaire.get("99445566") + doublons via set',
+            "code_lines": [9, 10, 12, 13, 14, 15, 16],
+            "vars": {"titulaire": "Afi M.", "doublons": "2"},
             "state": {
                 "kind": "dict_set",
                 "annuaire": dict(a11.annuaire),
@@ -1090,6 +1231,9 @@ def _build_a11() -> dict:
             "title": "Rehashing dynamique sur 100 000 insertions",
             "action": f"Quand α = n/m dépasse 0,75, la table double de taille (8 -> 262 144 en {agrandissements} fois) et recalcule `h(cle) mod m`.",
             "insight": f"{recopies:,} réinsertions au total -> {recopies / n_cur:.2f} recopie/insertion : le coût reste en O(1) amorti.".replace(",", " "),
+            "code_call": "if n / m > 0.75: m *= 2; recopies += n",
+            "code_lines": [18, 19, 20, 21, 22, 23, 24],
+            "vars": {"n": "100 000", "agrandissements": str(agrandissements), "ratio": str(round(recopies / n_cur, 2))},
             "state": {
                 "kind": "rehashing",
                 "events": events,

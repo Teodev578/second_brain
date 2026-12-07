@@ -34,6 +34,9 @@ SORT file.mtime DESC
 ```
 
 ### 🗂️ Matières & Domaines d'Étude
+- **Algorithmique Avancée (Master 1 – IT) :**
+  - [[Fiche_Revision_Algorithme_Avancee|🧠 Fiche de Révision Complète — Algorithmique Avancée (M1021)]]
+  - [[Expose_V1_Structures_de_Donnees_Avancees|📄 Exposé — Structures de Données Avancées]]
 - **Architecture Système et Réseau Windows (Master 1 – IT) :**
   - [[MOC_Architecture_Systeme_et_Reseau_Windows|🖥️ Hub & Index d'Architecture Système et Réseau Windows]]
   - [[01_Cadrage_Lab_Adressage_IP_&_Fondamentaux_Windows|01. Cadrage, Architecture du Lab, Adressage IP & Fondamentaux Windows]]
