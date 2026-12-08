@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Algorithmique avancée · Visualiseur des annexes A.1 à A.11</title>
+  <link rel="stylesheet" href="/style.css?v=3" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Liste des annexes">
+      <div class="brand">
+        <div class="brand-head">
+          <div>
+            <div class="brand-kicker">M1021 · MASTER IT</div>
+            <h1>Algorithmique avancée</h1>
+          </div>
+          <button id="close-sidebar-btn" class="btn btn-icon btn-ghost" type="button" title="Fermer la barre latérale (Échap)" aria-label="Fermer la barre latérale">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="4" x2="12" y2="12" />
+              <line x1="12" y1="4" x2="4" y2="12" />
+            </svg>
+          </button>
+        </div>
+        <p class="brand-sub">11 annexes interactives · A.1 à A.11</p>
+      </div>
+
+      <nav id="demo-nav" class="demo-nav"></nav>
+
+      <div class="sidebar-footer" aria-label="Raccourcis clavier">
+        <div class="shortcut-row"><kbd>Espace</kbd><span>Lecture / Pause</span></div>
+        <div class="shortcut-row"><kbd>←</kbd><kbd>→</kbd><span>Étape préc. / suiv.</span></div>
+        <div class="shortcut-row"><kbd>+</kbd><kbd>-</kbd><span>Vitesse</span></div>
+        <div class="shortcut-row"><kbd>C</kbd><span>Code Python</span></div>
+        <div class="shortcut-row"><kbd>F</kbd><span>Ouvrir / fermer la sidebar</span></div>
+        <div class="shortcut-row"><kbd>Échap</kbd><span>Fermer la sidebar</span></div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="demo-header">
+        <div class="header-row">
+          <div class="title-block">
+            <button id="toggle-sidebar-btn" class="btn btn-outline btn-sidebar-toggle" type="button" title="Ouvrir la barre latérale des annexes (F)" aria-label="Ouvrir la barre latérale des annexes" aria-expanded="false" aria-controls="sidebar">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
+                <line x1="6" y1="2.5" x2="6" y2="13.5" />
+              </svg>
+              <span>Annexes</span>
+            </button>
+            <div class="title-stack">
+              <div class="title-kicker">
+                <span id="demo-code" class="code-kicker">A.1</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span id="demo-chapter" class="chapter-label"></span>
+              </div>
+              <h2 id="demo-title">Chargement…</h2>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <div id="complexity-badges" class="badges"></div>
+            <button id="toggle-code-btn" class="btn btn-outline" type="button" aria-expanded="true">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="5.5 4.5 2 8 5.5 11.5" />
+                <polyline points="10.5 4.5 14 8 10.5 11.5" />
+                <line x1="9" y1="3" x2="7" y2="13" />
+              </svg>
+              <span>Masquer le code</span>
+            </button>
+          </div>
+        </div>
+        <div id="demo-analogy" class="analogy-line"></div>
+      </header>
+
+      <section class="step-ribbon" aria-live="polite">
+        <div class="step-ribbon-meta">
+          <span id="step-badge" class="step-badge">01 / 01</span>
+          <strong id="step-title"></strong>
+        </div>
+        <p id="step-action" class="step-action"></p>
+        <div class="exec-strip">
+          <code id="step-code-call" class="code-call-chip"></code>
+          <div id="step-vars" class="vars-strip"></div>
+        </div>
+        <div class="playback-track" aria-hidden="true">
+          <div id="playback-progress" class="playback-progress"></div>
+        </div>
+      </section>
+
+      <div id="main-split" class="main-split">
+        <div class="stage-viewport">
+          <section id="visual-stage" class="visual-stage" aria-label="Schéma interactif"></section>
+
+          <section class="stage-footer">
+            <div id="legend-bar" class="legend-bar"></div>
+            <div id="step-insight" class="insight-box"></div>
+          </section>
+        </div>
+
+        <aside id="code-drawer" class="code-pane" aria-label="Code source Python synchronisé">
+          <div class="code-drawer-head">
+            <div class="code-head-left">
+              <span id="code-filename" class="code-filename"></span>
+              <span class="code-sync-badge">Sync étape</span>
+            </div>
+            <div class="code-head-actions">
+              <button id="copy-code-btn" class="btn-code" type="button">Copier</button>
+              <button id="close-code-btn" class="btn-code btn-code-close" type="button" title="Fermer (C)" aria-label="Fermer le code">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <line x1="4" y1="4" x2="12" y2="12" />
+                  <line x1="12" y1="4" x2="4" y2="12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <pre class="code-pre"><code id="code-content"></code></pre>
+        </aside>
+      </div>
+
+      <footer class="controls-bar" aria-label="Contrôles de lecture et vitesse">
+        <div class="transport-group">
+          <button id="btn-first" class="btn btn-icon" type="button" title="Première étape (Début)" aria-label="Première étape">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3.5" y1="3.5" x2="3.5" y2="12.5" />
+              <polyline points="12 3.5 6.5 8 12 12.5" />
+            </svg>
+          </button>
+          <button id="btn-prev" class="btn btn-secondary" type="button" title="Étape précédente (←)">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="10.5 3.5 5.5 8 10.5 12.5" />
+            </svg>
+            <span>Précédent</span>
+          </button>
+          <button id="btn-play" class="btn btn-primary" type="button" title="Lecture / Pause (Espace)">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <polygon points="4.5,3 13,8 4.5,13" />
+            </svg>
+            <span>Lecture</span>
+          </button>
+          <button id="btn-next" class="btn btn-secondary" type="button" title="Étape suivante (→)">
+            <span>Suivant</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="5.5 3.5 10.5 8 5.5 12.5" />
+            </svg>
+          </button>
+          <button id="btn-last" class="btn btn-icon" type="button" title="Dernière étape (Fin)" aria-label="Dernière étape">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 3.5 9.5 8 4 12.5" />
+              <line x1="12.5" y1="3.5" x2="12.5" y2="12.5" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="timeline-group">
+          <input id="step-slider" type="range" min="0" max="0" value="0" aria-label="Progression des étapes" />
+          <span id="step-counter" class="step-counter">1 / 1</span>
+        </div>
+
+        <div class="speed-group">
+          <span class="speed-label">Vitesse</span>
+          <div class="speed-presets" role="group" aria-label="Préréglages de vitesse">
+            <button class="btn-chip" data-ms="2200" type="button">Lent</button>
+            <button class="btn-chip" data-ms="1100" type="button">Normal</button>
+            <button class="btn-chip" data-ms="450" type="button">Rapide</button>
+          </div>
+          <input id="speed-slider" type="range" min="200" max="3500" step="50" value="1100" aria-label="Délai entre étapes" />
+          <span id="speed-value" class="speed-value">1,10 s</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/renderers.js?v=3"></script>
+  <script src="/app.js?v=3"></script>
+</body>
+</html>

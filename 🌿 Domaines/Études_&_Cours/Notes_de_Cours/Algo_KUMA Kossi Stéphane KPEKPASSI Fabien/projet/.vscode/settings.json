@@ -1,0 +1,6 @@
+{
+  "python.useEnvironmentsExtension": false,
+  "python.defaultInterpreterPath": "${workspaceFolder}/env/bin/python",
+  "terminal.integrated.shellIntegration.enabled": false,
+  "python.terminal.shellIntegration.enabled": false
+}
