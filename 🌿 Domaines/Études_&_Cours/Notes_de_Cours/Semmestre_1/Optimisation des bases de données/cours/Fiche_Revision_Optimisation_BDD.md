@@ -38,22 +38,26 @@ l'optimisation d'un SGBD consite à améliorer les performances d'un SGBD (stock
 **Les 6 techniques principales :**
 Optimiser une BD reviens à faire:
   1. **Optimisation des requêtes :** analyser à savoir observé la rapidité des requêtes, et comparer afin de, modifié, réécrire les requêtes SQL (en priorité les plus fréquentes).
-  2. **Gestion des index :** créer, affiner et supprimer les index (elles sont souvent utilisées pour faire les recherches dans les tables) pour éviter les parcours complets de table. Dans une BD, les tables et les indexs sont les éléments qui servent à stocker les données. Gérer les index's rentre dans la base de données car trop d'index accélère la recherche, mais ralenti la BD.
+  2. **Gestion des index :** créer, affiner et supprimer les index (elles sont souvent utilisées pour faire les recherches dans les tables) pour éviter les parcours complets de table. Dans une BD, les tables et les indexes sont les éléments qui servent à stocker les données. Gérer les index's rentre dans la base de données car trop d'index accélère la recherche, mais ralenti la BD.
   3. **Défragmentation :** réorganiser physiquement les données et les index sur le disque dur pour qu'ils soient rangés côte à côte (de façon contiguë). Cela élimine les espaces vides créés par les suppressions et permet au moteur de base de données de lire les pages beaucoup plus vite. On effectue cette opération à l'aide de commandes SQL spécifiques (comme `OPTIMIZE TABLE` ou `REINDEX`).
   4. **Allocation de ressources :** augmenter la mémoire disponible ou la puissance CPU. Il est claire que une machine physique plus puissante augmente d'avantage la performance que sur une machine moins généreuse en terme de performance.
   5. **Structuration / groupement des données :** stocker dans les mêmes blocs/pages mémoire des lignes de tables différentes partageant une même clé afin d'accélérer les jointures. Je peux avoir une table commande et cliente, pour accélérer les performances je peux les mettre dans les même fichiers afin d'augmenter les performances.
   6. **Distribution des données :** **réplication** (les données sont copié sur plusieurs serveurs pour répartir les lectures) et **fragmentation** horizontale ou verticale (découpage en sous-bases pour distribuer les requêtes).
- **Les 3 enjeux majeurs :** amélioration des performances (réactivité applicative, nettoyage des données inutiles, baisse de latence réseau), réduction des coûts (matériel moindre, moins de données échangées), fiabilité et aide à la décision en temps réel.
+
+ **Pourquoi optimiser une base de données ? Les 3 enjeux majeurs :** 
+ 1. **amélioration des performances** (réactivité des application, nettoyage des données inutiles, baisse de latence réseau), 
+ 2. **réduction des coûts** (matériel moindre, moins de données échangées), l'optimisation des requêtes permet d'avoir de bonne performance même sur une machine avec des ressource matériel modeste, ce qui peut faire économiser de l'argent à une entreprise,
+ 3. **fiabilité et aide à la décision**, les données doivent être disponible en temps réel. 
 
 ### Les 5 catégories de facteurs influençant la performance
 
-| Catégorie | Leviers et points de vigilance |
-| :--- | :--- |
-| **Matériel** | **CPU** (traitement rapide des requêtes), **RAM** (opérations en mémoire et cache), **Stockage** (type et vitesse des périphériques, impact direct sur les I/O) |
-| **Réseau** | **Latence** (temps de transmission application $\leftrightarrow$ serveur), **Débit** (volume transférable par unité de temps), **Perte de paquets** et gigue |
-| **Schéma interne** | **Conception** logique/physique et normalisation, **Indexation** (attention : index mal utilisés ou sur colonnes à *faible cardinalité* dégradent les perfs), **Intégrité** |
-| **Requêtes** | **Qualité** d'écriture (requêtes mal écrites = cause fréquente de lenteur), **Complexité** (consommation élevée de ressources) |
-| **Configuration** | **Paramètres serveur** adaptés à la charge et au matériel, **Mise en cache**, **Maintenance** régulière (ex. reconstruction d'index contre la fragmentation) |
+| Catégorie          | Leviers et points de vigilance                                                                                                                                                                                                           |
+| :----------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Matériel**       | **CPU** (nécessaire pour un traitement rapide des requêtes), <br>**RAM** (opérations en mémoire et cache, évitant un accès lent au disque), <br>**Stockage** ( le type la vitesse des périphériques, ont un impact direct sur les entré) |
+| **Réseau**         | **Latence** (temps de transmission application $\leftrightarrow$ serveur), **Débit** (volume transférable par unité de temps), **Perte de paquets** et gigue                                                                             |
+| **Schéma interne** | **Conception** logique/physique et normalisation, **Indexation** (attention : index mal utilisés ou sur colonnes à *faible cardinalité* dégradent les perfs), **Intégrité**                                                              |
+| **Requêtes**       | **Qualité** d'écriture (requêtes mal écrites = cause fréquente de lenteur), **Complexité** (consommation élevée de ressources)                                                                                                           |
+| **Configuration**  | **Paramètres serveur** adaptés à la charge et au matériel, **Mise en cache**, **Maintenance** régulière (ex. reconstruction d'index contre la fragmentation)                                                                             |
 
 ### Comparatif des SGBD du cours
 
