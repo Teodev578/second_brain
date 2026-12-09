@@ -47,6 +47,8 @@ SORT file.mtime DESC
   - [[Questionnaire_Revision_Chapitre_1|📝 Questionnaire de Révision, QCM & Études de Cas — Chapitre 1]]
 - **Gestion de Projet & Business Analysis :**
   - [[01_Analyse_des_Besoins_&_Cahier_des_Charges|01. Analyse des Besoins & Cahier des Charges Fonctionnel]]
+- **Optimisation des Bases de Données (Master 1 – IT) :**
+  - [[Fiche_Revision_Optimisation_BDD|🧠 Fiche de Révision Complète — Optimisation des Bases de Données (M1COM0201)]]
 - **Statistiques Inférentielles (Master 1 – IT) :**
   - [[MOC_Statistiques_Inferentielles|📊 Hub & Index de Statistiques Inférentielles]]
   - [[01_Echantillonnage_et_Estimations|01. Échantillonnage et Estimations]]
