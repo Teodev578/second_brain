@@ -33,11 +33,17 @@ WHERE type = "cours" OR type = "note-cours"
 SORT file.mtime DESC
 ```
 
-### 🗂️ Matières & Domaines d'Étude
-- **Algorithmique Avancée (Master 1 – IT) :**
+### 🗂️ Matières & Domaines d'Étude (Master 1 – IT)
+- **`1GES2140` — Gestion de projet (CAPM) :** *(En attente de supports / notes)*
+- **`1ANG2160` — Anglais :** *(En attente de supports / notes)*
+- **`1DRV2130` — Éthique & Droit Numérique (Propriété intellectuelle, Contrats, Licences) :** *(En attente de supports / notes)*
+- **`1INF2120` — Optimisation Base de données :**
+  - [[Fiche_Revision_Optimisation_BDD|🧠 Fiche de Révision Complète — Optimisation des Bases de Données (M1COM0201)]]
+- **`2INF2120` — Algorithmique avancée :**
   - [[Fiche_Revision_Algorithme_Avancee|🧠 Fiche de Révision Complète — Algorithmique Avancée (M1021)]]
   - [[Expose_V1_Structures_de_Donnees_Avancees|📄 Exposé — Structures de Données Avancées]]
-- **Architecture Système et Réseau Windows (Master 1 – IT) :**
+- **`1INF2121` — Cybersécurité — Typologies Offensives/Défensives L1 :** *(En attente de supports / notes)*
+- **`2INF2121` — Architecture système et Réseau Windows :**
   - [[MOC_Architecture_Systeme_et_Reseau_Windows|🖥️ Hub & Index d'Architecture Système et Réseau Windows]]
   - [[01_Cadrage_Lab_Adressage_IP_&_Fondamentaux_Windows|01. Cadrage, Architecture du Lab, Adressage IP & Fondamentaux Windows]]
   - [[01_Chapitre1_Architecture_Installation_Configuration_Windows_Server|01. Chapitre 1 — Architecture, Installation & Configuration de Windows Server (Fiche de révision)]]
@@ -45,11 +51,15 @@ SORT file.mtime DESC
   - [[03_Chapitre3_DNS_DHCP_GPO_Integration_Clients|03. Chapitre 3 — DNS, DHCP, GPO & Intégration Clients (Fiche de révision)]]
   - [[04_Chapitre4_Securite_Hardening_Journalisation_Supervision|04. Chapitre 4 — Sécurité, Hardening, Journalisation & Supervision (Fiche de révision)]]
   - [[Questionnaire_Revision_Chapitre_1|📝 Questionnaire de Révision, QCM & Études de Cas — Chapitre 1]]
-- **Gestion de Projet & Business Analysis :**
-  - [[01_Analyse_des_Besoins_&_Cahier_des_Charges|01. Analyse des Besoins & Cahier des Charges Fonctionnel]]
-- **Optimisation des Bases de Données (Master 1 – IT) :**
-  - [[Fiche_Revision_Optimisation_BDD|🧠 Fiche de Révision Complète — Optimisation des Bases de Données (M1COM0201)]]
-- **Statistiques Inférentielles (Master 1 – IT) :**
+- **`1MTH2122` — Théorie des graphes :**
+  - [[MOC_Theorie_des_Graphes|🌐 Hub & Index de Théorie des Graphes]]
+  - [[01_Introduction_&_Representations_des_Graphes|01. Introduction, Définitions et Représentations Mémoire]]
+  - [[02_Proprietes_Fondamentales_des_Graphes|02. Propriétés Fondamentales (Connexité, Arbres, Planarité, Coloriage)]]
+  - [[03_Algorithmes_sur_les_Graphes|03. Algorithmes Majeurs (BFS, DFS, Dijkstra, Bellman-Ford, Kruskal, Prim, Ford-Fulkerson)]]
+  - [[TD1_Introduction_&_Representations|📝 TD 1. Modélisation, Complexités & Topologies Réseaux]]
+  - [[TD2_Proprietes_&_Applications|📝 TD 2. Propriétés Fondamentales & Cas Réseaux]]
+  - [[TD3_Algorithmes_&_Routage|📝 TD 3. Algorithmique Avancée, Ordonnancement & Routage Distribué]]
+- **`2MTH2122` — Statistiques inférentielles :**
   - [[MOC_Statistiques_Inferentielles|📊 Hub & Index de Statistiques Inférentielles]]
   - [[01_Echantillonnage_et_Estimations|01. Échantillonnage et Estimations]]
   - [[02_Intervalles_de_Confiance|02. Les Intervalles de Confiance]]
@@ -61,14 +71,14 @@ SORT file.mtime DESC
   - [[TD2_Tests_Hypotheses|📝 TD 2. Tests d'Hypothèses]]
   - [[TD3_Regression_Lineaire|📝 TD 3. Corrélation et Régression Linéaire]]
   - [[TP1_Utilisation_du_Logiciel_R|💻 TP 1. Utilisation du Logiciel R]]
-- **Théorie des Graphes (Master 1 – IT) :**
-  - [[MOC_Theorie_des_Graphes|🌐 Hub & Index de Théorie des Graphes]]
-  - [[01_Introduction_&_Representations_des_Graphes|01. Introduction, Définitions et Représentations Mémoire]]
-  - [[02_Proprietes_Fondamentales_des_Graphes|02. Propriétés Fondamentales (Connexité, Arbres, Planarité, Coloriage)]]
-  - [[03_Algorithmes_sur_les_Graphes|03. Algorithmes Majeurs (BFS, DFS, Dijkstra, Bellman-Ford, Kruskal, Prim, Ford-Fulkerson)]]
-  - [[TD1_Introduction_&_Representations|📝 TD 1. Modélisation, Complexités & Topologies Réseaux]]
-  - [[TD2_Proprietes_&_Applications|📝 TD 2. Propriétés Fondamentales & Cas Réseaux]]
-  - [[TD3_Algorithmes_&_Routage|📝 TD 3. Algorithmique Avancée, Ordonnancement & Routage Distribué]]
+- **`1INF2123` — Internet of Things :** *(En attente de supports / notes)*
+- **`2INF2123` — Audit technique et veille technologique :** *(En attente de supports / notes)*
+- **`1INF2124` — Intelligence artificielle (Deep Learning & Réseau Neuronal) :** *(En attente de supports / notes)*
+- **`2INF2124` — Scrapping de données :** *(En attente de supports / notes)*
+- **`1INF2125` — Analyse de besoins et cahier des charges fonctionnel :**
+  - [[01_Analyse_des_Besoins_&_Cahier_des_Charges|01. Analyse des Besoins & Cahier des Charges Fonctionnel]]
+- **`2INF2125` — Green IT (Développement Durable) :** *(En attente de supports / notes)*
+- **`3INF2125` — Modélisation des systèmes d'informations :** *(En attente de supports / notes)*
 - Modèle de capture recommandé : [[Template - Note de Cours|📝 Template de Prise de Note & Active Recall]]
 
 ---
