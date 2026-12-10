@@ -36,7 +36,8 @@ SORT file.mtime DESC
 ### 🗂️ Matières & Domaines d'Étude (Master 1 – IT)
 - **`1GES2140` — Gestion de projet (CAPM) :** *(En attente de supports / notes)*
 - **`1ANG2160` — Anglais :** *(En attente de supports / notes)*
-- **`1DRV2130` — Éthique & Droit Numérique (Propriété intellectuelle, Contrats, Licences) :** *(En attente de supports / notes)*
+- **`1DRV2130` — Éthique & Droit Numérique (Propriété intellectuelle, Contrats, Licences) :**
+  - [[Fiche_Revision_Ethique_et_Droit_Numerique|🧠 Fiche de Révision Complète — Éthique & Droit Numérique (1DRV2130)]]
 - **`1INF2120` — Optimisation Base de données :**
   - [[Fiche_Revision_Optimisation_BDD|🧠 Fiche de Révision Complète — Optimisation des Bases de Données (M1COM0201)]]
   - [[Fiche_Commandes_Optimisation_BDD|⌨️ Fiche Commandes SQL, Tuning & Diagnostic — Optimisation BDD]]
