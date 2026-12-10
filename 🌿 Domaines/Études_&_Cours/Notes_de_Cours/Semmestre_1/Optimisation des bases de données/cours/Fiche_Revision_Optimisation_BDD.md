@@ -19,7 +19,7 @@ parent: "[[MOC_Etudes_&_Cours]]"
 
 # 🧠 Fiche de Révision — Optimisation des Bases de Données (M1COM0201)
 
-> ↖ [[MOC_Etudes_&_Cours|Études & Cours]]
+> ↖ [[MOC_Etudes_&_Cours|Études & Cours]] • ⌨️ [[Fiche_Commandes_Optimisation_BDD|Fiche Commandes SQL & Tuning]]
 
 > [!info] Cadrage du Syllabus (`M1COM0201`)
 > - **Niveau :** Master 1 (M1) – IT • **Semestre :** 1 • **Durée :** 28 heures (CM + TP + TD) • **Crédits :** 3

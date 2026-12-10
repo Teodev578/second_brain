@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Optimisation des bases de données/cours/Fiche_Revision_Optimisation_BDD.md",
+                "file": "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Optimisation des bases de données/cours/Fiche_Commandes_Optimisation_BDD.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Fiche_Revision_Optimisation_BDD"
+              "title": "Fiche_Commandes_Optimisation_BDD"
             }
           }
         ]
@@ -199,6 +199,8 @@
   },
   "active": "51813d1405b181f3",
   "lastOpenFiles": [
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Optimisation des bases de données/cours/Fiche_Revision_Optimisation_BDD.md",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Optimisation des bases de données/cours/Fiche_Commandes_Optimisation_BDD.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Modelisation_des_Systemes_d_Informations/pdf",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Modelisation_des_Systemes_d_Informations/cours",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Modelisation_des_Systemes_d_Informations",
@@ -209,7 +211,6 @@
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Scrapping_de_Donnees/cours",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Scrapping_de_Donnees",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Intelligence_Artificielle_Deep_Learning/pdf",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Intelligence_Artificielle_Deep_Learning/cours",
     "🌿 Domaines/Spiritualité/Convocation_Prophéque_2026/Leadership According to God's Way D4.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Algorithme avancée/cours/Fiche_Revision_Algorithme_Avancee.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/exercices/TD1_Formules_et_Explications_Terre_a_Terre.md",
@@ -235,7 +236,6 @@
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/tp/TP1_Utilisation_du_Logiciel_R.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/MOC_Architecture_Systeme_et_Reseau_Windows.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Architecture_Systeme_et_Reseau_Windows/media/Tableau_Seance1_Cadrage_&_Lab.jpg",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/exercices/TD3_Regression_Lineaire.md",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/cours/06_Correlation_et_Regression_Lineaire.md"
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Statistiques_Inferentielles/exercices/TD3_Regression_Lineaire.md"
   ]
 }

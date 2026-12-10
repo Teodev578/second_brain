@@ -39,6 +39,7 @@ SORT file.mtime DESC
 - **`1DRV2130` — Éthique & Droit Numérique (Propriété intellectuelle, Contrats, Licences) :** *(En attente de supports / notes)*
 - **`1INF2120` — Optimisation Base de données :**
   - [[Fiche_Revision_Optimisation_BDD|🧠 Fiche de Révision Complète — Optimisation des Bases de Données (M1COM0201)]]
+  - [[Fiche_Commandes_Optimisation_BDD|⌨️ Fiche Commandes SQL, Tuning & Diagnostic — Optimisation BDD]]
 - **`2INF2120` — Algorithmique avancée :**
   - [[Fiche_Revision_Algorithme_Avancee|🧠 Fiche de Révision Complète — Algorithmique Avancée (M1021)]]
   - [[Expose_V1_Structures_de_Donnees_Avancees|📄 Exposé — Structures de Données Avancées]]
