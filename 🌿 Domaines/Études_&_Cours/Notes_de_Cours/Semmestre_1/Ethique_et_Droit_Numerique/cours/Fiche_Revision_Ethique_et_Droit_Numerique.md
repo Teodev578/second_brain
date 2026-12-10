@@ -35,7 +35,7 @@ parent: "[[MOC_Etudes_&_Cours]]"
 ## ⚖️ 1. Les Propriétés Intellectuelles (Partie I — Ch. 1)
 
 La propriété intellectuelle protège les **créations de l'esprit humain** ( tout ce qui est biens immatériels).
-Par un droit exclusif d'exploitation afin d'encourager la créativité et l'innovation. Elle se divise en **deux branches** :
+Par un droit exclusif d'exploitation afin d'encourager la créativité et l'innovation. Elle se divise en **deux branches** : Le droit morale et le droit économique,
 
 ```mermaid
 flowchart TD
@@ -55,14 +55,14 @@ Le droit d'auteur protège les **œuvres de l'esprit originales** (la manière d
 
 #### Typologie des auteurs et des œuvres plurales
 
-L'auteur est par principe la **personne physique** qui a créé l'œuvre. Le cours distingue les régimes suivants :
+L'auteur est par principe la **personne physique** qui a réalisé l'œuvre. Le cours distingue les régimes suivants :
 
-| Catégorie | Définition juridique | Titularité des droits & règle clé |
-| :--- | :--- | :--- |
-| **Œuvre de collaboration** *(Art. L.113-2 & L.113-3 al. 1 CPI)* | Œuvre à la création de laquelle ont concouru **plusieurs personnes physiques** avec **concertation** et **contribution originale** de chacun | **Propriété commune des coauteurs** ; exclut les simples prestataires techniques (conseils, recherche documentaire) |
-| **Œuvre composite (dérivée)** *(Art. L.113-2 CPI)* | Création plurale **successive**, sans concertation : œuvre nouvelle incorporant une œuvre préexistante | Propriété de l'**auteur qui l'a réalisée**, **sous réserve des droits** de l'auteur de l'œuvre préexistante |
-| **Œuvre collective** *(Art. L.113-2 al. 3 CPI)* | Créée sur l'initiative d'une personne physique ou morale qui l'édite, publie et divulgue sous sa direction/nom, où les apports se fondent dans l'ensemble | Droits attribués **à titre originaire à l'investisseur** (personne physique ou morale) |
-| **Œuvre anonyme ou pseudonyme** | Œuvre publiée sans révélation de l'identité civile de son auteur | Auteur représenté par l'**éditeur ou publicateur originaire** jusqu'à révélation/justification (possible même par voie testamentaire, sans préjudice des droits acquis par des tiers) |
+| Catégorie                                                       | Définition juridique                                                                                                                                                                                                                                                                                   | Titularité des droits & règle clé                                                                                                                                                     |
+| :-------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Œuvre de collaboration** *(Art. L.113-2 & L.113-3 al. 1 CPI)* | Œuvre à la création de laquelle ont concouru **plusieurs personnes physiques** avec **concertation** et **contribution originale** de chacun                                                                                                                                                           | **Propriété commune des coauteurs** ; exclut les simples prestataires techniques (conseils, recherche documentaire)                                                                   |
+| **Œuvre composite (dérivée)** *(Art. L.113-2 CPI)*              | Création plurale **successive**, sans concertation : œuvre nouvelle incorporant une œuvre préexistante. Une oeuvre à laquelle on a ajouter une oeuvre composite. Les auteurs ne se sont jamais concertés.<br>un exemple est celui de la bible. Les auteurs ne se sont jamais vu, mais l'oeuvre existe. | Propriété de l'**auteur qui l'a réalisée**, **sous réserve des droits** de l'auteur de l'œuvre préexistante                                                                           |
+| **Œuvre collective** *(Art. L.113-2 al. 3 CPI)*                 | Créée sur l'initiative d'une personne physique ou morale qui l'édite, publie et divulgue sous sa direction/nom, où les apports se fondent dans l'ensemble                                                                                                                                              | Droits attribués **à titre originaire à l'investisseur** (personne physique ou morale)                                                                                                |
+| **Œuvre anonyme ou pseudonyme**                                 | Œuvre publiée sans révélation de l'identité civile de son auteur                                                                                                                                                                                                                                       | Auteur représenté par l'**éditeur ou publicateur originaire** jusqu'à révélation/justification (possible même par voie testamentaire, sans préjudice des droits acquis par des tiers) |
 
 #### Notion d'œuvre & périmètre
 
