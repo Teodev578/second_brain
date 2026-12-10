@@ -34,7 +34,7 @@ parent: "[[MOC_Etudes_&_Cours]]"
 
 ## ⚖️ 1. Les Propriétés Intellectuelles (Partie I — Ch. 1)
 
-La propriété intellectuelle protège les **créations de l'esprit humain** (biens immatériels).
+La propriété intellectuelle protège les **créations de l'esprit humain** ( tout ce qui est biens immatériels).
 Par un droit exclusif d'exploitation afin d'encourager la créativité et l'innovation. Elle se divise en **deux branches** :
 
 ```mermaid
