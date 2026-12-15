@@ -76,7 +76,8 @@ SORT file.mtime DESC
 - **`1INF2123` — Internet of Things :** *(En attente de supports / notes)*
 - **`2INF2123` — Audit technique et veille technologique :** *(En attente de supports / notes)*
 - **`1INF2124` — Intelligence artificielle (Deep Learning & Réseau Neuronal) :** *(En attente de supports / notes)*
-- **`2INF2124` — Scrapping de données :** *(En attente de supports / notes)*
+- **`2INF2124` — Scrapping de données :**
+  - [[Fiche_Revision_Web_Scraping|🧠 Fiche de Révision Complète — Scrapping de Données / Web Scraping (2INF2124)]]
 - **`1INF2125` — Analyse de besoins et cahier des charges fonctionnel :**
   - [[01_Analyse_des_Besoins_&_Cahier_des_Charges|01. Analyse des Besoins & Cahier des Charges Fonctionnel]]
 - **`2INF2125` — Green IT (Développement Durable) :** *(En attente de supports / notes)*
