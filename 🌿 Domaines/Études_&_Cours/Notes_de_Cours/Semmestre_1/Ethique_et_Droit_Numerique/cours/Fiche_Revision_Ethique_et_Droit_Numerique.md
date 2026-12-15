@@ -144,12 +144,12 @@ Programme informatique autonome exécuté automatiquement sur une **blockchain**
 
 - **4 caractéristiques principales :** **Automatisation** (exécution autonome après déploiement, ex. paiement déclenché à la livraison), **Transparence et immuabilité** (code visible sur le réseau, non modifiable rétroactivement), **Fiabilité** (absence de tiers intermédiaire, baisse du risque d'erreur/fraude), **Exécution conditionnelle** (*« Si X arrive, alors Y est déclenché »*).
 
-| Conditions classiques de validité juridique | Spécificités technologiques requises |
-| :--- | :--- |
-| **1. Consentement des parties :** libre et éclairé, validé via signature électronique ou **clé privée** | **1. Codage correct sans erreur :** reflet fidèle des intentions (**audit du code** recommandé avant déploiement) |
-| **2. Capacité juridique :** âge légal, absence d'incapacité | **2. Transparence :** termes codés accessibles et compréhensibles par toutes les parties |
-| **3. Objet licite :** activité légale (nullité si blanchiment d'argent, etc.) | **3. Interprétation lisible :** transposition fidèle du langage juridique en code informatique sans divergence |
-| **4. Cause licite :** finalité conforme à l'ordre public et aux bonnes mœurs | **4. Blockchain sécurisée :** garantie d'immuabilité et admissibilité comme preuve en justice selon le système juridique |
+| Conditions classiques de validité juridique                                                             | Spécificités technologiques requises                                                                                     |
+| :------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------- |
+| **1. Consentement des parties :** libre et éclairé, validé via signature électronique ou **clé privée** | **1. Codage correct sans erreur :** reflet fidèle des intentions (**audit du code** recommandé avant déploiement)        |
+| **2. Capacité juridique :** âge légal, absence d'incapacité                                             | **2. Transparence :** termes codés accessibles et compréhensibles par toutes les parties                                 |
+| **3. Objet licite :** activité légale (nullité si blanchiment d'argent, etc.)                           | **3. Interprétation lisible :** transposition fidèle du langage juridique en code informatique sans divergence           |
+| **4. Cause licite :** finalité conforme à l'ordre public et aux bonnes mœurs                            | **4. Blockchain sécurisée :** garantie d'immuabilité et admissibilité comme preuve en justice selon le système juridique |
 
 ### 2.2 Les contrats électroniques
 

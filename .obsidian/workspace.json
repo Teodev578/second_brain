@@ -4,51 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "d7eff65337920739",
+        "id": "1f5c12f6059b69a2",
         "type": "tabs",
         "children": [
           {
-            "id": "51813d1405b181f3",
+            "id": "91d765a3954774a6",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Optimisation des bases de données/cours/Fiche_Commandes_Optimisation_BDD.md",
+                "file": "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Gestion_de_Projet_&_Business_Analysis/01_Analyse_des_Besoins_&_Cahier_des_Charges.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Fiche_Commandes_Optimisation_BDD"
-            }
-          },
-          {
-            "id": "fd5b5c74b97ec45f",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Ethique_et_Droit_Numerique/cours/Fiche_Revision_Ethique_et_Droit_Numerique.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Fiche_Revision_Ethique_et_Droit_Numerique"
-            }
-          },
-          {
-            "id": "b041054414d3834d",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Ethique_et_Droit_Numerique/pdf/COURS DROIT DU NUMERIQUE ET ETHIQUE M1...pdf"
-              },
-              "icon": "lucide-file-text",
-              "title": "COURS DROIT DU NUMERIQUE ET ETHIQUE M1.."
+              "title": "01_Analyse_des_Besoins_&_Cahier_des_Charges"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -224,12 +197,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "fd5b5c74b97ec45f",
+  "active": "91d765a3954774a6",
   "lastOpenFiles": [
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Ethique_et_Droit_Numerique/pdf/COURS DROIT DU NUMERIQUE ET ETHIQUE M1...pdf",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Ethique_et_Droit_Numerique/cours/Fiche_Revision_Ethique_et_Droit_Numerique.md",
-    "Sans titre 1.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Optimisation des bases de données/cours/Fiche_Commandes_Optimisation_BDD.md",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Ethique_et_Droit_Numerique/cours/Fiche_Revision_Ethique_et_Droit_Numerique.md",
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Ethique_et_Droit_Numerique/pdf/COURS DROIT DU NUMERIQUE ET ETHIQUE M1...pdf",
+    "Sans titre 1.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Optimisation des bases de données/cours/Fiche_Revision_Optimisation_BDD.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Modelisation_des_Systemes_d_Informations/pdf",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Modelisation_des_Systemes_d_Informations/cours",
