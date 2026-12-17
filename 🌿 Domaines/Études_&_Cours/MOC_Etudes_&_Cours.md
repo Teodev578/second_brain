@@ -78,6 +78,8 @@ SORT file.mtime DESC
 - **`1INF2124` — Intelligence artificielle (Deep Learning & Réseau Neuronal) :** *(En attente de supports / notes)*
 - **`2INF2124` — Scrapping de données :**
   - [[Fiche_Revision_Web_Scraping|🧠 Fiche de Révision Complète — Scrapping de Données / Web Scraping (2INF2124)]]
+  - [[Expose_V1_Automatisation_Nettoyage_Donnees|📄 Exposé (Thème 5) — Automatisation et Nettoyage des Données]]
+  - [[Slides_Expose_Automatisation_Nettoyage_Donnees|🎞️ Slides — Automatisation et Nettoyage des Données]]
 - **`1INF2125` — Analyse de besoins et cahier des charges fonctionnel :**
   - [[01_Analyse_des_Besoins_&_Cahier_des_Charges|01. Analyse des Besoins & Cahier des Charges Fonctionnel]]
 - **`2INF2125` — Green IT (Développement Durable) :** *(En attente de supports / notes)*

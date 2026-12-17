@@ -1,0 +1,5 @@
+content_hash,title,price,currency,rating,stock_qty,availability,source_url,scraped_at
+f783667e5e03dbd8,A Light in the Attic,51.77,GBP,3,22,In stock (22 available),https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html,2026-12-17T19:20:44.129238+00:00
+ca4101f8671a9ba6,Tipping the Velvet,53.74,GBP,1,20,In stock (20 available),https://books.toscrape.com/catalogue/tipping-the-velvet_999/index.html,2026-12-17T19:20:44.135539+00:00
+2966f93f3c2ec557,Soumission,50.1,GBP,1,18,In stock (18 available),https://books.toscrape.com/catalogue/soumission_998/index.html,2026-12-17T19:20:44.141394+00:00
+1ac397d40344bebd,Sharp Objects,47.82,GBP,4,14,In stock (14 available),https://books.toscrape.com/catalogue/sharp-objects_997/index.html,2026-12-17T19:20:44.147128+00:00
