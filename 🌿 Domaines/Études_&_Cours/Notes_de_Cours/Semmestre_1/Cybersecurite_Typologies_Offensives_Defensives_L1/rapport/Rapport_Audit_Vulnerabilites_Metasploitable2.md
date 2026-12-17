@@ -12,12 +12,14 @@ tags:
   - nmap
   - cve
   - hardening
+  - metasploit
+  - pentest
 ---
 
 # Rapport d'audit de vulnérabilités — Metasploitable 2
 
 > [!abstract] Résumé exécutif
-> Ce rapport présente les résultats d'une campagne d'identification de vulnérabilités menée en environnement de laboratoire isolé sur une machine virtuelle **Metasploitable 2** (`192.168.122.88`) depuis une station d'audit **Debian 13**. La cartographie des ports et des bannières de services réalisée avec `nmap -sV` met en évidence **23 ports TCP ouverts** sur les 1 000 ports les plus courants, révélant une surface d'attaque anormalement étendue. L'analyse des versions et de la configuration réseau permet d'établir **10 vulnérabilités majeures** (auxquelles s'ajoutent 4 constats complémentaires), couvrant plusieurs familles de risques : portes dérobées intégrées en amont, exécution de code à distance, protocoles d'administration en clair, exposition de services internes et obsolescence logicielle critique. L'ensemble débouche sur un plan de durcissement (*hardening*) hiérarchisé par ordre de priorité.
+> Ce rapport présente les résultats d'une campagne d'identification de vulnérabilités menée en environnement de laboratoire isolé sur une machine virtuelle **Metasploitable 2** (`192.168.122.88`) depuis une station d'audit **Debian 13**. La cartographie des ports et des bannières de services réalisée avec `nmap -sV` met en évidence **23 ports TCP ouverts** sur les 1 000 ports les plus courants, révélant une surface d'attaque anormalement étendue. L'analyse des versions et de la configuration réseau permet d'établir **10 vulnérabilités majeures** (auxquelles s'ajoutent 4 constats complémentaires), couvrant plusieurs familles de risques : portes dérobées intégrées en amont, exécution de code à distance, protocoles d'administration en clair, exposition de services internes et obsolescence logicielle critique. Le document intègre également la phase préparatoire d'exploitation sous **Metasploit Framework** ciblant la porte dérobée `vsftpd 2.3.4` (**CVE-2011-2523**), sans déclenchement effectif de l'intrusion à ce stade, avant de déboucher sur un plan de durcissement (*hardening*) hiérarchisé par ordre de priorité.
 
 ---
 
@@ -32,6 +34,7 @@ L'infrastructure virtuelle déployée sur l'hôte Arch Linux repose sur les comp
 | **Hyperviseur** | Virtualisation | QEMU/KVM piloté via `virt-manager` 5.1.0 |
 | **Réseau virtuel** | Interconnexion isolée | Réseau `libvirt` `192.168.122.0/24` (NAT isolé du réseau physique) |
 | **Machine d'audit** | Station d'analyse | VM `debian13` équipée de `nmap 7.993` |
+| **Machine attaquante (Metasploit)** | Préparation d'exploitation | VM **Kali Linux** équipée de **Metasploit Framework** (`msfconsole`) |
 | **Machine cible** | Système audité | Metasploitable 2 (`metasploitable-linux-2.0.0`, base Ubuntu 8.04 LTS / noyau Linux 2.6.24) |
 | **Adressage cible** | Identification réseau | IP `192.168.122.88` — MAC `52:54:00:B3:6F:3B` (carte QEMU virtual NIC) |
 
@@ -197,7 +200,164 @@ Quatre autres services ouverts sur la cible méritent d'être mentionnés pour c
 
 ---
 
-## 5. Plan de durcissement (*Hardening*) priorisé
+## 5. Préparation d'une exploitation sous Metasploit Framework (`vsftpd 2.3.4`)
+
+> [!info] Périmètre de cette étape
+> Les opérations ci-dessous correspondent exclusivement à la phase préparatoire de sélection et de paramétrage d'un module d'exploitation dans **Metasploit Framework** depuis la station **Kali Linux**. À ce stade, **aucune intrusion effective dans Metasploitable 2 n'a été déclenchée**, le paramètre `LHOST` du payload demeurant non renseigné.
+
+### 5.1. Déroulement détaillé et analyse des commandes
+
+#### 1. Lancement de la console Metasploit
+
+```text
+msfconsole
+```
+
+Cette commande initialise l'interface en ligne de commande de **Metasploit Framework**, qui constitue l'environnement de travail central pour :
+
+- rechercher des modules de vulnérabilités et d'exploitation ;
+- charger et paramétrer des exploits ainsi que leurs charges utiles ;
+- configurer les hôtes cibles et les ports visés ;
+- exécuter des vérifications de sécurité contrôlées ;
+- gérer les sessions interactives éventuellement obtenues.
+
+#### 2. Recherche d'un module associé au service détecté
+
+```text
+search vsftpd
+```
+
+La requête interroge la base locale des modules Metasploit liés au démon FTP `vsftpd`. Deux résultats principaux sont retournés :
+
+| Module | Fonction |
+| :--- | :--- |
+| `vsftpd_232` | Déni de service |
+| `vsftpd_234_backdoor` | Exécution de commandes via une porte dérobée |
+
+Le module `vsftpd_234_backdoor` est retenu car il correspond directement à la version `vsftpd 2.3.4` identifiée lors de la cartographie initiale par `nmap -sV` sur le port `21/tcp`.
+
+#### 3. Inspection de la fiche technique du module
+
+```text
+info exploit/unix/ftp/vsftpd_234_backdoor
+```
+
+Cette commande affiche la documentation technique et les métadonnées du module sélectionné, mettant en évidence les caractéristiques suivantes :
+
+- **`Platform: Unix, Linux`** : systèmes d'exploitation ciblés ;
+- **`Arch: cmd`** : exécution reposant sur des commandes système ;
+- **`Privileged: Yes`** : l'exploitation vise l'obtention d'un accès privilégié sur la cible ;
+- **`Rank: Excellent`** : indice de fiabilité maximal attribué par Metasploit dans les conditions prévues ;
+- **`Check supported: Yes`** : présence d'une routine de vérification préalable de la vulnérabilité ;
+- **Référence CVE** : **CVE-2011-2523**.
+
+#### 4. Chargement du module dans le contexte actif
+
+```text
+use exploit/unix/ftp/vsftpd_234_backdoor
+```
+
+Le module est chargé en mémoire active dans la console, ce qui se traduit par une modification immédiate de l'invite de commande :
+
+- **Avant chargement :**
+  ```text
+  msf >
+  ```
+- **Après chargement :**
+  ```text
+  msf exploit(unix/ftp/vsftpd_234_backdoor) >
+  ```
+
+Ce changement d'invite confirme que les commandes suivantes s'appliquent désormais au contexte spécifique de ce module.
+
+#### 5. Définition de la machine cible
+
+```text
+set RHOSTS 192.168.122.88
+```
+
+La variable `RHOSTS` (*Remote Hosts*) désigne l'adresse de la machine distante visée par l'exploit. Dans la topologie du laboratoire :
+
+- **Kali Linux** joue le rôle de machine attaquante ;
+- **`192.168.122.88`** désigne **Metasploitable 2**, la machine cible ;
+- le port **`21/tcp`** correspond au service FTP exposé.
+
+Cette instruction demeure purement déclarative : aucune connexion d'exploitation n'est encore ouverte vers la cible.
+
+#### 6. Affichage et analyse des options de configuration
+
+```text
+show options
+```
+
+Cette commande expose l'ensemble des paramètres requis et optionnels, répartis en deux catégories distinctes :
+
+**A. Options du module (*Module options*)**
+
+| Paramètre | Signification | Valeur actuelle |
+| :--- | :--- | :--- |
+| `RHOSTS` | Adresse IP de la machine cible | `192.168.122.88` |
+| `RPORT` | Port TCP distant du service FTP | `21` |
+
+**B. Options de la charge utile (*Payload options*)**
+
+Metasploit associe automatiquement le payload suivant :
+
+```text
+cmd/linux/http/x86/meterpreter_reverse_tcp
+```
+
+Un **payload** correspond au code ou mécanisme exécuté sur la cible une fois la vulnérabilité exploitée avec succès. Ici, le mécanisme repose sur une **connexion inversée (*reverse TCP*)** :
+
+- la machine cible, une fois sollicitée par l'exploit, initie elle-même une connexion sortante vers la station Kali Linux ;
+- Kali Linux reste en écoute sur le port configuré afin de recevoir cette connexion ;
+- Metasploit établit alors une session **Meterpreter** interactive.
+
+Les paramètres associés au payload sont les suivants :
+
+| Paramètre | Signification | État / Valeur |
+| :--- | :--- | :--- |
+| `LHOST` | Adresse IP locale de la machine attaquante (Kali Linux) | *Non défini (vide)* |
+| `LPORT` | Port d'écoute sur Kali Linux | `4444` |
+| `FETCH_COMMAND` | Méthode utilisée par la cible pour récupérer le payload | Par défaut |
+| `FETCH_SRVPORT` | Port du serveur temporaire servant le payload | Par défaut |
+
+> [!attention] Configuration incomplète et logique réseau asymétrique
+> Le champ `LHOST` étant encore vide, le payload n'est pas opérationnel. Sur le plan réseau, `RHOSTS` (`192.168.122.88`) désigne l'adresse de Metasploitable 2 contactée par l'exploit, tandis que `LHOST` doit impérativement correspondre à l'adresse IP locale de Kali Linux afin que la cible sache vers quel hôte initier la connexion inversée.
+
+### 5.2. Récapitulatif des commandes exécutées
+
+```text
+msfconsole
+search vsftpd
+info exploit/unix/ftp/vsftpd_234_backdoor
+use exploit/unix/ftp/vsftpd_234_backdoor
+set RHOSTS 192.168.122.88
+show options
+```
+
+### 5.3. État d'avancement de la démarche d'intrusion
+
+| Étape | Statut | Description |
+| :--- | :--- | :--- |
+| **1. Reconnaissance Nmap** | **Effectuée** | Identification des ports ouverts et des versions de services (`nmap -sV`). |
+| **2. Recherche Metasploit** | **Effectuée** | Identification du module `exploit/unix/ftp/vsftpd_234_backdoor` (**CVE-2011-2523**). |
+| **3. Chargement du module** | **Effectué** | Sélection active du module d'exploitation dans `msfconsole`. |
+| **4. Configuration** | **Partielle** | Cible `RHOSTS` définie, paramètres du payload incomplets (`LHOST` manquant). |
+| **5. Vérification et exploitation** | **À faire** | Validation préalable et lancement contrôlé de l'exploit. |
+| **6. Obtention et analyse d'une session** | **À faire** | Ouverture et inspection de la session Meterpreter résultante. |
+
+### 5.4. Concepts fondamentaux de test d'intrusion
+
+> [!note] Distinction entre Exploit, Payload et Session
+> Une démarche rigoureuse de test d'intrusion distingue trois composants complémentaires :
+> - **Exploit** : le mécanisme technique qui tire parti d'une vulnérabilité logicielle ou de configuration ;
+> - **Payload** : la charge utile exécutée après la réussite de l'exploitation pour produire l'effet recherché (par exemple ouvrir un canal de communication inversé) ;
+> - **Session** : le canal d'interaction actif établi avec la machine distante à l'issue de l'exécution du payload.
+
+---
+
+## 6. Plan de durcissement (*Hardening*) priorisé
 
 | Priorité | Horizon | Actions correctives à mener |
 | :---: | :--- | :--- |
@@ -207,7 +367,7 @@ Quatre autres services ouverts sur la cible méritent d'être mentionnés pour c
 
 ---
 
-## 6. Pistes de vérifications observationnelles complémentaires
+## 7. Pistes de vérifications observationnelles complémentaires
 
 Dans le cadre d'un compte rendu complet, les trois commandes non destructives suivantes peuvent être exécutées depuis la VM `debian13` pour enrichir les preuves techniques sans altérer le système cible :
 
@@ -227,6 +387,6 @@ Dans le cadre d'un compte rendu complet, les trois commandes non destructives su
 
 ---
 
-## 7. Conclusion
+## 8. Conclusion
 
-L'audit réalisé sur la machine cible `192.168.122.88` illustre de manière concrète comment le cumul d'un système non maintenu, de services activés par défaut et d'absences de cloisonnement réseau suffit à compromettre intégralement un hôte, sans même nécessiter de techniques d'attaque avancées. La réduction drastique de la surface d'attaque — par la suppression des services hérités, le chiffrement systématique des flux d'administration, l'isolation des composants internes et le maintien à jour des paquets — constitue le socle indispensable de toute architecture système sécurisée.
+L'audit réalisé sur la machine cible `192.168.122.88` illustre de manière concrète comment le cumul d'un système non maintenu, de services activés par défaut et d'absences de cloisonnement réseau suffit à exposer intégralement un hôte à la compromission. L'enchaînement méthodologique entre la reconnaissance par `nmap -sV` et la préparation d'exploitation sous Metasploit Framework (`vsftpd_234_backdoor` / **CVE-2011-2523**) met en évidence la rapidité avec laquelle une bannière logicielle vulnérable peut être corrélée à un module d'attaque fiable, tout en soulignant la rigueur requise dans le paramétrage (`RHOSTS`, `LHOST`, distinction exploit/payload/session) avant toute phase de validation. La réduction drastique de la surface d'attaque — par la suppression des services hérités, le chiffrement systématique des flux d'administration, l'isolation des composants internes et le maintien à jour des paquets — demeure le socle indispensable de toute architecture système sécurisée.
