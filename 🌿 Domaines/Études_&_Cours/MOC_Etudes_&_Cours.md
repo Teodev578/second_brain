@@ -44,7 +44,12 @@ SORT file.mtime DESC
 - **`2INF2120` — Algorithmique avancée :**
   - [[Fiche_Revision_Algorithme_Avancee|🧠 Fiche de Révision Complète — Algorithmique Avancée (M1021)]]
   - [[Expose_V1_Structures_de_Donnees_Avancees|📄 Exposé — Structures de Données Avancées]]
-- **`1INF2121` — Cybersécurité — Typologies Offensives/Défensives L1 :** *(En attente de supports / notes)*
+- **`1INF2121` — Cybersécurité — Typologies Offensives/Défensives L1 :**
+  - [[Fiche_Revision_Cybersecurite_Typologies_Offensives_Defensives|🧠 Fiche de Révision Complète — Cybersécurité : Typologies Offensives & Défensives (1INF2121)]]
+  - [[Rapport_Pentest_Metasploitable2|🛡️ Rapport Pentest — Simulation des 5 étapes (Metasploitable 2)]]
+  - [[Rapport_Audit_Vulnerabilites_Metasploitable2|🔍 Rapport d'Audit de Vulnérabilités — Metasploitable 2]]
+  - [[Rapport_Exploitation_Vulnerabilites_Metasploitable2|💥 Rapport d'Exploitation — Metasploitable 2]]
+  - [[Fiche_Presentation_Pentest_Metasploitable2|🎤 Fiche de Présentation — Pentest Metasploitable 2]]
 - **`2INF2121` — Architecture système et Réseau Windows :**
   - [[MOC_Architecture_Systeme_et_Reseau_Windows|🖥️ Hub & Index d'Architecture Système et Réseau Windows]]
   - [[01_Cadrage_Lab_Adressage_IP_&_Fondamentaux_Windows|01. Cadrage, Architecture du Lab, Adressage IP & Fondamentaux Windows]]
