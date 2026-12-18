@@ -53,6 +53,8 @@ La démarche d'audit s'est articulée en trois étapes purement observationnelle
 
 ### Résultat brut du scan `nmap`
 
+La commande `nmap -sV 192.168.122.88` balaye les 1 000 ports TCP les plus courants de la cible et interroge les bannières afin d'identifier les services actifs et leurs versions :
+
 ```text
 └─$ nmap -sV 192.168.122.88
 Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-16 17:18 +0100
@@ -209,11 +211,15 @@ Quatre autres services ouverts sur la cible méritent d'être mentionnés pour c
 
 #### 1. Lancement de la console Metasploit
 
+La commande suivante ouvre l'interface en ligne de commande de **Metasploit Framework** :
+
 ```text
 msfconsole
 ```
 
 #### 2. Recherche d'un module associé au service détecté
+
+La requête suivante interroge la base locale des modules Metasploit associés au démon FTP `vsftpd` afin d'identifier celui correspondant à la version `2.3.4` détectée sur le port `21/tcp` :
 
 ```text
 search vsftpd
@@ -228,6 +234,8 @@ Le module `vsftpd_234_backdoor` est retenu car il correspond directement à la v
 
 #### 3. Inspection de la fiche technique du module
 
+La commande suivante affiche la fiche technique et les métadonnées du module sélectionné :
+
 ```text
 info exploit/unix/ftp/vsftpd_234_backdoor
 ```
@@ -236,15 +244,19 @@ Caractéristiques relevées : **`Platform: Unix, Linux`**, **`Arch: cmd`**, **`P
 
 #### 4. Chargement du module et définition de la cible
 
+Les commandes suivantes chargent le module dans le contexte actif (l'invite devient `msf exploit(unix/ftp/vsftpd_234_backdoor) >`), définissent la cible Metasploitable 2 via `RHOSTS` (`192.168.122.88`, avec `RPORT` à `21` par défaut), puis affichent les options requises et optionnelles :
+
 ```text
 use exploit/unix/ftp/vsftpd_234_backdoor
 set RHOSTS 192.168.122.88
 show options
 ```
 
-Le chargement se traduit par l'invite `msf exploit(unix/ftp/vsftpd_234_backdoor) >`. `RHOSTS` désigne la cible Metasploitable 2 (`192.168.122.88`) et `RPORT` vaut `21` par défaut. `show options` met en évidence l'option de payload `LHOST` (adresse IP locale de Kali Linux), **vide à ce stade** : son renseignement, le paramétrage complet (`LHOST`, `LPORT 4444`), la vérification `check` et le lancement `run` sont décrits dans la section 3.2.1 du [rapport d'exploitation](Rapport_Exploitation_Vulnerabilites_Metasploitable2.md).
+L'affichage de `show options` met en évidence que l'option de payload `LHOST` (adresse IP locale de Kali Linux) reste **vide à ce stade** : son renseignement, le paramétrage complet (`LHOST`, `LPORT 4444`), la vérification `check` et le lancement `run` sont décrits dans la section 3.2.1 du [rapport d'exploitation](Rapport_Exploitation_Vulnerabilites_Metasploitable2.md).
 
 ### 5.2. Récapitulatif des commandes exécutées
+
+L'ensemble de la séquence préparatoire exécutée dans la console Metasploit se résume dans l'ordre suivant :
 
 ```text
 msfconsole
