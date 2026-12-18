@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Cybersecurite_Typologies_Offensives_Defensives_L1/rapport/Fiche_Presentation_Pentest_Metasploitable2.md",
+                "file": "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Cybersecurite_Typologies_Offensives_Defensives_L1/cours/Fiche_Revision_Cybersecurite_Typologies_Offensives_Defensives.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Fiche_Presentation_Pentest_Metasploitable2"
+              "title": "Fiche_Revision_Cybersecurite_Typologies_Offensives_Defensives"
             }
           },
           {
@@ -173,7 +173,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Cybersecurite_Typologies_Offensives_Defensives_L1/rapport/Fiche_Presentation_Pentest_Metasploitable2.md",
+                "file": "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Cybersecurite_Typologies_Offensives_Defensives_L1/cours/Fiche_Revision_Cybersecurite_Typologies_Offensives_Defensives.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -211,13 +211,13 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "43a01ff0c61e5070",
+  "active": "91d765a3954774a6",
   "lastOpenFiles": [
+    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Cybersecurite_Typologies_Offensives_Defensives_L1/rapport/Fiche_Presentation_Pentest_Metasploitable2.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Cybersecurite_Typologies_Offensives_Defensives_L1/cours/Fiche_Revision_Cybersecurite_Typologies_Offensives_Defensives.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Cybersecurite_Typologies_Offensives_Defensives_L1/pdf/Cybersécurité Typologies OffensivesDéfensives L1.pdf",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Cybersecurite_Typologies_Offensives_Defensives_L1/cours/Cybersécurité Typologies OffensivesDéfensives L1.pdf",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Cybersecurite_Typologies_Offensives_Defensives_L1/rapport/Rapport_Pentest_Metasploitable2.md",
-    "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Cybersecurite_Typologies_Offensives_Defensives_L1/rapport/Fiche_Presentation_Pentest_Metasploitable2.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Cybersecurite_Typologies_Offensives_Defensives_L1/rapport/Rapport_Exploitation_Vulnerabilites_Metasploitable2.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Algorithme avancée/expose/Expose_V1_Structures_de_Donnees_Avancees.md",
     "🌿 Domaines/Études_&_Cours/Notes_de_Cours/Semmestre_1/Cybersecurite_Typologies_Offensives_Defensives_L1/rapport/Rapport_Audit_Vulnerabilites_Metasploitable2.md",

@@ -189,16 +189,16 @@ La **cybersécurité défensive** désigne l'ensemble des stratégies, dispositi
 
 ### Les 8 outils défensifs & lecture des consoles du cours (Slides 37–38)
 
-| Outil | Utilité selon le cours |
-| :--- | :--- |
-| **Wazuh** | Supervision et détection des menaces |
-| **Splunk** | Analyse et corrélation des événements |
-| **Security Onion** | Surveillance et analyse de sécurité réseau |
-| **Suricata** | Détection et prévention des intrusions |
-| **Snort** | IDS/IPS réseau |
-| **Zeek** | Analyse des activités réseau |
-| **Microsoft Defender** | Protection des postes et serveurs |
-| **ELK Stack** | Centralisation et analyse des journaux |
+| Outil                  | Utilité selon le cours                     |
+| :--------------------- | :----------------------------------------- |
+| **Wazuh**              | Supervision et détection des menaces       |
+| **Splunk**             | Analyse et corrélation des événements      |
+| **Security Onion**     | Surveillance et analyse de sécurité réseau |
+| **Suricata**           | Détection et prévention des intrusions     |
+| **Snort**              | IDS/IPS réseau                             |
+| **Zeek**               | Analyse des activités réseau               |
+| **Microsoft Defender** | Protection des postes et serveurs          |
+| **ELK Stack**          | Centralisation et analyse des journaux     |
 
 - **Illustrations pratiques (slides 37–38) :**
   - **Console Wazuh (*Security events*, slide 37) :** suivi par agents multi-OS (`Windows`, `Debian`, `Amazon`, `RHEL7`, `macOS`), compteurs d'alertes (ex. `Level 12 or above alerts`, `Authentication failure/success`), et **classification MITRE ATT&CK** (*Credential Access*, *Defense Evasion*, *Execution*, *Initial Access*, *Privilege Escalation*) avec identifiants de technique (`T1110`, `T1190`, `T1218`) et `rule.level`.
