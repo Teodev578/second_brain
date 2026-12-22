@@ -76,7 +76,30 @@ Le compactage d'une BD, n'est pas une bonne chose. Augmenter et réduire la tail
 
 ## 🏗️ 2. Architecture Interne des SGBD (Syllabus §2 / Ch. 02)
 
-### Architecture logique (3 niveaux) & physique (3 composants)
+### I - Architecture logique (3 niveaux) & physique (3 composants)
+
+**Architecture logique :**
+  **Niveau externe :** c'est la partie que nous voyons au quotidien, compte tenu des besoins désiré. Ici nous parlons d'avantage de Vue. Vision d'une application via des *vues* et *procédures stockées* ; assure l'**indépendance logique** (un changement du schéma logique n'impose pas de modifier les applications).
+  
+  > [!info] Note
+> En PostgreSQL, une vue (view) est une table virtuelle définie par une requête SELECT enregistrée : elle ne stocke pas les données sur disque, mais réexécute sa requête à chaque fois que tu l'interroges.
+> Ce qui fait que on peut modifier une base de donnée mais sans modifier l'interface d'une base de donnée.
+> 
+> **Exemple:** créer une view afin d'afficher les salaire des employés d'un département sans toucher à ceux de leurs directeurs par exemple.
+
+
+  **Niveau conceptuel :** c'est le niveau centrale de notre BD. Quand nous concevons une BD, la première chose à faire c'est de décrire. structure canonique sémantique globale de l'entreprise (entités, attributs, relations, contraintes), sans détail physique.
+  
+  > [!info] Note
+> Quand on parle de niveau conceptuel, on parle de la phase de conception avec **Merise** (les diagrammes MCD/MLD) avant même d'écrire la moindre ligne de SQL dans PostgreSQL. C'est souvent ce que comprend le client ou un non informaticien. C'est le modèle le plus proche d'un utilisateur normal que conceptuel.
+
+
+  **Niveau interne :** organisation réelle sur disque et en mémoire (fichiers, longueur/champs des articles, chemins d'accès par index ou chaînages).
+  
+> [!info] Note
+> correspond à la façon dont PostgreSQL organise et stocke réellement les données sur le disque dur, de manière totalement invisible pour l'utilisateur final.
+> Chaque SGBD possède son propre format interne (son moteur de stockage), ce qui rend les fichiers physiques et totalement incompatibles avec ceux d'un autre SGBD : un serveur PostgreSQL ne peut pas lire les fichiers de données d'un serveur MySQL ou Oracle.
+> Il est interressant de noté, que la raison pour laquelle un SGBD a besoin de ram, c'est que avant de stocker en local, les données sont avant tout stocker dans la ram. Une petite quantitée de ram, ralenti donc les requetes et la performance d'un SGBD.
 
 ```mermaid
 flowchart TD
@@ -85,64 +108,125 @@ flowchart TD
     N3 --> N4["Support physique (Disques, SSD, RAM)"]
 ```
 
-- **Architecture logique :**
-  - **Niveau externe :** vision d'une application via des *vues* et *procédures stockées* ; assure l'**indépendance logique** (un changement du schéma logique n'impose pas de modifier les applications).
-  - **Niveau conceptuel :** structure canonique sémantique globale de l'entreprise (entités, attributs, relations, contraintes), sans détail physique.
-  - **Niveau interne :** organisation réelle sur disque et en mémoire (fichiers, longueur/champs des articles, chemins d'accès par index ou chaînages).
-- **Architecture physique :**
-  1. **Fichiers de données :** contiennent tables, index et vues, organisés en **pages** (blocs mémoire de taille fixe).
-  2. **Fichiers de journal (WAL) :** garantissent la durabilité et la reprise après crash (*toute modification est d'abord écrite au journal avant d'être écrite dans les fichiers de données*).
-  3. **Fichiers de contrôle :** stockent les métadonnées critiques (taille des fichiers, *checkpoints*, état des transactions).
+**Architecture physique :**
+  **Fichiers de données :** contiennent tables, index et vues, organisés en **pages** (blocs mémoire de taille fixe).
+  
+  **Fichiers de journal (WAL) :** garantissent la durabilité et la reprise après crash (*toute modification est d'abord écrite au journal avant d'être écrite dans les fichiers de données*). Les fichiers de journaux enregistre l'image, des modifications avant de les effectués.
+  
+> [!info] Note
+>le principe fondamental du WAL (Write-Ahead Logging, littéralement « journalisation avant écriture »). Toutes les modifications sont écrites dans les journaux avant d'être réellement appliquées.
+  
+  **Fichiers de contrôle :** stockent les métadonnées critiques de SGBD (taille des fichiers, *checkpoints*, état des transactions). Ils sont utiles souvent en cas de crash.
 
-### Buffer Pool & paramétrage mémoire
+### II - Buffer Pool & paramétrage mémoire
+C'est une zone de mémoire vive (RAM) tampon entre disque et CPU contenant des pages de données, d'index et des **dirty pages** (modifiées, non encore écrites sur disque). Sa gestion est importante pour la performance. Il stocke temporairement les données afin d'éviter les va et vient entre le SSD et le SGBD.
 
-- **Rôle :** zone de RAM tampon entre disque et CPU contenant des pages de données, d'index et des **dirty pages** (modifiées, non encore écrites sur disque).
-- **Mécanique :**
-  - **Cache hit :** page déjà présente en RAM $\implies$ accès instantané.
-  - **Cache miss :** page absente $\implies$ lecture disque vers un emplacement (*frame*) libre.
-  - Éviction gérée par l'algorithme **LRU** (*Least Recently Used*) ou ses variantes ; écriture des *dirty pages* sur disque avant remplacement ou lors des *checkpoints*.
-  - **Arbitrage taille :** trop petit $\implies$ explosion des *cache miss* et I/O disque ; trop grand $\implies$ pénalise l'OS et les autres processus.
+**Mécanique :**
+  **Cache hit :** page déjà présente en RAM $\implies$ accès instantané.
+  **Cache miss :** page absente $\implies$ lecture disque vers un emplacement (*frame*) libre.
+  
+  > • Lorsqu'une application a besoin de données, le système vérifie d'abord si la page est déjà dans le buffer pool. 
+  > • Si c'est le cas, l'application accède à la donnée en mémoire, ce qui est beaucoup plus rapide : c’est le cache hit (accès instantané) 
+  > • Si la page n'est pas dans le buffer pool, le système la charge depuis le disque dans un emplacement de mémoire libre : c’est le cache miss (accès disque). 
+  > • Les pages modifiées (dirty pages) sont écrites sur le disque lorsque l'espace est nécessaire ou avant d'être remplacées, assurant la cohérence des données
 
-| SGBD | Paramètre(s) | Recommandation du cours | Exemple |
-| :--- | :--- | :--- | :--- |
-| **MySQL (InnoDB)** | `innodb_buffer_pool_size` (`my.ini`) | **70 à 80 %** de la RAM sur serveur dédié | Serveur 16 Go $\to$ `12G` |
-| **PostgreSQL** | `shared_buffers`, `effective_cache_size` (`postgresql.conf`) | `shared_buffers` = **25 %** RAM ; `effective_cache_size` = **50 à 75 %** RAM *(cache OS inclus)* | Serveur 16 Go $\to$ `4GB` / `12GB` |
-| **SQL Server** | `sp_configure 'max server memory'` | Réserver **4 à 6 Go** à l'OS, le reste à SQL Server | Serveur 32 Go $\to$ `26000` MB (26 Go) |
+  Éviction gérée par l'algorithme **LRU** (*Least Recently Used*) ou ses variantes ; écriture des *dirty pages* sur disque avant remplacement ou lors des *checkpoints*.
+  
+  **Arbitrage taille :** 
+  la gestion du bufferpool est un ballet qui peut devenir violent et délicat à la foi. il faut donc un équilibre assez spéciale avant de pouvoir profiter pleinement du SGBD.
+  
+  > [!info] Note
+>   trop petit $\implies$ explosion des *cache miss* et I/O disque ; 
+  trop grand $\implies$ pénalise l'OS et les autres processus.
 
-### Transactions, propriétés ACID & niveaux d'isolation
+| SGBD               | Paramètre(s)                                                 | Recommandation du cours                                                                          | Exemple                                |
+| :----------------- | :----------------------------------------------------------- | :----------------------------------------------------------------------------------------------- | :------------------------------------- |
+| **MySQL (InnoDB)** | `innodb_buffer_pool_size` ( Dans le fichier`my.ini`)         | **70 à 80 %** de la RAM sur serveur dédié                                                        | Serveur 16 Go $\to$ `12G`              |
+| **PostgreSQL**     | `shared_buffers`, `effective_cache_size` (`postgresql.conf`) | `shared_buffers` = **25 %** RAM ; `effective_cache_size` = **50 à 75 %** RAM *(cache OS inclus)* | Serveur 16 Go $\to$ `4GB` / `12GB`     |
+| **SQL Server**     | `sp_configure 'max server memory'`                           | Réserver **4 à 6 Go** à l'OS, le reste à SQL Server                                              | Serveur 32 Go $\to$ `26000` MB (26 Go) |
 
-- **Transaction :** unité de travail indivisible d'ordres SQL (*tout ou rien*, ex. débiter A et créditer B).
-- **ACID :** **A**tomicité (tout ou rien / rollback), **C**ohérence (intégrité préservée), **I**solation (pas d'interférence entre transactions concurrentes), **D**urabilité (persistance après validation même en cas de panne).
-- **Les 3 anomalies de concurrence :**
-  - **Dirty Read (lecture sale) :** lecture de données modifiées mais **non validées** par une autre transaction (risque de rollback).
-  - **Non-Repeatable Read (lecture non répétable) :** deux lectures d'une même ligne dans une transaction retournent des valeurs différentes suite à une modification concurrente.
-  - **Phantom Read :** apparition, modification ou disparition de lignes satisfaisant une condition entre deux lectures d'une même transaction.
+### III - Transactions, propriétés ACID & niveaux d'isolation
+**Transaction :** unité de travail indivisible d'ordres SQL 
+(*tout ou rien*, ex. débiter A et créditer B).
 
-| Niveau d'isolation SQL | Comportement | Anomalies possibles |
-| :--- | :--- | :--- |
-| **Read Uncommitted** | Autorise la lecture de données non validées | Dirty reads, Non-repeatable reads, Phantom reads |
-| **Read Committed** | Lecture uniquement des données validées | Non-repeatable reads, Phantom reads |
-| **Repeatable Read** | Lectures d'une même transaction stables | Phantom reads |
-| **Serializable** | Transactions totalement isolées (comme séquentielles) | **Aucune anomalie**, mais exécution plus lente |
+**ACID :** 
+	**A**tomicité (tout ou rien / rollback), 
+	**C**ohérence (intégrité préservée), 
+	**I**solation (pas d'interférence entre transactions concurrentes), 
+	**D**urabilité (persistance après validation même en cas de panne). 
+
+**Les 3 anomalies de concurrence :**
+
+  **Dirty Read (lecture sale) :** lecture de données modifiées mais **non validées** par une autre transaction (risque de `ROLLBACK`).
+
+> [!info] Note
+> **Exemple (`solde = 1 000 €`) :**
+> 1. **T1** modifie le solde à `500 €` (sans `COMMIT`).
+> 2. **T2** lit le solde → voit `500 €`.
+> 3. **T1** échoue et exécute un `ROLLBACK` → le solde revient à `1 000 €`.
+>
+> *À retenir :* **T2** a exploité une donnée jamais validée ; évité dès `Read Committed`.
+
+  **Non-Repeatable Read (lecture non répétable) :** deux lectures d'une même ligne dans une transaction retournent des valeurs différentes suite à une modification concurrente validée.
+
+> [!info] Note
+> **Exemple (`solde = 1 000 €`) :**
+> 1. **T1** lit le solde → obtient `1 000 €`.
+> 2. **T2** met à jour le solde à `800 €` puis exécute un `COMMIT`.
+> 3. **T1** relit la même ligne → obtient `800 €`.
+>
+> *À retenir :* une même ligne change de valeur au sein de **T1** ; évité dès `Repeatable Read`.
+
+  **Phantom Read (lecture fantôme) :** apparition, modification ou disparition de lignes satisfaisant une condition `WHERE` entre deux lectures d'une même transaction.
+
+> [!info] Note
+> **Exemple (`WHERE montant > 100`) :**
+> 1. **T1** exécute `SELECT COUNT(*) FROM commandes WHERE montant > 100` → `5` lignes.
+> 2. **T2** insère une nouvelle commande de `250 €` puis exécute un `COMMIT`.
+> 3. **T1** réexécute la même requête → `6` lignes.
+>
+> *À retenir :* une ligne « fantôme » modifie le jeu de résultats de **T1** ; éliminé en `Serializable`.
+
+**Conclusion :** ces trois anomalies suivent une gradation de perte d'isolation (donnée non validée → ligne modifiée → ensemble de lignes modifié), maîtrisée par le niveau d'isolation SQL au prix d'un compromis entre cohérence et performance.
+
+| Niveau d'isolation SQL | Comportement                                          | Anomalies possibles                                      |
+| :--------------------- | :---------------------------------------------------- | :------------------------------------------------------- |
+| **Read Uncommitted**   | Autorise la lecture de données non validées           | Dirty reads, <br>Non-repeatable reads, <br>Phantom reads |
+| **Read Committed**     | Lecture uniquement des données validées               | Non-repeatable reads, <br>Phantom reads                  |
+| **Repeatable Read**    | Lectures d'une même transaction stables               | Phantom reads                                            |
+| **Serializable**       | Transactions totalement isolées (comme séquentielles) | **Aucune anomalie**, mais exécution plus lente           |
 
 ### Verrous & détection des Deadlocks
+Pour éviter les anomalies préciser précédemment, nous utiliserons des vérous.
 
-- **Types de verrous :**
-  - **S-Lock (Shared Lock) :** verrou partagé autorisant plusieurs lectures simultanées tout en bloquant l'écriture.
-  - **X-Lock (Exclusive Lock) :** verrou exclusif posé pour modifier une donnée (le plus restrictif).
-  - **Intent Locks :** verrous posés au niveau supérieur (table) pour signaler l'intention ou la présence de verrous plus fins (page, ligne).
-- **Deadlock (interblocage) :** attente circulaire infinie entre transactions détenant mutuellement des ressources attendues par les autres.
-  - **Détection :** **graphe d'attente** (nœuds = transactions, arêtes = « $T_1$ attend une ressource détenue par $T_2$ »).
-  - **Résolution :** interruption d'une transaction **victime** (celle ayant consommé le moins de ressources ou de priorité la plus faible).
+**Types de verrous :**
+  **S-Lock (Shared Lock) :** verrou partagé autorisant plusieurs lectures simultanées tout en bloquant l'écriture.
+  
+  **X-Lock (Exclusive Lock) :** verrou exclusif posé pour modifier une donnée (le plus restrictif).
+  
+  **Intent Locks :** verrous posés au niveau supérieur (table) pour signaler l'intention ou la présence de verrous plus fins (page, ligne).
+  
+**Deadlock (interblocage) encore appelé verrou mortel :** attente circulaire infinie entre transactions détenant mutuellement des ressources attendues par les autres.
+  **Détection :** **graphe d'attente** (nœuds = transactions, arêtes = « $T_1$ attend une ressource détenue par $T_2$ »).
+  
+  **Résolution :** interruption d'une transaction **victime** (celle ayant consommé le moins de ressources ou de priorité la plus faible).
 
-### Moteurs de stockage : InnoDB vs PostgreSQL Heap
+> [!info] Note
+Pour détecter les deadlocks, Les SGBD utilisent des graphes d’attente pour détecter les deadlocks : 
+• Les nœuds = transactions 
+• Les arêtes = "T1 attend une ressource détenue par T2" En ce qui concerne la résolution, quand un deadlock est détecté, le SGBD interrompt une transaction (victime) pour libérer les ressources. 
 
-| Critère | MySQL — **InnoDB** | PostgreSQL — **Heap + MVCC** |
-| :--- | :--- | :--- |
-| **Organisation physique** | Données stockées dans un **B+Tree clusterisé** sur la clé primaire | Stockage en **heap** (non trié) |
-| **Indexation** | Les index secondaires pointent vers la **clé primaire** | Les index (`B-Tree`, etc.) pointent vers les **tuples du heap** |
-| **Concurrence & Verrous** | Verrous au niveau ligne + ACID via **WAL** (*Write Ahead Log*) | **MVCC** (*Multi-Version Concurrency Control*) : **pas de verrou en lecture**, chaque mise à jour crée une nouvelle version du tuple |
-| **Maintenance** | Journalisation pour reprise après crash | **`VACUUM`** indispensable pour nettoyer les versions obsolètes (tuples morts) et éviter le **bloat** |
+Cela peut être : 
+• La transaction avec le moins de ressources utilisées 
+•La transaction avec priorité la plus faible
+### IV - Moteurs de stockage : InnoDB vs PostgreSQL Heap
+
+| Critère                   | MySQL — **InnoDB**                                                 | PostgreSQL — **Heap + MVCC**                                                                                                         |
+| :------------------------ | :----------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
+| **Organisation physique** | Données stockées dans un **B+Tree clusterisé** sur la clé primaire | Stockage en **heap** (non trié)                                                                                                      |
+| **Indexation**            | Les index secondaires pointent vers la **clé primaire**            | Les index (`B-Tree`, etc.) pointent vers les **tuples du heap**                                                                      |
+| **Concurrence & Verrous** | Verrous au niveau ligne + ACID via **WAL** (*Write Ahead Log*)     | **MVCC** (*Multi-Version Concurrency Control*) : **pas de verrou en lecture**, chaque mise à jour crée une nouvelle version du tuple |
+| **Maintenance**           | Journalisation pour reprise après crash                            | **`VACUUM`** indispensable pour nettoyer les versions obsolètes (tuples morts) et éviter le **bloat**                                |
 
 *(Le cycle d'exécution d'une requête, figurant au §2 du syllabus, est détaillé en Section 4 avec les plans d'exécution.)*
 
